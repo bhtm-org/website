@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useScroll, useSpring } from 'framer-motion';
 import {
   ArrowLeft,
   ArrowRight,
+  ArrowUp,
   BookOpen,
   Brain,
   CheckCircle2,
@@ -123,12 +124,21 @@ const UI = {
 
 export default function App() {
   const [lang, setLang] = useState<Lang>('en');
+  const [showTop, setShowTop] = useState(false);
   const isRtl = lang === 'ur';
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 30, restDelta: 0.001 });
 
   useEffect(() => {
     document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
     document.documentElement.lang = lang;
   }, [lang, isRtl]);
+
+  useEffect(() => {
+    const onScroll = () => setShowTop(window.scrollY > 520);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
 
@@ -140,6 +150,12 @@ export default function App() {
         lang === 'gu' ? 'font-gu' : lang === 'ur' ? 'font-urdu' : ''
       }`}
     >
+      <motion.div
+        style={{ scaleX }}
+        className={`fixed top-0 inset-x-0 h-[3px] bg-gradient-to-r from-[#B89122] via-[#E5C45A] to-[#B89122] z-[60] ${
+          isRtl ? 'origin-right' : 'origin-left'
+        }`}
+      />
       <Navbar lang={lang} setLang={setLang} />
 
       {/* 1. HERO SECTION */}
@@ -235,7 +251,8 @@ export default function App() {
 
       {/* BRAND POSITIONING STRIP */}
       <section className="bg-white border-b border-[#E4DFD3]">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-9 text-center">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-center flex flex-col items-center">
+          <BrandMark className="h-16 w-16 sm:h-20 sm:w-20 rounded-2xl mb-5 ring-2 ring-[#D4AF37]/50 shadow-md" />
           <p
             className={`font-display font-semibold text-[#042F24] ${
               isRtl ? 'text-xl sm:text-2xl lg:text-3xl leading-[1.9]' : 'text-xl sm:text-2xl lg:text-3xl tracking-tight'
@@ -641,6 +658,19 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      {showTop && (
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          aria-label="Back to top"
+          className={`fixed bottom-6 z-40 h-11 w-11 rounded-full bg-[#064E3B] text-[#D4AF37] border border-[#D4AF37]/50 shadow-xl flex items-center justify-center hover:bg-[#0B634B] transition-all cursor-pointer ${
+            isRtl ? 'left-6' : 'right-6'
+          }`}
+        >
+          <ArrowUp className="h-4 w-4" />
+        </button>
+      )}
     </div>
   );
 }
