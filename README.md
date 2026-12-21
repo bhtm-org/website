@@ -1,25 +1,27 @@
-# Banu Hashim Talimi Mission: Anand
+# Banu Hashim Talimi Mission
 
-Official web portal for **Banu Hashim Talimi Mission, Anand** (managed by **Banu Hashim Welfare Foundation**), Gujarat, India.
+**Nurturing Minds. Strengthening Values. Empowering Generations.**
 
-## Features
+Official institutional website for **Banu Hashim Talimi Mission**, managed by **Banu Hashim Welfare Foundation** in Anand, Gujarat.
 
-- **Bilingual Experience (English / ગુજરાતી):** Instant language toggle across mission introduction, core agenda, schedule, leadership, honorees, and gratitude messaging.
-- **Authentic Urdu Nastaliq Support:** Crisp right-to-left Urdu rendering for all 29 participants of the *Fikr-e-Iqbal* competition.
-- **Interactive Competition Archive (70 Recognitions):** Search and filter across *Aapno Itihas, Aapno Varso* (Group A & Group B), *Fikr-e-Iqbal*, *Masjid-e-Ayyub Sirat Competition*, and *Masjid-e-Faiz-e-Abrar Durood Sharif Competition* (37,36,300 total recitations across top 4).
-- **Digital Recognition Certificates:** Click any winner to view, share, or print a commemorative certificate card.
-- **Leadership & Local Ecosystem Directory:** All 13 trust and mission entries plus verified public directory details for partner mosques, schools, and coaching centers in Anand District.
-- **Special Felicitation Ceremony:** Full honor roll of 17 respected Apas, Madams, Maulanas, and Hafiz Sahabs with toggleable stage announcement script.
+## Direction
+
+This site represents the permanent identity, vision, mission, values, areas of focus, leadership, and contact portal of Banu Hashim Talimi Mission. It is structured as an evergreen institutional website rather than an event brochure or competition archive.
+
+- **Bilingual (English / ગુજરાતી):** Full toggle across all sections.
+- **Core Sections:** Home, About Us, Vision & Mission, What We Stand For, Areas of Focus (with bespoke editorial imagery), Who We Aim to Serve, Our Philosophy, Our Team, Join Our Purpose & Contact.
+- **Social Media Brand Kit:** Stored in [`docs/brand-identity-kit.md`](./docs/brand-identity-kit.md) with evergreen bio, introduction post, 5 content themes, and 4 reusable captions.
 
 ## Development
 
 ```bash
 npm install
 npm run dev
+npm run typecheck
 npm run build
 ```
 
-## Contact
+## Official Contact
 
 - **Phone / WhatsApp:** +91 84870 18278 | +91 94281 79547
-- **Venue:** Masjid-e-Ayyub, Anand, Gujarat
+- **Organization:** Banu Hashim Welfare Foundation, Anand, Gujarat

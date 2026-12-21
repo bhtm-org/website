@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { HeartHandshake, Menu, X } from 'lucide-react';
+import { Menu, Phone, X } from 'lucide-react';
 import { BrandMark } from './BrandMark';
-import { Lang, SITE_META } from '../data/missionData';
+import { BRAND, Lang } from '../data/evergreenData';
 
 interface NavbarProps {
   lang: Lang;
@@ -9,11 +9,12 @@ interface NavbarProps {
 }
 
 const NAV_ITEMS = [
+  { href: '#home', en: 'Home', gu: 'હોમ' },
   { href: '#about', en: 'About', gu: 'પરિચય' },
-  { href: '#programs', en: 'Programs', gu: 'પ્રોગ્રામ્સ' },
-  { href: '#impact', en: 'Achievements', gu: 'સિદ્ધિઓ' },
-  { href: '#people', en: 'People & Network', gu: 'ટીમ અને નેટવર્ક' },
-  { href: '#milestones', en: 'Milestones', gu: 'પ્રવૃત્તિઓ' },
+  { href: '#vision-mission', en: 'Vision & Mission', gu: 'વિઝન અને મિશન' },
+  { href: '#values', en: 'Values', gu: 'મૂલ્યો' },
+  { href: '#focus', en: 'Our Focus', gu: 'અમારું ફોકસ' },
+  { href: '#team', en: 'Our Team', gu: 'અમારી ટીમ' },
   { href: '#involve', en: 'Get Involved', gu: 'જોડાઓ' },
 ];
 
@@ -22,7 +23,7 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang }) => {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => setScrolled(window.scrollY > 36);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
@@ -32,11 +33,11 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang }) => {
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         scrolled
           ? 'bg-[#FAF8F3]/95 backdrop-blur-md border-b border-[#E4DFD3] shadow-[0_6px_30px_rgba(4,47,36,0.06)] py-2.5'
-          : 'bg-gradient-to-b from-[#042F24]/92 via-[#042F24]/58 to-transparent py-4'
+          : 'bg-gradient-to-b from-[#042F24]/92 via-[#042F24]/56 to-transparent py-4'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
-        <a href="#top" className="flex items-center gap-3 group shrink-0">
+        <a href="#home" className="flex items-center gap-3 group shrink-0">
           <BrandMark
             className="h-9 w-9 sm:h-10 sm:w-10 transition-transform duration-300 group-hover:scale-105"
             fill={scrolled ? '#064E3B' : '#042F24'}
@@ -48,24 +49,24 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang }) => {
                 scrolled ? 'text-[#042F24]' : 'text-[#FAF8F3]'
               }`}
             >
-              {SITE_META.title[lang]}
+              {BRAND.name[lang]}
             </p>
             <p
               className={`text-[10px] sm:text-[11px] uppercase tracking-[0.14em] ${
                 scrolled ? 'text-[#4C5D55]' : 'text-[#D4AF37]'
               }`}
             >
-              {SITE_META.foundation[lang]}
+              {BRAND.location[lang]}
             </p>
           </div>
         </a>
 
-        <nav className="hidden lg:flex items-center gap-6">
+        <nav className="hidden xl:flex items-center gap-6" aria-label="Main navigation">
           {NAV_ITEMS.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className={`text-sm font-medium transition-colors ${
+              className={`text-[13px] font-medium transition-colors whitespace-nowrap ${
                 scrolled
                   ? 'text-[#31423A] hover:text-[#064E3B]'
                   : 'text-[#FAF8F3]/90 hover:text-[#D4AF37]'
@@ -115,21 +116,21 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang }) => {
           </div>
 
           <a
-            href="#involve"
+            href="#contact"
             className={`hidden sm:inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold tracking-wide transition-all ${
               scrolled
                 ? 'bg-[#064E3B] text-[#FAF8F3] hover:bg-[#0B634B]'
                 : 'bg-[#D4AF37] text-[#042F24] hover:bg-[#E3C152]'
             }`}
           >
-            <HeartHandshake className="h-3.5 w-3.5" />
-            <span>{lang === 'en' ? 'Support Mission' : 'સહયોગ કરો'}</span>
+            <Phone className="h-3.5 w-3.5" />
+            <span>{lang === 'en' ? 'Contact' : 'સંપર્ક'}</span>
           </a>
 
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className={`lg:hidden p-2 rounded-lg transition-colors cursor-pointer ${
+            className={`xl:hidden p-2 rounded-lg transition-colors cursor-pointer ${
               scrolled
                 ? 'text-[#042F24] hover:bg-[#E8F2EE]'
                 : 'text-[#FAF8F3] hover:bg-white/10'
@@ -142,7 +143,7 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang }) => {
       </div>
 
       {open && (
-        <div className="lg:hidden bg-[#FAF8F3] border-b border-[#E4DFD3] px-4 py-4 shadow-lg">
+        <div className="xl:hidden bg-[#FAF8F3] border-b border-[#E4DFD3] px-4 py-4 shadow-lg">
           <div className="flex flex-col gap-1">
             {NAV_ITEMS.map((item) => (
               <a
@@ -155,12 +156,12 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang }) => {
               </a>
             ))}
             <a
-              href="#involve"
+              href="#contact"
               onClick={() => setOpen(false)}
               className="mt-2 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-[#064E3B] text-[#FAF8F3] text-sm font-semibold"
             >
-              <HeartHandshake className="h-4 w-4" />
-              {lang === 'en' ? 'Support Our Mission' : 'મિશનને સહયોગ કરો'}
+              <Phone className="h-4 w-4" />
+              {lang === 'en' ? 'Contact Us' : 'સંપર્ક કરો'}
             </a>
           </div>
         </div>
