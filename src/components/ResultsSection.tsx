@@ -101,22 +101,27 @@ export const ResultsSection: React.FC<ResultsSectionProps> = ({ lang, onSelectCe
   ];
 
   return (
-    <section id="results" className="py-20 sm:py-24 bg-[#FAF8F3] border-t border-[#E4DFD3]">
+    <section id="impact" className="py-20 sm:py-24 bg-[#FAF8F3] border-t border-[#E4DFD3]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B89122] mb-2">
-              {lang === 'en' ? 'Hall of Excellence • 70 Recognitions' : 'શ્રેષ્ઠતાની યાદી • ૭૦ સન્માન'}
-            </p>
+            <div className="inline-flex items-center gap-2 mb-2">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B89122]">
+                {lang === 'en' ? 'Proven Work in Action' : 'અમારું સક્રિય કાર્ય'}
+              </p>
+              <span className="px-2.5 py-0.5 rounded-full bg-[#E8F2EE] text-[#064E3B] text-[10px] font-bold uppercase tracking-wider">
+                {lang === 'en' ? '2026 Cycle Archive' : '૨૦૨૬ સત્ર રેકોર્ડ'}
+              </span>
+            </div>
             <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#042F24] leading-tight">
               {lang === 'en'
-                ? 'Competition Winners & Merit Archive'
-                : 'સ્પર્ધા વિજેતાઓ અને ગુણયાદી'}
+                ? 'Student Achievements & Merit Archive'
+                : 'વિદ્યાર્થી સિદ્ધિઓ અને ગુણયાદી'}
             </h2>
             <p className="text-sm sm:text-base text-[#4C5D55] mt-3 leading-relaxed">
               {lang === 'en'
-                ? 'Search any participant across English, Gujarati, and Urdu competitions. Click any student card to view and print their commemorative digital recognition certificate.'
-                : 'અંગ્રેજી, ગુજરાતી અને ઉર્દૂ સ્પર્ધાઓના કોઈપણ સહભાગીને શોધો. ડિજિટલ પ્રશંસાપત્ર જોવા અને પ્રિન્ટ કરવા માટે કોઈપણ વિદ્યાર્થી પર ક્લિક કરો.'}
+                ? 'An ongoing public record celebrating 70 young achievers across English, Gujarati, and Urdu initiatives. Select any student to view or print their digital recognition certificate.'
+                : 'અંગ્રેજી, ગુજરાતી અને ઉર્દૂ સ્પર્ધાઓમાં સફળ ૭૦ વિદ્યાર્થીઓનો જાહેર રેકોર્ડ. ડિજિટલ પ્રશંસાપત્ર જોવા અથવા પ્રિન્ટ કરવા માટે કોઈપણ વિદ્યાર્થી પર ક્લિક કરો.'}
             </p>
           </div>
 

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Menu, Phone, X } from 'lucide-react';
+import { HeartHandshake, Menu, X } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 import { Lang, SITE_META } from '../data/missionData';
 
@@ -9,12 +9,12 @@ interface NavbarProps {
 }
 
 const NAV_ITEMS = [
-  { href: '#mission', en: 'Mission', gu: 'મિશન' },
-  { href: '#schedule', en: 'Schedule', gu: 'સમયપત્રક' },
-  { href: '#results', en: 'Winners', gu: 'વિજેતાઓ' },
-  { href: '#leadership', en: 'Leadership', gu: 'ટીમ' },
-  { href: '#honorees', en: 'Honorees', gu: 'સન્માન' },
-  { href: '#support', en: 'Support', gu: 'સહયોગ' },
+  { href: '#about', en: 'About', gu: 'પરિચય' },
+  { href: '#programs', en: 'Programs', gu: 'પ્રોગ્રામ્સ' },
+  { href: '#impact', en: 'Achievements', gu: 'સિદ્ધિઓ' },
+  { href: '#people', en: 'People & Network', gu: 'ટીમ અને નેટવર્ક' },
+  { href: '#milestones', en: 'Milestones', gu: 'પ્રવૃત્તિઓ' },
+  { href: '#involve', en: 'Get Involved', gu: 'જોડાઓ' },
 ];
 
 export const Navbar: React.FC<NavbarProps> = ({ lang, setLang }) => {
@@ -32,7 +32,7 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang }) => {
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         scrolled
           ? 'bg-[#FAF8F3]/95 backdrop-blur-md border-b border-[#E4DFD3] shadow-[0_6px_30px_rgba(4,47,36,0.06)] py-2.5'
-          : 'bg-gradient-to-b from-[#042F24]/90 via-[#042F24]/55 to-transparent py-4'
+          : 'bg-gradient-to-b from-[#042F24]/92 via-[#042F24]/58 to-transparent py-4'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
@@ -51,11 +51,11 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang }) => {
               {SITE_META.title[lang]}
             </p>
             <p
-              className={`text-[11px] uppercase tracking-[0.14em] ${
+              className={`text-[10px] sm:text-[11px] uppercase tracking-[0.14em] ${
                 scrolled ? 'text-[#4C5D55]' : 'text-[#D4AF37]'
               }`}
             >
-              {SITE_META.city[lang]}
+              {SITE_META.foundation[lang]}
             </p>
           </div>
         </a>
@@ -115,15 +115,15 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang }) => {
           </div>
 
           <a
-            href={`tel:+91${SITE_META.phones[0].raw}`}
-            className={`hidden sm:inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold tracking-wide transition-all ${
+            href="#involve"
+            className={`hidden sm:inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold tracking-wide transition-all ${
               scrolled
                 ? 'bg-[#064E3B] text-[#FAF8F3] hover:bg-[#0B634B]'
                 : 'bg-[#D4AF37] text-[#042F24] hover:bg-[#E3C152]'
             }`}
           >
-            <Phone className="h-3.5 w-3.5" />
-            <span>{lang === 'en' ? 'Contact' : 'સંપર્ક'}</span>
+            <HeartHandshake className="h-3.5 w-3.5" />
+            <span>{lang === 'en' ? 'Support Mission' : 'સહયોગ કરો'}</span>
           </a>
 
           <button
@@ -154,18 +154,14 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang }) => {
                 {item[lang]}
               </a>
             ))}
-            <div className="pt-3 mt-2 border-t border-[#E4DFD3] flex flex-wrap gap-2">
-              {SITE_META.phones.map((p) => (
-                <a
-                  key={p.raw}
-                  href={`tel:+91${p.raw}`}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#064E3B] text-[#FAF8F3] text-xs font-semibold"
-                >
-                  <Phone className="h-3.5 w-3.5" />
-                  {p.display}
-                </a>
-              ))}
-            </div>
+            <a
+              href="#involve"
+              onClick={() => setOpen(false)}
+              className="mt-2 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-[#064E3B] text-[#FAF8F3] text-sm font-semibold"
+            >
+              <HeartHandshake className="h-4 w-4" />
+              {lang === 'en' ? 'Support Our Mission' : 'મિશનને સહયોગ કરો'}
+            </a>
           </div>
         </div>
       )}
