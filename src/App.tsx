@@ -187,7 +187,7 @@ export default function App() {
             <h1
               className={`font-display font-bold text-[#FAF8F3] mt-6 ${
                 isRtl
-                  ? 'text-4xl sm:text-5xl lg:text-[3.8rem] leading-[1.75]'
+                  ? 'text-4xl sm:text-5xl lg:text-[4rem] leading-[1.6]'
                   : 'text-4xl sm:text-6xl lg:text-[4.5rem] leading-[1.06] tracking-tight'
               }`}
             >
@@ -198,7 +198,7 @@ export default function App() {
 
             <p
               className={`text-[#E9DFC4] mt-6 max-w-2xl ${
-                isRtl ? 'text-lg sm:text-xl leading-loose' : 'font-display italic text-xl sm:text-2xl'
+                isRtl ? 'font-urdu-display text-xl sm:text-2xl leading-[1.9]' : 'font-display italic text-xl sm:text-2xl'
               }`}
             >
               {BRAND.heroLead[lang]}
@@ -206,7 +206,7 @@ export default function App() {
 
             <p
               className={`text-[#CFDCD5] mt-4 max-w-2xl ${
-                isRtl ? 'text-sm sm:text-base leading-[2.2]' : 'text-sm sm:text-base leading-relaxed'
+                isRtl ? 'text-base sm:text-[17px] leading-[1.95]' : 'text-sm sm:text-base leading-relaxed'
               }`}
             >
               {BRAND.heroBody[lang]}

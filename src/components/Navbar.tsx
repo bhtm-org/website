@@ -129,7 +129,7 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang }) => {
             <button
               type="button"
               onClick={() => setLang('ur')}
-              className={`px-2.5 py-1 rounded-full transition-all font-urdu leading-none cursor-pointer ${
+              className={`px-2.5 py-1 rounded-full transition-all font-urdu leading-tight cursor-pointer ${
                 lang === 'ur'
                   ? 'bg-[#064E3B] text-[#FAF8F3] shadow-sm'
                   : scrolled

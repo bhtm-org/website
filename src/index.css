@@ -17,7 +17,8 @@
   --font-serif: "Cormorant Garamond", "Noto Sans Gujarati", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", "Noto Sans Gujarati", system-ui, -apple-system, sans-serif;
   --font-gujarati: "Noto Sans Gujarati", "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-urdu: "Noto Nastaliq Urdu", "Traditional Arabic", serif;
+  --font-urdu-display: "Gulzar", "Noto Naskh Arabic", serif;
+  --font-urdu: "Noto Naskh Arabic", "Plus Jakarta Sans", sans-serif;
 }
 
 :root {
@@ -41,17 +42,39 @@ body {
 
 .font-urdu {
   font-family: var(--font-urdu);
-  line-height: 2.15;
+  line-height: 1.9;
+  letter-spacing: 0 !important;
+}
+
+.font-urdu-display {
+  font-family: var(--font-urdu-display);
+  font-weight: 400;
+  line-height: 1.85;
   letter-spacing: 0 !important;
 }
 
 [dir="rtl"] h1,
 [dir="rtl"] h2,
 [dir="rtl"] h3,
-[dir="rtl"] h4 {
-  font-family: var(--font-urdu);
-  line-height: 1.95;
+[dir="rtl"] .font-display {
+  font-family: var(--font-urdu-display);
+  font-weight: 400;
+  line-height: 1.82;
   letter-spacing: 0 !important;
+}
+
+[dir="rtl"] h4,
+[dir="rtl"] nav a,
+[dir="rtl"] button,
+[dir="rtl"] input,
+[dir="rtl"] textarea,
+[dir="rtl"] label {
+  font-family: var(--font-urdu);
+  letter-spacing: 0 !important;
+}
+
+[dir="rtl"] .tabular-nums {
+  font-family: var(--font-sans);
 }
 
 [dir="rtl"] .uppercase {
