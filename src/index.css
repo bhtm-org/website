@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  --color-emerald-deep: #042F24;
+  --color-emerald-primary: #064E3B;
+  --color-emerald-mid: #0B634B;
+  --color-emerald-soft: #E8F2EE;
+  --color-gold-antique: #B89122;
+  --color-gold-bright: #D4AF37;
+  --color-gold-pale: #F6EFE0;
+  --color-ivory: #FAF8F3;
+  --color-ivory-card: #FFFFFF;
+  --color-ink: #16231D;
+  --color-ink-muted: #4C5D55;
+  --color-hairline: #E4DFD3;
+
+  --font-serif: "Cormorant Garamond", "Noto Sans Gujarati", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Gujarati", system-ui, -apple-system, sans-serif;
+  --font-gujarati: "Noto Sans Gujarati", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-urdu: "Noto Nastaliq Urdu", "Traditional Arabic", serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-ivory);
+  color: var(--color-ink);
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-serif);
+}
+
+.font-gu {
+  font-family: var(--font-gujarati);
+}
+
+.font-urdu {
+  font-family: var(--font-urdu);
+  line-height: 2.1;
+}
+
+/* Subtle Islamic 8-point star geometric background lattice */
+.geometric-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23D4AF37' stroke-width='0.6' stroke-opacity='0.14'%3E%3Crect x='19' y='19' width='34' height='34'/%3E%3Crect x='19' y='19' width='34' height='34' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='6'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 72px 72px;
+}
+
+.geometric-pattern-dark {
+  background-image: url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23064E3B' stroke-width='0.6' stroke-opacity='0.06'%3E%3Crect x='19' y='19' width='34' height='34'/%3E%3Crect x='19' y='19' width='34' height='34' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='6'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 72px 72px;
+}
+
+/* Printable digital recognition certificate */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-certificate,
+  #printable-certificate * {
+    visibility: visible;
+  }
+  #printable-certificate {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: 100%;
+    max-width: 780px;
+    box-shadow: none !important;
+  }
+}
+
+/* Clean custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F2EEE4;
+}
+::-webkit-scrollbar-thumb {
+  background: #B9C8C1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #064E3B;
+}
