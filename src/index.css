@@ -41,7 +41,26 @@ body {
 
 .font-urdu {
   font-family: var(--font-urdu);
-  line-height: 2.1;
+  line-height: 2.15;
+  letter-spacing: 0 !important;
+}
+
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] h4 {
+  font-family: var(--font-urdu);
+  line-height: 1.95;
+  letter-spacing: 0 !important;
+}
+
+[dir="rtl"] .uppercase {
+  text-transform: none;
+  letter-spacing: 0 !important;
+}
+
+[dir="rtl"] .italic {
+  font-style: normal;
 }
 
 /* Subtle Islamic 8-point star geometric background lattice */

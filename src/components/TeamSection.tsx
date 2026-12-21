@@ -6,27 +6,40 @@ interface TeamSectionProps {
   lang: Lang;
 }
 
+const COPY: Record<Lang, { eyebrow: string; heading: string; sub: string }> = {
+  en: {
+    eyebrow: 'Our Team',
+    heading: 'Leadership, Educators & Trustees',
+    sub: 'Guided by respected religious scholars, dedicated educators, and founding trustees committed to long-term educational and community progress.',
+  },
+  gu: {
+    eyebrow: 'અમારી ટીમ',
+    heading: 'નેતૃત્વ, શિક્ષકો અને ટ્રસ્ટ સભ્યો',
+    sub: 'દીર્ઘકાલીન શૈક્ષણિક અને સામાજિક પ્રગતિ માટે સમર્પિત આદરણીય ઉલેમા, શિક્ષકો અને ટ્રસ્ટ સભ્યો.',
+  },
+  ur: {
+    eyebrow: 'ہماری ٹیم',
+    heading: 'قیادت، اساتذہ اور ٹرسٹی حضرات',
+    sub: 'معزز علماء کرام، مخلص اساتذہ اور بانی ٹرسٹی حضرات کی رہنمائی میں طویل المدتی تعلیمی اور سماجی ترقی کے لیے سرگرم ٹیم۔',
+  },
+};
+
 export const TeamSection: React.FC<TeamSectionProps> = ({ lang }) => {
   const leadership = TEAM_ENTRIES.slice(0, 2);
   const members = TEAM_ENTRIES.slice(2);
+  const c = COPY[lang];
 
   return (
     <section id="team" className="py-20 sm:py-24 bg-[#F3EFE6] border-t border-[#E4DFD3]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mb-12">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B89122] mb-2">
-            {lang === 'en' ? 'Our Team' : 'અમારી ટીમ'}
+            {c.eyebrow}
           </p>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#042F24] leading-tight">
-            {lang === 'en'
-              ? 'Leadership, Educators & Trustees'
-              : 'નેતૃત્વ, શિક્ષકો અને ટ્રસ્ટ સભ્યો'}
+            {c.heading}
           </h2>
-          <p className="text-sm sm:text-base text-[#4C5D55] mt-3 leading-relaxed">
-            {lang === 'en'
-              ? 'Guided by respected religious scholars, dedicated educators, and founding trustees committed to long-term educational and community progress.'
-              : 'દીર્ઘકાલીન શૈક્ષણિક અને સામાજિક પ્રગતિ માટે સમર્પિત આદરણીય ઉલેમા, શિક્ષકો અને ટ્રસ્ટ સભ્યો.'}
-          </p>
+          <p className="text-sm sm:text-base text-[#4C5D55] mt-3 leading-relaxed">{c.sub}</p>
         </div>
 
         {/* Patron & Convener */}
@@ -48,7 +61,7 @@ export const TeamSection: React.FC<TeamSectionProps> = ({ lang }) => {
                     <ShieldCheck className="h-3.5 w-3.5" />
                     {member.role[lang]}
                   </span>
-                  <span className="text-xs font-mono text-[#D4AF37]/80">
+                  <span className="text-xs font-mono text-[#D4AF37]/80" dir="ltr">
                     {String(member.id).padStart(2, '0')}
                   </span>
                 </div>
@@ -75,7 +88,7 @@ export const TeamSection: React.FC<TeamSectionProps> = ({ lang }) => {
                   <Users className="h-3 w-3" />
                   {member.role[lang]}
                 </span>
-                <span className="text-xs font-mono text-[#8A9890]">
+                <span className="text-xs font-mono text-[#8A9890]" dir="ltr">
                   {String(member.id).padStart(2, '0')}
                 </span>
               </div>

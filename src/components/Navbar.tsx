@@ -9,14 +9,26 @@ interface NavbarProps {
 }
 
 const NAV_ITEMS = [
-  { href: '#home', en: 'Home', gu: 'હોમ' },
-  { href: '#about', en: 'About', gu: 'પરિચય' },
-  { href: '#vision-mission', en: 'Vision & Mission', gu: 'વિઝન અને મિશન' },
-  { href: '#values', en: 'Values', gu: 'મૂલ્યો' },
-  { href: '#focus', en: 'Our Focus', gu: 'અમારું ફોકસ' },
-  { href: '#team', en: 'Our Team', gu: 'અમારી ટીમ' },
-  { href: '#involve', en: 'Get Involved', gu: 'જોડાઓ' },
+  { href: '#home', en: 'Home', gu: 'હોમ', ur: 'ہوم' },
+  { href: '#about', en: 'About', gu: 'પરિચય', ur: 'تعارف' },
+  { href: '#vision-mission', en: 'Vision & Mission', gu: 'વિઝન અને મિશન', ur: 'وژن و مشن' },
+  { href: '#values', en: 'Values', gu: 'મૂલ્યો', ur: 'اقدار' },
+  { href: '#focus', en: 'Our Focus', gu: 'અમારું ફોકસ', ur: 'ہمارے اہداف' },
+  { href: '#team', en: 'Our Team', gu: 'અમારી ટીમ', ur: 'ہماری ٹیم' },
+  { href: '#involve', en: 'Get Involved', gu: 'જોડાઓ', ur: 'شامل ہوں' },
 ];
+
+const CONTACT_LABEL: Record<Lang, string> = {
+  en: 'Contact',
+  gu: 'સંપર્ક',
+  ur: 'رابطہ',
+};
+
+const CONTACT_CTA: Record<Lang, string> = {
+  en: 'Contact Us',
+  gu: 'સંપર્ક કરો',
+  ur: 'رابطہ کریں',
+};
 
 export const Navbar: React.FC<NavbarProps> = ({ lang, setLang }) => {
   const [scrolled, setScrolled] = useState(false);
@@ -61,7 +73,7 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang }) => {
           </div>
         </a>
 
-        <nav className="hidden xl:flex items-center gap-6" aria-label="Main navigation">
+        <nav className="hidden xl:flex items-center gap-5" aria-label="Main navigation">
           {NAV_ITEMS.map((item) => (
             <a
               key={item.href}
@@ -77,7 +89,7 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang }) => {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
           <div
             className={`inline-flex items-center rounded-full p-0.5 text-xs font-semibold border ${
               scrolled
@@ -86,6 +98,7 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang }) => {
             }`}
             role="group"
             aria-label="Language switcher"
+            dir="ltr"
           >
             <button
               type="button"
@@ -113,6 +126,19 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang }) => {
             >
               ગુજ
             </button>
+            <button
+              type="button"
+              onClick={() => setLang('ur')}
+              className={`px-2.5 py-1 rounded-full transition-all font-urdu leading-none cursor-pointer ${
+                lang === 'ur'
+                  ? 'bg-[#064E3B] text-[#FAF8F3] shadow-sm'
+                  : scrolled
+                  ? 'text-[#4C5D55] hover:text-[#064E3B]'
+                  : 'text-[#FAF8F3]/80 hover:text-white'
+              }`}
+            >
+              اردو
+            </button>
           </div>
 
           <a
@@ -124,7 +150,7 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang }) => {
             }`}
           >
             <Phone className="h-3.5 w-3.5" />
-            <span>{lang === 'en' ? 'Contact' : 'સંપર્ક'}</span>
+            <span>{CONTACT_LABEL[lang]}</span>
           </a>
 
           <button
@@ -161,7 +187,7 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang }) => {
               className="mt-2 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-[#064E3B] text-[#FAF8F3] text-sm font-semibold"
             >
               <Phone className="h-4 w-4" />
-              {lang === 'en' ? 'Contact Us' : 'સંપર્ક કરો'}
+              {CONTACT_CTA[lang]}
             </a>
           </div>
         </div>

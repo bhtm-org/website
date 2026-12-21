@@ -7,14 +7,71 @@ interface JoinSectionProps {
 }
 
 const ROLES = [
-  { id: 'Student', en: 'Student', gu: 'વિદ્યાર્થી' },
-  { id: 'Parent or Family', en: 'Parent', gu: 'વાલી' },
-  { id: 'Educator or Teacher', en: 'Educator', gu: 'શિક્ષક' },
-  { id: 'Religious Scholar', en: 'Scholar', gu: 'વિદ્વાન' },
-  { id: 'Volunteer', en: 'Volunteer', gu: 'સ્વયંસેવક' },
-  { id: 'Institution', en: 'Institution', gu: 'સંસ્થા' },
-  { id: 'Well-Wisher', en: 'Well-Wisher', gu: 'શુભેચ્છક' },
+  { id: 'Student', en: 'Student', gu: 'વિદ્યાર્થી', ur: 'طالب علم' },
+  { id: 'Parent or Family', en: 'Parent', gu: 'વાલી', ur: 'والدین' },
+  { id: 'Educator or Teacher', en: 'Educator', gu: 'શિક્ષક', ur: 'استاد' },
+  { id: 'Religious Scholar', en: 'Scholar', gu: 'વિદ્વાન', ur: 'عالم دین' },
+  { id: 'Volunteer', en: 'Volunteer', gu: 'સ્વયંસેવક', ur: 'رضاکار' },
+  { id: 'Institution', en: 'Institution', gu: 'સંસ્થા', ur: 'ادارہ' },
+  { id: 'Well-Wisher', en: 'Well-Wisher', gu: 'શુભેચ્છક', ur: 'خیر خواہ' },
 ];
+
+const COPY = {
+  en: {
+    eyebrow: 'Join Our Purpose',
+    heading: 'Be a Part of a More Educated and Aware Society.',
+    lead: 'Positive change begins when people come together with a shared purpose.',
+    body: 'Whether you are a student, parent, educator, religious scholar, volunteer, institution or well-wisher, your knowledge, experience and contribution can support the larger vision of educational and community progress.',
+    close: 'Let us encourage learning, support deserving students, preserve our heritage and work towards a stronger future.',
+    connectTitle: 'Connect With Banu Hashim Talimi Mission',
+    officialContact: 'Official Contact',
+    formEyebrow: 'Start a Conversation',
+    formTitle: 'Get in Touch',
+    roleLabel: 'I am connecting as a',
+    nameLabel: 'Your Name',
+    namePlaceholder: 'Full name',
+    cityLabel: 'City / Town',
+    msgLabel: 'Message',
+    msgPlaceholder: 'Share how you would like to collaborate, contribute, or learn more about the mission...',
+    submit: 'Send Message via WhatsApp',
+  },
+  gu: {
+    eyebrow: 'અમારા ઉદ્દેશ્ય સાથે જોડાઓ',
+    heading: 'વધુ શિક્ષિત અને જાગૃત સમાજના નિર્માણમાં જોડાઓ.',
+    lead: 'સકારાત્મક પરિવર્તનની શરૂઆત ત્યારે થાય છે જ્યારે લોકો એક સામાન્ય ઉદ્દેશ્ય સાથે જોડાય છે.',
+    body: 'તમે વિદ્યાર્થી, માતાપિતા, શિક્ષક, ધાર્મિક વિદ્વાન, સ્વયંસેવક, સંસ્થા કે શુભેચ્છક હોવ, તમારું જ્ઞાન, અનુભવ અને યોગદાન શૈક્ષણિક અને સામાજિક પ્રગતિના વિઝનને મજબૂત બનાવી શકે છે.',
+    close: 'આવો, આપણે શિક્ષણને પ્રોત્સાહન આપીએ, જરૂરિયાતમંદ વિદ્યાર્થીઓને સહયોગ આપીએ, આપણા વારસાનું જતન કરીએ અને મજબૂત ભવિષ્ય તરફ આગળ વધીએ.',
+    connectTitle: 'બનુ હાશિમ તાલીમી મિશન સાથે સંપર્ક કરો',
+    officialContact: 'સત્તાવાર સંપર્ક',
+    formEyebrow: 'વાતચીત શરૂ કરો',
+    formTitle: 'સંપર્ક સંદેશ',
+    roleLabel: 'હું આ રીતે જોડાઈ રહ્યો છું',
+    nameLabel: 'તમારું નામ',
+    namePlaceholder: 'પૂરું નામ',
+    cityLabel: 'શહેર / ગામ',
+    msgLabel: 'સંદેશ',
+    msgPlaceholder: 'તમે કેવી રીતે સહયોગ આપવા અથવા વધુ જાણવા માંગો છો તે લખો...',
+    submit: 'WhatsApp દ્વારા સંદેશ મોકલો',
+  },
+  ur: {
+    eyebrow: 'ہمارے مقصد میں شامل ہوں',
+    heading: 'زیادہ تعلیم یافتہ اور باشعور معاشرے کا حصہ بنیں۔',
+    lead: 'مثبت تبدیلی اس وقت شروع ہوتی ہے جب لوگ ایک مشترکہ مقصد کے ساتھ جمع ہوتے ہیں۔',
+    body: 'چاہے آپ طالب علم ہوں، والدین ہوں، استاد ہوں، عالم دین ہوں، رضاکار ہوں، کسی تعلیمی ادارے سے وابستہ ہوں یا خیر خواہ ہوں، آپ کا علم، تجربہ اور تعاون تعلیم اور معاشرے کی ترقی کے اس بڑے وژن کو مضبوط بنا سکتا ہے۔',
+    close: 'آئیے تعلیم کو فروغ دیں، مستحق طلباء کی حوصلہ افزائی کریں، اپنے ورثے کا تحفظ کریں اور روشن مستقبل کی تعمیر میں شریک ہوں۔',
+    connectTitle: 'بنو ہاشم تعلیمی مشن سے رابطہ کریں',
+    officialContact: 'باضابطہ رابطہ',
+    formEyebrow: 'رابطہ کی شروعات',
+    formTitle: 'پیغام بھیجیں',
+    roleLabel: 'میرا تعلق بطور',
+    nameLabel: 'آپ کا نام',
+    namePlaceholder: 'پورا نام',
+    cityLabel: 'شہر / قصبہ',
+    msgLabel: 'پیغام',
+    msgPlaceholder: 'آپ مشن کے ساتھ کس طرح تعاون کرنا یا مزید جاننا چاہتے ہیں، یہاں لکھیں۔۔۔',
+    submit: 'واٹس ایپ کے ذریعے پیغام بھیجیں',
+  },
+};
 
 export const JoinSection: React.FC<JoinSectionProps> = ({ lang }) => {
   const [role, setRole] = useState(ROLES[0].id);
@@ -22,6 +79,7 @@ export const JoinSection: React.FC<JoinSectionProps> = ({ lang }) => {
   const [city, setCity] = useState('Anand');
   const [note, setNote] = useState('');
   const [copiedPhone, setCopiedPhone] = useState<string | null>(null);
+  const c = COPY[lang];
 
   const handleCopy = async (raw: string) => {
     try {
@@ -62,35 +120,19 @@ export const JoinSection: React.FC<JoinSectionProps> = ({ lang }) => {
           {/* Left copy */}
           <div className="lg:col-span-6">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D4AF37] mb-2">
-              {lang === 'en' ? 'Join Our Purpose' : 'અમારા ઉદ્દેશ્ય સાથે જોડાઓ'}
+              {c.eyebrow}
             </p>
             <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#FAF8F3] leading-tight">
-              {lang === 'en'
-                ? 'Be a Part of a More Educated and Aware Society.'
-                : 'વધુ શિક્ષિત અને જાગૃત સમાજના નિર્માણમાં જોડાઓ.'}
+              {c.heading}
             </h2>
-            <p className="text-base text-[#D7E2DC] mt-5 leading-relaxed">
-              {lang === 'en'
-                ? 'Positive change begins when people come together with a shared purpose.'
-                : 'સકારાત્મક પરિવર્તનની શરૂઆત ત્યારે થાય છે જ્યારે લોકો એક સામાન્ય ઉદ્દેશ્ય સાથે જોડાય છે.'}
-            </p>
-            <p className="text-sm sm:text-base text-[#C4D5CC] mt-4 leading-relaxed">
-              {lang === 'en'
-                ? 'Whether you are a student, parent, educator, religious scholar, volunteer, institution or well-wisher, your knowledge, experience and contribution can support the larger vision of educational and community progress.'
-                : 'તમે વિદ્યાર્થી, માતાપિતા, શિક્ષક, ધાર્મિક વિદ્વાન, સ્વયંસેવક, સંસ્થા કે શુભેચ્છક હોવ, તમારું જ્ઞાન, અનુભવ અને યોગદાન શૈક્ષણિક અને સામાજિક પ્રગતિના વિઝનને મજબૂત બનાવી શકે છે.'}
-            </p>
-            <p className="text-sm text-[#E5D399] mt-4 font-medium">
-              {lang === 'en'
-                ? 'Let us encourage learning, support deserving students, preserve our heritage and work towards a stronger future.'
-                : 'આવો, આપણે શિક્ષણને પ્રોત્સાહન આપીએ, જરૂરિયાતમંદ વિદ્યાર્થીઓને સહયોગ આપીએ, આપણા વારસાનું જતન કરીએ અને મજબૂત ભવિષ્ય તરફ આગળ વધીએ.'}
-            </p>
+            <p className="text-base text-[#D7E2DC] mt-5 leading-relaxed">{c.lead}</p>
+            <p className="text-sm sm:text-base text-[#C4D5CC] mt-4 leading-relaxed">{c.body}</p>
+            <p className="text-sm text-[#E5D399] mt-4 font-medium">{c.close}</p>
 
             {/* Official Contact Desk */}
             <div id="contact" className="mt-10 pt-8 border-t border-white/15">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#D4AF37] mb-4">
-                {lang === 'en'
-                  ? 'Connect With Banu Hashim Talimi Mission'
-                  : 'બનુ હાશિમ તાલીમી મિશન સાથે સંપર્ક કરો'}
+                {c.connectTitle}
               </p>
 
               <div className="grid sm:grid-cols-2 gap-4">
@@ -101,9 +143,12 @@ export const JoinSection: React.FC<JoinSectionProps> = ({ lang }) => {
                   >
                     <div>
                       <p className="text-[10px] uppercase tracking-wider text-[#D4AF37] font-semibold">
-                        {lang === 'en' ? 'Official Contact' : 'સત્તાવાર સંપર્ક'}
+                        {c.officialContact}
                       </p>
-                      <p className="font-display text-xl font-bold text-[#FAF8F3] tabular-nums">
+                      <p
+                        className="font-display text-xl font-bold text-[#FAF8F3] tabular-nums"
+                        dir="ltr"
+                      >
                         {p.display}
                       </p>
                     </div>
@@ -148,10 +193,10 @@ export const JoinSection: React.FC<JoinSectionProps> = ({ lang }) => {
               <div className="flex items-center justify-between gap-3 mb-5">
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#B89122]">
-                    {lang === 'en' ? 'Start a Conversation' : 'વાતચીત શરૂ કરો'}
+                    {c.formEyebrow}
                   </p>
                   <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#042F24]">
-                    {lang === 'en' ? 'Get in Touch' : 'સંપર્ક સંદેશ'}
+                    {c.formTitle}
                   </h3>
                 </div>
                 <MessageCircle className="h-6 w-6 text-[#064E3B]" />
@@ -159,7 +204,7 @@ export const JoinSection: React.FC<JoinSectionProps> = ({ lang }) => {
 
               <div className="mb-5">
                 <label className="block text-xs font-semibold text-[#3A4D44] mb-2">
-                  {lang === 'en' ? 'I am connecting as a' : 'હું આ રીતે જોડાઈ રહ્યો છું'}
+                  {c.roleLabel}
                 </label>
                 <div className="flex flex-wrap gap-2">
                   {ROLES.map((item) => {
@@ -189,7 +234,7 @@ export const JoinSection: React.FC<JoinSectionProps> = ({ lang }) => {
                       htmlFor="contact-name"
                       className="block text-xs font-semibold text-[#3A4D44] mb-1.5"
                     >
-                      {lang === 'en' ? 'Your Name' : 'તમારું નામ'}
+                      {c.nameLabel}
                     </label>
                     <input
                       id="contact-name"
@@ -197,7 +242,7 @@ export const JoinSection: React.FC<JoinSectionProps> = ({ lang }) => {
                       required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder={lang === 'en' ? 'Full name' : 'પૂરું નામ'}
+                      placeholder={c.namePlaceholder}
                       className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#DED8C8] text-sm focus:outline-none focus:border-[#064E3B] focus:ring-2 focus:ring-[#064E3B]/10"
                     />
                   </div>
@@ -206,7 +251,7 @@ export const JoinSection: React.FC<JoinSectionProps> = ({ lang }) => {
                       htmlFor="contact-city"
                       className="block text-xs font-semibold text-[#3A4D44] mb-1.5"
                     >
-                      {lang === 'en' ? 'City / Town' : 'શહેર / ગામ'}
+                      {c.cityLabel}
                     </label>
                     <input
                       id="contact-city"
@@ -224,18 +269,14 @@ export const JoinSection: React.FC<JoinSectionProps> = ({ lang }) => {
                     htmlFor="contact-note"
                     className="block text-xs font-semibold text-[#3A4D44] mb-1.5"
                   >
-                    {lang === 'en' ? 'Message' : 'સંદેશ'}
+                    {c.msgLabel}
                   </label>
                   <textarea
                     id="contact-note"
                     rows={3}
                     value={note}
                     onChange={(e) => setNote(e.target.value)}
-                    placeholder={
-                      lang === 'en'
-                        ? 'Share how you would like to collaborate, contribute, or learn more about the mission...'
-                        : 'તમે કેવી રીતે સહયોગ આપવા અથવા વધુ જાણવા માંગો છો તે લખો...'
-                    }
+                    placeholder={c.msgPlaceholder}
                     className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#DED8C8] text-sm focus:outline-none focus:border-[#064E3B] focus:ring-2 focus:ring-[#064E3B]/10 resize-none"
                   />
                 </div>
@@ -245,11 +286,7 @@ export const JoinSection: React.FC<JoinSectionProps> = ({ lang }) => {
                   className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-[#064E3B] text-[#FAF8F3] text-sm font-bold hover:bg-[#0B634B] transition-all cursor-pointer"
                 >
                   <Send className="h-4 w-4 text-[#D4AF37]" />
-                  <span>
-                    {lang === 'en'
-                      ? 'Send Message via WhatsApp'
-                      : 'WhatsApp દ્વારા સંદેશ મોકલો'}
-                  </span>
+                  <span>{c.submit}</span>
                 </button>
               </div>
             </form>
