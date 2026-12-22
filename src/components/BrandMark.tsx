@@ -7,26 +7,19 @@ interface BrandMarkProps {
 }
 
 /**
- * Banu Hashim Talimi Mission Foundation Emblem:
- * Prestige Gulf/Saudi-style identity pairing an open book (Deeni & Dunyavi knowledge),
- * rising symmetrical palm fronds (growth, resilience & heritage), and a guiding star.
+ * Official Banu Hashim Talimi Mission Crest (transparent PNG).
+ * Uses object-contain so the emblem keeps its natural aspect ratio and breathing room.
  */
 export const BrandMark: React.FC<BrandMarkProps> = ({
-  className = 'h-10 w-10',
-  fill = '#064E3B',
+  className = 'h-12 w-12',
 }) => {
   return (
-    <span
-      className={`relative inline-flex items-center justify-center rounded-xl overflow-hidden shrink-0 ring-1 ring-[#D4AF37]/50 shadow-sm ${className}`}
-      style={{ backgroundColor: fill }}
-    >
-      <img
-        src="/logo-mark.jpg"
-        alt="Banu Hashim Talimi Mission Emblem"
-        className="w-full h-full object-cover scale-[1.82]"
-        draggable={false}
-      />
-    </span>
+    <img
+      src="/logo-official.png"
+      alt="Banu Hashim Talimi Mission Official Logo"
+      className={`object-contain shrink-0 select-none ${className}`}
+      draggable={false}
+    />
   );
 };
 

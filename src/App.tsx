@@ -251,8 +251,8 @@ export default function App() {
 
       {/* BRAND POSITIONING STRIP */}
       <section className="bg-white border-b border-[#E4DFD3]">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-center flex flex-col items-center">
-          <BrandMark className="h-16 w-16 sm:h-20 sm:w-20 rounded-2xl mb-5 ring-2 ring-[#D4AF37]/50 shadow-md" />
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 text-center flex flex-col items-center">
+          <BrandMark className="h-28 w-28 sm:h-36 sm:w-36 md:h-40 md:w-40 mb-6 drop-shadow-[0_14px_30px_rgba(4,47,36,0.14)]" />
           <p
             className={`font-display font-semibold text-[#042F24] ${
               isRtl ? 'text-xl sm:text-2xl lg:text-3xl leading-[1.9]' : 'text-xl sm:text-2xl lg:text-3xl tracking-tight'
@@ -574,8 +574,8 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-white/10">
             <div>
-              <div className="flex items-center gap-3 mb-4">
-                <BrandMark className="h-10 w-10" fill="#064E3B" accent="#D4AF37" />
+              <div className="flex items-center gap-3.5 mb-4">
+                <BrandMark className="h-14 w-14 drop-shadow-[0_4px_12px_rgba(0,0,0,0.35)]" />
                 <div>
                   <p className="font-display font-bold text-lg text-[#FAF8F3] leading-tight">
                     {BRAND.name[lang]}

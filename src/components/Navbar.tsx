@@ -50,11 +50,7 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang }) => {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
         <a href="#home" className="flex items-center gap-3 group shrink-0">
-          <BrandMark
-            className="h-9 w-9 sm:h-10 sm:w-10 transition-transform duration-300 group-hover:scale-105"
-            fill={scrolled ? '#064E3B' : '#042F24'}
-            accent="#D4AF37"
-          />
+          <BrandMark className="h-11 w-11 sm:h-12 sm:w-12 transition-transform duration-300 group-hover:scale-105 drop-shadow-[0_2px_8px_rgba(4,47,36,0.2)]" />
           <div className="leading-tight">
             <p
               className={`font-display font-bold text-base sm:text-lg tracking-tight ${
