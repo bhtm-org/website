@@ -40,7 +40,7 @@ export const TeamSection: React.FC<TeamSectionProps> = ({ lang }) => {
           <p className="text-sm sm:text-base text-[#4C5D55] mt-3 leading-relaxed">{c.sub}</p>
         </div>
 
-        {/* Balanced 3-Column Leadership Showcase */}
+        {/* Unified Prestige 3-Column Leadership Showcase */}
         <div className="grid md:grid-cols-3 gap-6">
           {TEAM_ENTRIES.map((member) => {
             const isPatron = member.roleType === 'patron';
@@ -48,20 +48,14 @@ export const TeamSection: React.FC<TeamSectionProps> = ({ lang }) => {
             return (
               <article
                 key={member.id}
-                className={`relative rounded-2xl p-7 sm:p-8 flex flex-col overflow-hidden transition-all ${
-                  isPatron
-                    ? 'bg-[#042F24] text-[#FAF8F3] border border-[#D4AF37]/45 sanctuary-surface shadow-xl'
-                    : 'bg-white text-[#16231D] border border-[#E4DFD3] hover:border-[#064E3B]/45 hover:shadow-[0_14px_34px_rgba(4,47,36,0.06)] shadow-sm'
-                }`}
+                className="relative rounded-2xl p-7 sm:p-8 flex flex-col overflow-hidden bg-[#042F24] text-[#FAF8F3] border border-[#D4AF37]/45 sanctuary-surface shadow-xl transition-all hover:border-[#D4AF37]/80 hover:-translate-y-0.5"
               >
-                {isPatron && (
-                  <img
-                    src="/logo-official.png"
-                    alt=""
-                    aria-hidden="true"
-                    className="pointer-events-none select-none absolute -bottom-8 -right-8 h-40 w-40 object-contain opacity-[0.08]"
-                  />
-                )}
+                <img
+                  src="/logo-official.png"
+                  alt=""
+                  aria-hidden="true"
+                  className="pointer-events-none select-none absolute -bottom-8 -right-8 h-40 w-40 object-contain opacity-[0.08]"
+                />
                 <div className="relative z-10 flex flex-col flex-1">
                   <div className="flex items-center justify-between gap-3 mb-5">
                     <span
@@ -69,8 +63,8 @@ export const TeamSection: React.FC<TeamSectionProps> = ({ lang }) => {
                         isPatron
                           ? 'bg-[#D4AF37] text-[#042F24]'
                           : isConvener
-                          ? 'bg-[#064E3B] text-[#FAF8F3]'
-                          : 'bg-[#E8F2EE] text-[#064E3B]'
+                          ? 'bg-[#0B634B] text-[#FAF8F3] border border-[#D4AF37]/45'
+                          : 'bg-white/10 text-[#E9DFC4] border border-[#D4AF37]/35'
                       }`}
                     >
                       {isPatron || isConvener ? (
@@ -80,41 +74,22 @@ export const TeamSection: React.FC<TeamSectionProps> = ({ lang }) => {
                       )}
                       {member.role[lang]}
                     </span>
-                    <span
-                      className={`text-xs font-mono font-bold ${
-                        isPatron ? 'text-[#D4AF37]/85' : 'text-[#8A9890]'
-                      }`}
-                      dir="ltr"
-                    >
+                    <span className="text-xs font-mono font-bold text-[#D4AF37]/85" dir="ltr">
                       {String(member.id).padStart(2, '0')}
                     </span>
                   </div>
 
-                  <h3
-                    className={`font-display text-2xl sm:text-[1.75rem] font-bold leading-snug ${
-                      isPatron ? 'text-[#FAF8F3]' : 'text-[#042F24]'
-                    }`}
-                  >
+                  <h3 className="font-display text-2xl sm:text-[1.75rem] font-bold leading-snug text-[#FAF8F3]">
                     {member.name[lang]}
                   </h3>
 
-                  <p
-                    className={`text-sm mt-3 leading-relaxed flex-1 ${
-                      isPatron ? 'text-[#D7E2DC]' : 'text-[#4C5D55]'
-                    }`}
-                  >
+                  <p className="text-sm mt-3 leading-relaxed flex-1 text-[#D7E2DC]">
                     {member.bio[lang]}
                   </p>
 
                   {member.institution && (
-                    <div
-                      className={`mt-5 pt-4 border-t flex items-center gap-1.5 text-xs ${
-                        isPatron
-                          ? 'border-white/15 text-[#E9DFC4]'
-                          : 'border-[#EFECE3] text-[#61736B]'
-                      }`}
-                    >
-                      <MapPin className="h-3.5 w-3.5 text-[#B89122] shrink-0" />
+                    <div className="mt-5 pt-4 border-t border-white/15 flex items-center gap-1.5 text-xs text-[#E9DFC4]">
+                      <MapPin className="h-3.5 w-3.5 text-[#D4AF37] shrink-0" />
                       <span>{member.institution[lang]}</span>
                     </div>
                   )}
