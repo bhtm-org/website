@@ -9,24 +9,22 @@ interface TeamSectionProps {
 const COPY: Record<Lang, { eyebrow: string; heading: string; sub: string }> = {
   en: {
     eyebrow: 'Our Team',
-    heading: 'Leadership, Educators & Trustees',
-    sub: 'Guided by respected religious scholars, dedicated educators, and founding trustees committed to long-term educational and community progress.',
+    heading: 'Core Leadership',
+    sub: 'Guided by dedicated scholars committed to long-term educational and community progress.',
   },
   gu: {
     eyebrow: 'અમારી ટીમ',
-    heading: 'નેતૃત્વ, શિક્ષકો અને ટ્રસ્ટ સભ્યો',
-    sub: 'દીર્ઘકાલીન શૈક્ષણિક અને સામાજિક પ્રગતિ માટે સમર્પિત આદરણીય ઉલેમા, શિક્ષકો અને ટ્રસ્ટ સભ્યો.',
+    heading: 'મુખ્ય નેતૃત્વ',
+    sub: 'દીર્ઘકાલીન શૈક્ષણિક અને સામાજિક પ્રગતિ માટે સમર્પિત આદરણીય વિદ્વાનોના માર્ગદર્શન હેઠળ.',
   },
   ur: {
     eyebrow: 'ہماری ٹیم',
-    heading: 'قیادت، اساتذہ اور ٹرسٹی حضرات',
-    sub: 'معزز علماء کرام، مخلص اساتذہ اور بانی ٹرسٹی حضرات کی رہنمائی میں طویل المدتی تعلیمی اور سماجی ترقی کے لیے سرگرم ٹیم۔',
+    heading: 'مرکزی قیادت',
+    sub: 'طویل المدتی تعلیمی اور سماجی ترقی کے لیے سرگرم اور مخلص علماء کرام کی قیادت میں۔',
   },
 };
 
 export const TeamSection: React.FC<TeamSectionProps> = ({ lang }) => {
-  const leadership = TEAM_ENTRIES.slice(0, 2);
-  const members = TEAM_ENTRIES.slice(2);
   const c = COPY[lang];
 
   return (
@@ -42,70 +40,80 @@ export const TeamSection: React.FC<TeamSectionProps> = ({ lang }) => {
           <p className="text-sm sm:text-base text-[#4C5D55] mt-3 leading-relaxed">{c.sub}</p>
         </div>
 
-        {/* Patron & Convener */}
-        <div className="grid md:grid-cols-2 gap-6 mb-8">
-          {leadership.map((member) => (
-            <div
-              key={member.id}
-              className="relative rounded-2xl p-6 sm:p-8 bg-[#042F24] text-[#FAF8F3] border border-[#D4AF37]/40 overflow-hidden geometric-pattern shadow-lg"
-            >
-              <div className="relative z-10">
-                <div className="flex items-center justify-between gap-3 mb-4">
-                  <span
-                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold ${
-                      member.roleType === 'patron'
-                        ? 'bg-[#D4AF37] text-[#042F24]'
-                        : 'bg-[#0B634B] text-[#FAF8F3] border border-[#D4AF37]/40'
+        {/* Balanced 3-Column Leadership Showcase */}
+        <div className="grid md:grid-cols-3 gap-6">
+          {TEAM_ENTRIES.map((member) => {
+            const isPatron = member.roleType === 'patron';
+            const isConvener = member.roleType === 'convener';
+            return (
+              <article
+                key={member.id}
+                className={`relative rounded-2xl p-7 sm:p-8 flex flex-col overflow-hidden transition-all ${
+                  isPatron
+                    ? 'bg-[#042F24] text-[#FAF8F3] border border-[#D4AF37]/45 geometric-pattern shadow-xl'
+                    : 'bg-white text-[#16231D] border border-[#E4DFD3] hover:border-[#064E3B]/45 hover:shadow-[0_14px_34px_rgba(4,47,36,0.06)] shadow-sm'
+                }`}
+              >
+                <div className="relative z-10 flex flex-col flex-1">
+                  <div className="flex items-center justify-between gap-3 mb-5">
+                    <span
+                      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold ${
+                        isPatron
+                          ? 'bg-[#D4AF37] text-[#042F24]'
+                          : isConvener
+                          ? 'bg-[#064E3B] text-[#FAF8F3]'
+                          : 'bg-[#E8F2EE] text-[#064E3B]'
+                      }`}
+                    >
+                      {isPatron || isConvener ? (
+                        <ShieldCheck className="h-3.5 w-3.5" />
+                      ) : (
+                        <Users className="h-3.5 w-3.5" />
+                      )}
+                      {member.role[lang]}
+                    </span>
+                    <span
+                      className={`text-xs font-mono font-bold ${
+                        isPatron ? 'text-[#D4AF37]/85' : 'text-[#8A9890]'
+                      }`}
+                      dir="ltr"
+                    >
+                      {String(member.id).padStart(2, '0')}
+                    </span>
+                  </div>
+
+                  <h3
+                    className={`font-display text-2xl sm:text-[1.75rem] font-bold leading-snug ${
+                      isPatron ? 'text-[#FAF8F3]' : 'text-[#042F24]'
                     }`}
                   >
-                    <ShieldCheck className="h-3.5 w-3.5" />
-                    {member.role[lang]}
-                  </span>
-                  <span className="text-xs font-mono text-[#D4AF37]/80" dir="ltr">
-                    {String(member.id).padStart(2, '0')}
-                  </span>
-                </div>
-                <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#FAF8F3]">
-                  {member.name[lang]}
-                </h3>
-                <p className="text-sm text-[#D7E2DC] mt-3 leading-relaxed">
-                  {member.bio[lang]}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
+                    {member.name[lang]}
+                  </h3>
 
-        {/* Mission Members Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {members.map((member) => (
-            <article
-              key={member.id}
-              className="bg-white rounded-2xl p-6 border border-[#E4DFD3] hover:border-[#064E3B]/40 hover:shadow-[0_12px_30px_rgba(4,47,36,0.05)] transition-all flex flex-col"
-            >
-              <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#E8F2EE] text-[#064E3B] text-[11px] font-semibold">
-                  <Users className="h-3 w-3" />
-                  {member.role[lang]}
-                </span>
-                <span className="text-xs font-mono text-[#8A9890]" dir="ltr">
-                  {String(member.id).padStart(2, '0')}
-                </span>
-              </div>
-              <h3 className="font-display text-xl font-bold text-[#042F24] leading-snug">
-                {member.name[lang]}
-              </h3>
-              <p className="text-sm text-[#4C5D55] mt-2 leading-relaxed flex-1">
-                {member.bio[lang]}
-              </p>
-              {member.institution && (
-                <div className="mt-4 pt-3 border-t border-[#EFECE3] flex items-center gap-1.5 text-xs text-[#61736B]">
-                  <MapPin className="h-3.5 w-3.5 text-[#B89122] shrink-0" />
-                  <span>{member.institution[lang]}</span>
+                  <p
+                    className={`text-sm mt-3 leading-relaxed flex-1 ${
+                      isPatron ? 'text-[#D7E2DC]' : 'text-[#4C5D55]'
+                    }`}
+                  >
+                    {member.bio[lang]}
+                  </p>
+
+                  {member.institution && (
+                    <div
+                      className={`mt-5 pt-4 border-t flex items-center gap-1.5 text-xs ${
+                        isPatron
+                          ? 'border-white/15 text-[#E9DFC4]'
+                          : 'border-[#EFECE3] text-[#61736B]'
+                      }`}
+                    >
+                      <MapPin className="h-3.5 w-3.5 text-[#B89122] shrink-0" />
+                      <span>{member.institution[lang]}</span>
+                    </div>
+                  )}
                 </div>
-              )}
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
