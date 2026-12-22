@@ -113,8 +113,14 @@ export const JoinSection: React.FC<JoinSectionProps> = ({ lang }) => {
   return (
     <section
       id="involve"
-      className="py-20 sm:py-24 bg-[#042F24] text-[#FAF8F3] relative overflow-hidden geometric-pattern"
+      className="py-20 sm:py-24 bg-[#042F24] text-[#FAF8F3] relative overflow-hidden sanctuary-surface"
     >
+      <img
+        src="/logo-official.png"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute -bottom-16 -left-16 h-80 w-80 sm:h-96 sm:w-96 object-contain opacity-[0.055]"
+      />
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-12 gap-12 items-start">
           {/* Left copy */}

@@ -175,7 +175,7 @@ export default function App() {
               : 'linear-gradient(100deg, rgba(4,47,36,0.95) 0%, rgba(4,47,36,0.85) 45%, rgba(4,47,36,0.42) 78%, rgba(4,47,36,0.22) 100%)',
           }}
         />
-        <div className="absolute inset-0 geometric-pattern opacity-35 pointer-events-none" />
+        <div className="absolute inset-0 sanctuary-surface-hero pointer-events-none" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-20 w-full">
           <motion.div
@@ -310,8 +310,14 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-8 items-stretch">
             {/* Vision Card */}
-            <div className="lg:col-span-5 bg-[#042F24] text-[#FAF8F3] rounded-2xl p-8 sm:p-10 border border-[#D4AF37]/40 geometric-pattern flex flex-col justify-between shadow-lg">
-              <div>
+            <div className="relative overflow-hidden lg:col-span-5 bg-[#042F24] text-[#FAF8F3] rounded-2xl p-8 sm:p-10 border border-[#D4AF37]/40 sanctuary-surface flex flex-col justify-between shadow-lg">
+              <img
+                src="/logo-official.png"
+                alt=""
+                aria-hidden="true"
+                className="pointer-events-none select-none absolute -bottom-10 -right-10 h-56 w-56 object-contain opacity-[0.07]"
+              />
+              <div className="relative z-10">
                 <div className="h-12 w-12 rounded-xl bg-[#D4AF37]/20 text-[#D4AF37] flex items-center justify-center mb-6">
                   <Compass className="h-6 w-6" />
                 </div>
@@ -329,7 +335,7 @@ export default function App() {
                 </p>
               </div>
 
-              <div className="mt-8 pt-6 border-t border-white/15">
+              <div className="relative z-10 mt-8 pt-6 border-t border-white/15">
                 <p className="text-[11px] uppercase tracking-[0.2em] text-[#D4AF37] font-semibold">
                   {BRAND.valuesBanner[lang]}
                 </p>

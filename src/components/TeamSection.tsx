@@ -50,10 +50,18 @@ export const TeamSection: React.FC<TeamSectionProps> = ({ lang }) => {
                 key={member.id}
                 className={`relative rounded-2xl p-7 sm:p-8 flex flex-col overflow-hidden transition-all ${
                   isPatron
-                    ? 'bg-[#042F24] text-[#FAF8F3] border border-[#D4AF37]/45 geometric-pattern shadow-xl'
+                    ? 'bg-[#042F24] text-[#FAF8F3] border border-[#D4AF37]/45 sanctuary-surface shadow-xl'
                     : 'bg-white text-[#16231D] border border-[#E4DFD3] hover:border-[#064E3B]/45 hover:shadow-[0_14px_34px_rgba(4,47,36,0.06)] shadow-sm'
                 }`}
               >
+                {isPatron && (
+                  <img
+                    src="/logo-official.png"
+                    alt=""
+                    aria-hidden="true"
+                    className="pointer-events-none select-none absolute -bottom-8 -right-8 h-40 w-40 object-contain opacity-[0.08]"
+                  />
+                )}
                 <div className="relative z-10 flex flex-col flex-1">
                   <div className="flex items-center justify-between gap-3 mb-5">
                     <span
