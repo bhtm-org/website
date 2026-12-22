@@ -473,17 +473,6 @@ export const PHILOSOPHY_POINTS: PhilosophyPoint[] = [
 export const TEAM_ENTRIES: TeamEntry[] = [
   {
     id: 1,
-    name: { en: 'Maulana Samir Mehlaji', gu: 'મૌલાના સમીર મેહલાજી', ur: 'مولانا سمیر مہلاجی' },
-    role: { en: 'Patron (Sarparast)', gu: 'સરપરસ્ત', ur: 'سرپرست' },
-    roleType: 'patron',
-    bio: {
-      en: 'Patron and guiding voice of Banu Hashim Talimi Mission. The initiative was established under his counsel, and every strategic step is guided through consultation with him.',
-      gu: 'બનુ હાશિમ તાલીમી મિશનના સરપરસ્ત અને દુઆગો. જેમના મશવરાથી આ ટીમની સ્થાપના કરવામાં આવી છે અને દરેક કાર્ય તેમના માર્ગદર્શનથી આગળ વધે છે.',
-      ur: 'بنو ہاشم تعلیمی مشن کے سرپرست اور دعا گو، جن کے مشورے سے اس ٹیم کا قیام عمل میں آیا اور تمام امور انہی کی رہنمائی میں انجام دیے جاتے ہیں۔',
-    },
-  },
-  {
-    id: 2,
     name: { en: 'Maulana Mohammad Sarsawala', gu: 'મૌલાના મોહમ્મદ સારસાવાળા', ur: 'مولانا محمد سارسہ والا' },
     role: { en: 'Convener (Sanchalak)', gu: 'સંચાલક', ur: 'معتمد و ناظم' },
     roleType: 'convener',
@@ -494,7 +483,7 @@ export const TEAM_ENTRIES: TeamEntry[] = [
     },
   },
   {
-    id: 3,
+    id: 2,
     name: { en: 'Hafiz Asim Choise', gu: 'હાફિઝ આસિમ ચોઈસ', ur: 'حافظ عاصم چوئس' },
     role: { en: 'Mission Member', gu: 'સદસ્ય', ur: 'رکن مشن' },
     roleType: 'member',

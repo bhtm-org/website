@@ -40,8 +40,8 @@ export const TeamSection: React.FC<TeamSectionProps> = ({ lang }) => {
           <p className="text-sm sm:text-base text-[#4C5D55] mt-3 leading-relaxed">{c.sub}</p>
         </div>
 
-        {/* Unified Prestige 3-Column Leadership Showcase */}
-        <div className="grid md:grid-cols-3 gap-6">
+        {/* Unified Prestige 2-Column Leadership Showcase */}
+        <div className="grid md:grid-cols-2 gap-6 max-w-4xl">
           {TEAM_ENTRIES.map((member) => {
             const isPatron = member.roleType === 'patron';
             const isConvener = member.roleType === 'convener';
