@@ -10,6 +10,7 @@ import {
   Compass,
   Feather,
   GraduationCap,
+  Mail,
   MapPin,
   MessageCircle,
   Phone,
@@ -17,10 +18,11 @@ import {
   Target,
   Users,
 } from 'lucide-react';
-import { Navbar } from './components/Navbar';
+import { Navbar, PageView } from './components/Navbar';
 import { BrandMark, DividerStar } from './components/BrandMark';
 import { TeamSection } from './components/TeamSection';
 import { JoinSection } from './components/JoinSection';
+import { MediaPage } from './components/MediaPage';
 import {
   ABOUT,
   AUDIENCE_GROUPS,
@@ -119,11 +121,15 @@ const UI = {
   navFocus: { en: 'Areas of Focus', gu: 'મુખ્ય કાર્યક્ષેત્રો', ur: 'ہمارے شعبہ جات' },
   navServe: { en: 'Who We Aim to Serve', gu: 'અમે કોના માટે કાર્યરત છીએ', ur: 'ہمارا دائرہ کار' },
   navTeam: { en: 'Our Team', gu: 'અમારી ટીમ', ur: 'ہماری ٹیم' },
+  navMedia: { en: 'Media Gallery', gu: 'મીડિયા ગેલેરી', ur: 'میڈیا گیلری' },
   navInvolve: { en: 'Get Involved', gu: 'જોડાઓ', ur: 'شامل ہوں' },
 };
 
 export default function App() {
   const [lang, setLang] = useState<Lang>('en');
+  const [page, setPage] = useState<PageView>(() =>
+    typeof window !== 'undefined' && window.location.hash === '#/media' ? 'media' : 'home'
+  );
   const [showTop, setShowTop] = useState(false);
   const isRtl = lang === 'ur';
   const { scrollYProgress } = useScroll();
@@ -135,10 +141,42 @@ export default function App() {
   }, [lang, isRtl]);
 
   useEffect(() => {
+    const onHash = () => {
+      setPage(window.location.hash === '#/media' ? 'media' : 'home');
+    };
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
+  useEffect(() => {
     const onScroll = () => setShowTop(window.scrollY > 520);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  const handleNavigate = (target: PageView, hash?: string) => {
+    if (target === 'media') {
+      window.location.hash = '#/media';
+      setPage('media');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    const wasMedia = page === 'media';
+    setPage('home');
+    if (hash) {
+      window.history.replaceState(null, '', hash);
+      if (wasMedia) {
+        setTimeout(() => {
+          document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth' });
+        }, 60);
+      } else {
+        document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth' });
+      }
+    } else {
+      window.history.replaceState(null, '', '#home');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
 
   const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
 
@@ -156,7 +194,12 @@ export default function App() {
           isRtl ? 'origin-right' : 'origin-left'
         }`}
       />
-      <Navbar lang={lang} setLang={setLang} />
+      <Navbar lang={lang} setLang={setLang} page={page} onNavigate={handleNavigate} />
+
+      {page === 'media' ? (
+        <MediaPage lang={lang} onBackHome={() => handleNavigate('home', '#home')} />
+      ) : (
+        <>
 
       {/* 1. HERO SECTION */}
       <section className="relative min-h-[92vh] flex items-center overflow-hidden bg-[#042F24]">
@@ -574,6 +617,8 @@ export default function App() {
 
       {/* 9. JOIN OUR PURPOSE & CONTACT */}
       <JoinSection lang={lang} />
+        </>
+      )}
 
       {/* INSTITUTIONAL FOOTER */}
       <footer className="bg-[#032119] text-[#B8CBC2] border-t border-white/10 pt-14 pb-10">
@@ -601,10 +646,10 @@ export default function App() {
                 {UI.footerCol1[lang]}
               </h4>
               <ul className="space-y-2.5 text-sm">
-                <li><a href="#home" className="hover:text-white transition-colors">{UI.navHome[lang]}</a></li>
-                <li><a href="#about" className="hover:text-white transition-colors">{UI.navAbout[lang]}</a></li>
-                <li><a href="#vision-mission" className="hover:text-white transition-colors">{UI.navVM[lang]}</a></li>
-                <li><a href="#values" className="hover:text-white transition-colors">{UI.navValues[lang]}</a></li>
+                <li><a href="#home" onClick={(e) => { e.preventDefault(); handleNavigate('home', '#home'); }} className="hover:text-white transition-colors">{UI.navHome[lang]}</a></li>
+                <li><a href="#about" onClick={(e) => { e.preventDefault(); handleNavigate('home', '#about'); }} className="hover:text-white transition-colors">{UI.navAbout[lang]}</a></li>
+                <li><a href="#vision-mission" onClick={(e) => { e.preventDefault(); handleNavigate('home', '#vision-mission'); }} className="hover:text-white transition-colors">{UI.navVM[lang]}</a></li>
+                <li><a href="#values" onClick={(e) => { e.preventDefault(); handleNavigate('home', '#values'); }} className="hover:text-white transition-colors">{UI.navValues[lang]}</a></li>
               </ul>
             </div>
 
@@ -613,10 +658,11 @@ export default function App() {
                 {UI.footerCol2[lang]}
               </h4>
               <ul className="space-y-2.5 text-sm">
-                <li><a href="#focus" className="hover:text-white transition-colors">{UI.navFocus[lang]}</a></li>
-                <li><a href="#serve" className="hover:text-white transition-colors">{UI.navServe[lang]}</a></li>
-                <li><a href="#team" className="hover:text-white transition-colors">{UI.navTeam[lang]}</a></li>
-                <li><a href="#involve" className="hover:text-white transition-colors">{UI.navInvolve[lang]}</a></li>
+                <li><a href="#focus" onClick={(e) => { e.preventDefault(); handleNavigate('home', '#focus'); }} className="hover:text-white transition-colors">{UI.navFocus[lang]}</a></li>
+                <li><a href="#serve" onClick={(e) => { e.preventDefault(); handleNavigate('home', '#serve'); }} className="hover:text-white transition-colors">{UI.navServe[lang]}</a></li>
+                <li><a href="#team" onClick={(e) => { e.preventDefault(); handleNavigate('home', '#team'); }} className="hover:text-white transition-colors">{UI.navTeam[lang]}</a></li>
+                <li><a href="#/media" onClick={(e) => { e.preventDefault(); handleNavigate('media'); }} className="hover:text-white transition-colors">{UI.navMedia[lang]}</a></li>
+                <li><a href="#involve" onClick={(e) => { e.preventDefault(); handleNavigate('home', '#involve'); }} className="hover:text-white transition-colors">{UI.navInvolve[lang]}</a></li>
               </ul>
             </div>
 
@@ -646,6 +692,16 @@ export default function App() {
                     className="hover:text-white transition-colors"
                   >
                     WhatsApp
+                  </a>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Mail className="h-3.5 w-3.5 text-[#D4AF37] shrink-0" />
+                  <a
+                    href={`mailto:${BRAND.email}`}
+                    className="hover:text-white transition-colors break-all"
+                    dir="ltr"
+                  >
+                    {BRAND.email}
                   </a>
                 </div>
                 <div className="flex items-center gap-2">

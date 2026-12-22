@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Check, Copy, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
+import { Check, Copy, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
 import { BRAND, Lang } from '../data/evergreenData';
 
 interface JoinSectionProps {
@@ -183,10 +183,20 @@ export const JoinSection: React.FC<JoinSectionProps> = ({ lang }) => {
                 ))}
               </div>
 
-              <p className="mt-4 inline-flex items-center gap-1.5 text-xs text-[#C4D5CC]">
-                <MapPin className="h-3.5 w-3.5 text-[#D4AF37]" />
-                {BRAND.managedLine[lang]}
-              </p>
+              <div className="mt-4 flex flex-col gap-2 text-xs text-[#C4D5CC]">
+                <a
+                  href={`mailto:${BRAND.email}`}
+                  className="inline-flex items-center gap-1.5 hover:text-[#D4AF37] transition-colors"
+                  dir="ltr"
+                >
+                  <Mail className="h-3.5 w-3.5 text-[#D4AF37] shrink-0" />
+                  <span>{BRAND.email}</span>
+                </a>
+                <p className="inline-flex items-center gap-1.5">
+                  <MapPin className="h-3.5 w-3.5 text-[#D4AF37] shrink-0" />
+                  {BRAND.managedLine[lang]}
+                </p>
+              </div>
             </div>
           </div>
 

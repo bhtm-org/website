@@ -3,19 +3,24 @@ import { Menu, Phone, X } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 import { BRAND, Lang } from '../data/evergreenData';
 
+export type PageView = 'home' | 'media';
+
 interface NavbarProps {
   lang: Lang;
   setLang: (lang: Lang) => void;
+  page: PageView;
+  onNavigate: (page: PageView, hash?: string) => void;
 }
 
-const NAV_ITEMS = [
-  { href: '#home', en: 'Home', gu: 'હોમ', ur: 'ہوم' },
-  { href: '#about', en: 'About', gu: 'પરિચય', ur: 'تعارف' },
-  { href: '#vision-mission', en: 'Vision & Mission', gu: 'વિઝન અને મિશન', ur: 'وژن و مشن' },
-  { href: '#values', en: 'Values', gu: 'મૂલ્યો', ur: 'اقدار' },
-  { href: '#focus', en: 'Our Focus', gu: 'અમારું ફોકસ', ur: 'ہمارے اہداف' },
-  { href: '#team', en: 'Our Team', gu: 'અમારી ટીમ', ur: 'ہماری ٹیم' },
-  { href: '#involve', en: 'Get Involved', gu: 'જોડાઓ', ur: 'شامل ہوں' },
+const NAV_ITEMS: { hash: string; en: string; gu: string; ur: string; isMedia?: boolean }[] = [
+  { hash: '#home', en: 'Home', gu: 'હોમ', ur: 'ہوم' },
+  { hash: '#about', en: 'About', gu: 'પરિચય', ur: 'تعارف' },
+  { hash: '#vision-mission', en: 'Vision & Mission', gu: 'વિઝન અને મિશન', ur: 'وژن و مشن' },
+  { hash: '#values', en: 'Values', gu: 'મૂલ્યો', ur: 'اقدار' },
+  { hash: '#focus', en: 'Our Focus', gu: 'અમારું ફોકસ', ur: 'ہمارے اہداف' },
+  { hash: '#team', en: 'Our Team', gu: 'અમારી ટીમ', ur: 'ہماری ٹیم' },
+  { hash: '#/media', en: 'Media', gu: 'મીડિયા', ur: 'میڈیا', isMedia: true },
+  { hash: '#involve', en: 'Get Involved', gu: 'જોડાઓ', ur: 'شامل ہوں' },
 ];
 
 const CONTACT_LABEL: Record<Lang, string> = {
@@ -30,7 +35,7 @@ const CONTACT_CTA: Record<Lang, string> = {
   ur: 'رابطہ کریں',
 };
 
-export const Navbar: React.FC<NavbarProps> = ({ lang, setLang }) => {
+export const Navbar: React.FC<NavbarProps> = ({ lang, setLang, page, onNavigate }) => {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -39,6 +44,16 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang }) => {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  const handleLink = (item: (typeof NAV_ITEMS)[number], e: React.MouseEvent) => {
+    e.preventDefault();
+    setOpen(false);
+    if (item.isMedia) {
+      onNavigate('media');
+    } else {
+      onNavigate('home', item.hash);
+    }
+  };
 
   return (
     <header
@@ -49,7 +64,14 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang }) => {
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
-        <a href="#home" className="flex items-center gap-3 group shrink-0">
+        <a
+          href="#home"
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigate('home', '#home');
+          }}
+          className="flex items-center gap-3 group shrink-0"
+        >
           <BrandMark className="h-11 w-11 sm:h-12 sm:w-12 transition-transform duration-300 group-hover:scale-105 drop-shadow-[0_2px_8px_rgba(4,47,36,0.2)]" />
           <div className="leading-tight">
             <p
@@ -70,19 +92,27 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang }) => {
         </a>
 
         <nav className="hidden xl:flex items-center gap-5" aria-label="Main navigation">
-          {NAV_ITEMS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className={`text-[13px] font-medium transition-colors whitespace-nowrap ${
-                scrolled
-                  ? 'text-[#31423A] hover:text-[#064E3B]'
-                  : 'text-[#FAF8F3]/90 hover:text-[#D4AF37]'
-              }`}
-            >
-              {item[lang]}
-            </a>
-          ))}
+          {NAV_ITEMS.map((item) => {
+            const isActiveMedia = item.isMedia && page === 'media';
+            return (
+              <a
+                key={item.hash}
+                href={item.hash}
+                onClick={(e) => handleLink(item, e)}
+                className={`text-[13px] font-medium transition-colors whitespace-nowrap ${
+                  isActiveMedia
+                    ? scrolled
+                      ? 'text-[#064E3B] font-bold underline underline-offset-4 decoration-[#B89122]'
+                      : 'text-[#D4AF37] font-bold underline underline-offset-4'
+                    : scrolled
+                    ? 'text-[#31423A] hover:text-[#064E3B]'
+                    : 'text-[#FAF8F3]/90 hover:text-[#D4AF37]'
+                }`}
+              >
+                {item[lang]}
+              </a>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-2">
@@ -139,6 +169,10 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang }) => {
 
           <a
             href="#contact"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('home', '#contact');
+            }}
             className={`hidden sm:inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold tracking-wide transition-all ${
               scrolled
                 ? 'bg-[#064E3B] text-[#FAF8F3] hover:bg-[#0B634B]'
@@ -169,17 +203,25 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang }) => {
           <div className="flex flex-col gap-1">
             {NAV_ITEMS.map((item) => (
               <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className="px-3 py-2.5 rounded-lg text-sm font-medium text-[#16231D] hover:bg-[#E8F2EE] hover:text-[#064E3B]"
+                key={item.hash}
+                href={item.hash}
+                onClick={(e) => handleLink(item, e)}
+                className={`px-3 py-2.5 rounded-lg text-sm font-medium ${
+                  item.isMedia && page === 'media'
+                    ? 'bg-[#E8F2EE] text-[#064E3B] font-bold'
+                    : 'text-[#16231D] hover:bg-[#E8F2EE] hover:text-[#064E3B]'
+                }`}
               >
                 {item[lang]}
               </a>
             ))}
             <a
               href="#contact"
-              onClick={() => setOpen(false)}
+              onClick={(e) => {
+                e.preventDefault();
+                setOpen(false);
+                onNavigate('home', '#contact');
+              }}
               className="mt-2 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-[#064E3B] text-[#FAF8F3] text-sm font-semibold"
             >
               <Phone className="h-4 w-4" />

@@ -109,6 +109,7 @@ export const BRAND = {
     { raw: '8487018278', display: '+91 84870 18278' },
     { raw: '9428179547', display: '+91 94281 79547' },
   ],
+  email: 'banuhashimtalimimission@gmail.com',
 };
 
 export const ABOUT = {
