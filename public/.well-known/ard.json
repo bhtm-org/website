@@ -1,0 +1,27 @@
+{
+  "name": "Banu Hashim Talimi Mission",
+  "description": "Official educational and community initiative website managed by Banu Hashim Welfare Foundation, Anand, Gujarat.",
+  "url": "https://banuhashimtalimimission.org/",
+  "version": "1.0",
+  "resources": [
+    {
+      "name": "llms.txt",
+      "type": "text/markdown",
+      "url": "https://banuhashimtalimimission.org/llms.txt"
+    },
+    {
+      "name": "Sitemap",
+      "type": "application/xml",
+      "url": "https://banuhashimtalimimission.org/sitemap.xml"
+    },
+    {
+      "name": "Robots",
+      "type": "text/plain",
+      "url": "https://banuhashimtalimimission.org/robots.txt"
+    }
+  ],
+  "contact": {
+    "email": "banuhashimtalimimission@gmail.com",
+    "telephone": "+91-8487018278"
+  }
+}

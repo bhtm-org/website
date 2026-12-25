@@ -135,7 +135,11 @@ export const JoinSection: React.FC<JoinSectionProps> = ({ lang }) => {
       className="py-20 sm:py-24 bg-[#042F24] text-[#FAF8F3] relative overflow-hidden sanctuary-surface"
     >
       <img
-        src="/logo-official.png"
+        src="/logo-official.webp"
+                  width={400}
+                  height={400}
+                  loading="lazy"
+                  decoding="async"
         alt=""
         aria-hidden="true"
         className="pointer-events-none select-none absolute -bottom-16 -left-16 h-80 w-80 sm:h-96 sm:w-96 object-contain opacity-[0.055]"
@@ -256,7 +260,7 @@ export const JoinSection: React.FC<JoinSectionProps> = ({ lang }) => {
             >
               <div className="flex items-center justify-between gap-3 mb-5">
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#B89122]">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8A680E]">
                     {c.formEyebrow}
                   </p>
                   <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#042F24]">
@@ -363,7 +367,7 @@ export const JoinSection: React.FC<JoinSectionProps> = ({ lang }) => {
                     onClick={handleEmailSend}
                     className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-white text-[#064E3B] border border-[#064E3B]/35 text-sm font-bold hover:bg-[#E8F2EE] transition-all cursor-pointer"
                   >
-                    <Mail className="h-4 w-4 text-[#B89122]" />
+                    <Mail className="h-4 w-4 text-[#8A680E]" />
                     <span>{c.submitEmail}</span>
                   </button>
                 </div>

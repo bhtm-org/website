@@ -127,7 +127,11 @@ export const MediaPage: React.FC<MediaPageProps> = ({
       {/* Dedicated Header Banner */}
       <section className="relative pt-28 pb-16 sm:pt-32 sm:pb-20 bg-[#042F24] text-[#FAF8F3] overflow-hidden sanctuary-surface">
         <img
-          src="/logo-official.png"
+          src="/logo-official.webp"
+                  width={400}
+                  height={400}
+                  loading="lazy"
+                  decoding="async"
           alt=""
           aria-hidden="true"
           className="pointer-events-none select-none absolute -bottom-16 -right-12 h-72 w-72 object-contain opacity-[0.06]"
@@ -263,7 +267,7 @@ export const MediaPage: React.FC<MediaPageProps> = ({
                   }`}
                 >
                   <div>
-                    <p className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#B89122]">
+                    <p className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#8A680E]">
                       <MapPin className="h-3.5 w-3.5 shrink-0" />
                       <span>{item.location[lang]}</span>
                     </p>
@@ -275,7 +279,7 @@ export const MediaPage: React.FC<MediaPageProps> = ({
                     </p>
                   </div>
 
-                  <p className="mt-5 pt-3 border-t border-[#EFECE3] text-xs font-bold text-[#064E3B] group-hover:text-[#B89122] transition-colors">
+                  <p className="mt-5 pt-3 border-t border-[#EFECE3] text-xs font-bold text-[#064E3B] group-hover:text-[#8A680E] transition-colors">
                     {item.kind === 'video' ? c.watch : c.view}
                   </p>
                 </div>

@@ -15,8 +15,11 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
 }) => {
   return (
     <img
-      src="/logo-official.png"
+      src="/logo-official.webp"
       alt="Banu Hashim Talimi Mission Official Logo"
+      width={400}
+      height={400}
+      decoding="async"
       className={`object-contain shrink-0 select-none ${className}`}
       draggable={false}
     />

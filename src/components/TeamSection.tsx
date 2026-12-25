@@ -31,7 +31,7 @@ export const TeamSection: React.FC<TeamSectionProps> = ({ lang }) => {
     <section id="team" className="py-20 sm:py-24 bg-[#F3EFE6] border-t border-[#E4DFD3]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mb-12">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B89122] mb-2">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8A680E] mb-2">
             {c.eyebrow}
           </p>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#042F24] leading-tight">
@@ -51,7 +51,11 @@ export const TeamSection: React.FC<TeamSectionProps> = ({ lang }) => {
                 className="relative rounded-2xl p-7 sm:p-8 flex flex-col overflow-hidden bg-[#042F24] text-[#FAF8F3] border border-[#D4AF37]/45 sanctuary-surface shadow-xl transition-all hover:border-[#D4AF37]/80 hover:-translate-y-0.5"
               >
                 <img
-                  src="/logo-official.png"
+                  src="/logo-official.webp"
+                  width={400}
+                  height={400}
+                  loading="lazy"
+                  decoding="async"
                   alt=""
                   aria-hidden="true"
                   className="pointer-events-none select-none absolute -bottom-8 -right-8 h-40 w-40 object-contain opacity-[0.08]"

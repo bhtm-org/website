@@ -280,7 +280,7 @@ export const FOCUS_AREAS: FocusArea[] = [
   {
     id: 'educational-development',
     number: '01',
-    image: '/focus-education.jpg',
+    image: '/focus-education.webp',
     imageAlt: 'Quiet sunlit study desk with hardcover books and brass pen',
     title: { en: 'Educational Development', gu: 'શૈક્ષણિક વિકાસ', ur: 'تعلیمی ترقی' },
     description: {
@@ -297,7 +297,7 @@ export const FOCUS_AREAS: FocusArea[] = [
   {
     id: 'deeni-dunyavi',
     number: '02',
-    image: '/focus-deeni-dunyavi.jpg',
+    image: '/focus-deeni-dunyavi.webp',
     imageAlt: 'Carved wooden rehal beside contemporary books and brass astrolabe',
     title: { en: 'Deeni & Dunyavi Education', gu: 'દીની અને દુન્યવી શિક્ષણ', ur: 'دینی اور دنیاوی تعلیم' },
     description: {
@@ -314,7 +314,7 @@ export const FOCUS_AREAS: FocusArea[] = [
   {
     id: 'language-heritage',
     number: '03',
-    image: '/focus-heritage.jpg',
+    image: '/focus-heritage.webp',
     imageAlt: 'Antique manuscripts with bamboo reed qalam and emerald inkwell',
     title: { en: 'Language & Cultural Heritage', gu: 'ભાષા અને સાંસ્કૃતિક વારસો', ur: 'زبان اور ثقافتی ورثہ' },
     description: {
@@ -331,7 +331,7 @@ export const FOCUS_AREAS: FocusArea[] = [
   {
     id: 'student-potential',
     number: '04',
-    image: '/focus-guidance.jpg',
+    image: '/focus-guidance.webp',
     imageAlt: 'Sunlit library reading nook with wooden shelves and emerald cushions',
     title: { en: 'Student Potential & Guidance', gu: 'વિદ્યાર્થી ક્ષમતા અને માર્ગદર્શન', ur: 'صلاحیتوں کا نکھار اور رہنمائی' },
     description: {
@@ -348,7 +348,7 @@ export const FOCUS_AREAS: FocusArea[] = [
   {
     id: 'community-development',
     number: '05',
-    image: '/focus-community.jpg',
+    image: '/focus-community.webp',
     imageAlt: 'Serene Indo-Islamic courtyard pavilion surrounded by morning greenery',
     title: { en: 'Community Development', gu: 'સમાજનો વિકાસ', ur: 'سماجی ترقی اور تعاون' },
     description: {
