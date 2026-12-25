@@ -509,7 +509,7 @@ export default function App() {
             {BRAND.positioningTagline[lang]}
           </p>
           <p
-            className={`font-semibold text-[#8A680E] mt-2.5 ${
+            className={`font-semibold text-[#75570A] mt-2.5 ${
               isRtl ? 'text-sm' : 'text-[11px] sm:text-xs uppercase tracking-[0.2em]'
             }`}
           >
@@ -523,7 +523,7 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8A680E] mb-2">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#75570A] mb-2">
                 {ABOUT.eyebrow[lang]}
               </p>
               <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#042F24] leading-tight">
@@ -598,7 +598,7 @@ export default function App() {
             <div className="lg:col-span-7 bg-white rounded-2xl p-8 sm:p-10 border border-[#E4DFD3] shadow-[0_10px_32px_rgba(4,47,36,0.04)] flex flex-col">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8A680E]">
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#75570A]">
                     {MISSION.eyebrow[lang]}
                   </p>
                   <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#042F24] mt-2 leading-tight">
@@ -636,7 +636,7 @@ export default function App() {
       <section id="values" className="py-20 sm:py-24 bg-[#FAF8F3] border-t border-[#E4DFD3]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8A680E] mb-2">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#75570A] mb-2">
               {UI.valuesEyebrow[lang]}
             </p>
             <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#042F24]">
@@ -674,7 +674,7 @@ export default function App() {
       <section id="focus" className="py-20 sm:py-24 bg-[#F3EFE6] border-t border-[#E4DFD3]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-12">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8A680E] mb-2">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#75570A] mb-2">
               {UI.focusEyebrow[lang]}
             </p>
             <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#042F24] leading-tight">
@@ -719,7 +719,7 @@ export default function App() {
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-3">
-                      <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8A680E]">
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#75570A]">
                         {area.commitment[lang]}
                       </span>
                       <span className="font-mono text-xs font-bold text-[#8A9890]" dir="ltr">
@@ -745,7 +745,7 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-4 lg:sticky lg:top-28">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8A680E] mb-2">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#75570A] mb-2">
                 {UI.serveEyebrow[lang]}
               </p>
               <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#042F24] leading-tight">
@@ -763,7 +763,7 @@ export default function App() {
                   className="py-5 sm:py-6 flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-8"
                 >
                   <div className="sm:w-64 shrink-0 flex items-baseline gap-3">
-                    <span className="font-mono text-xs font-bold text-[#8A680E]" dir="ltr">
+                    <span className="font-mono text-xs font-bold text-[#75570A]" dir="ltr">
                       0{idx + 1}
                     </span>
                     <h3 className="font-display text-xl sm:text-2xl font-bold text-[#042F24]">
@@ -784,7 +784,7 @@ export default function App() {
       <section id="philosophy" className="py-20 sm:py-24 bg-[#FFFFFF] border-t border-[#E4DFD3]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-14">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8A680E] mb-2">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#75570A] mb-2">
               {UI.philEyebrow[lang]}
             </p>
             <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#042F24] leading-tight">
@@ -799,7 +799,7 @@ export default function App() {
                 key={pt.number}
                 className="rounded-2xl p-6 bg-[#FAF8F3] border border-[#E4DFD3] flex flex-col justify-between"
               >
-                <span className="font-mono text-xs font-bold text-[#8A680E]" dir="ltr">
+                <span className="font-mono text-xs font-bold text-[#75570A]" dir="ltr">
                   {pt.number}
                 </span>
                 <div className="mt-5">

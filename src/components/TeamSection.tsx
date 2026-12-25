@@ -31,7 +31,7 @@ export const TeamSection: React.FC<TeamSectionProps> = ({ lang }) => {
     <section id="team" className="py-20 sm:py-24 bg-[#F3EFE6] border-t border-[#E4DFD3]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mb-12">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8A680E] mb-2">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#75570A] mb-2">
             {c.eyebrow}
           </p>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#042F24] leading-tight">

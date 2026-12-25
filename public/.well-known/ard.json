@@ -1,27 +1,26 @@
 {
-  "name": "Banu Hashim Talimi Mission",
-  "description": "Official educational and community initiative website managed by Banu Hashim Welfare Foundation, Anand, Gujarat.",
-  "url": "https://banuhashimtalimimission.org/",
-  "version": "1.0",
-  "resources": [
+  "specVersion": "0.91",
+  "entries": [
     {
-      "name": "llms.txt",
+      "identifier": "urn:air:banuhashimtalimimission.org:docs:llms-summary",
+      "displayName": "Banu Hashim Talimi Mission Summary",
       "type": "text/markdown",
-      "url": "https://banuhashimtalimimission.org/llms.txt"
+      "url": "https://banuhashimtalimimission.org/llms.txt",
+      "representativeQueries": [
+        "What is Banu Hashim Talimi Mission?",
+        "Where is Banu Hashim Talimi Mission located?",
+        "How can I contact Banu Hashim Talimi Mission in Anand?"
+      ]
     },
     {
-      "name": "Sitemap",
+      "identifier": "urn:air:banuhashimtalimimission.org:docs:sitemap",
+      "displayName": "Official Sitemap",
       "type": "application/xml",
-      "url": "https://banuhashimtalimimission.org/sitemap.xml"
-    },
-    {
-      "name": "Robots",
-      "type": "text/plain",
-      "url": "https://banuhashimtalimimission.org/robots.txt"
+      "url": "https://banuhashimtalimimission.org/sitemap.xml",
+      "representativeQueries": [
+        "List pages on Banu Hashim Talimi Mission website",
+        "Find Gujarati and Urdu pages of Banu Hashim Talimi Mission"
+      ]
     }
-  ],
-  "contact": {
-    "email": "banuhashimtalimimission@gmail.com",
-    "telephone": "+91-8487018278"
-  }
+  ]
 }

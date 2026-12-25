@@ -3,3 +3,4 @@ Allow: /
 Disallow: /admin
 
 Sitemap: https://banuhashimtalimimission.org/sitemap.xml
+Agentmap: https://banuhashimtalimimission.org/.well-known/ard.json
