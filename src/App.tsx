@@ -229,12 +229,12 @@ export default function App() {
             className="max-w-3xl"
           >
             <p
-              className={`font-semibold text-[#E5C45A] ${
+              className={`text-[#E5C45A] ${
                 isRtl
-                  ? 'font-urdu-display font-normal text-2xl sm:text-3xl lg:text-[2.1rem] leading-[1.65]'
+                  ? 'font-urdu-display font-bold text-2xl sm:text-3xl lg:text-[2.15rem] leading-[1.7] py-0.5'
                   : lang === 'gu'
                   ? 'font-gu-display font-bold text-xl sm:text-2xl lg:text-[1.85rem] leading-[1.35]'
-                  : 'text-xs sm:text-[13px] uppercase tracking-[0.22em]'
+                  : 'font-semibold text-xs sm:text-[13px] uppercase tracking-[0.22em]'
               }`}
             >
               {BRAND.name[lang]}
@@ -242,7 +242,7 @@ export default function App() {
             <p
               className={`text-[#DDE8E2] ${
                 isRtl
-                  ? 'font-urdu text-sm sm:text-base font-medium mt-2 leading-[1.85] text-[#E6ECE9]'
+                  ? 'font-urdu text-sm sm:text-base font-medium mt-1.5 leading-[1.9] text-[#E6ECE9]'
                   : lang === 'gu'
                   ? 'font-gu text-sm sm:text-base font-medium mt-2 leading-[1.6] text-[#E6ECE9]'
                   : 'text-[11px] sm:text-xs uppercase tracking-[0.16em] mt-1.5 text-[#C9DAD1]'
@@ -254,7 +254,7 @@ export default function App() {
             <h1
               className={`font-display font-bold text-[#FAF8F3] mt-6 ${
                 isRtl
-                  ? 'text-4xl sm:text-5xl lg:text-[4rem] leading-[1.6]'
+                  ? 'font-urdu-display text-[2.15rem] sm:text-5xl lg:text-[3.75rem] leading-[1.65]'
                   : lang === 'gu'
                   ? 'font-gu-display text-[2.25rem] sm:text-5xl lg:text-[3.85rem] leading-[1.3]'
                   : 'text-4xl sm:text-6xl lg:text-[4.5rem] leading-[1.06] tracking-tight'

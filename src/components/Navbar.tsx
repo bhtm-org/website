@@ -122,18 +122,26 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang, page, onNavigate 
             className="flex items-center gap-2.5 group min-w-0 flex-1 xl:flex-none"
           >
             <BrandMark className="h-10 w-10 sm:h-11 sm:w-11 shrink-0 transition-transform duration-300 group-hover:scale-105 drop-shadow-[0_2px_8px_rgba(4,47,36,0.2)]" />
-            <div className="leading-tight min-w-0">
+            <div className="min-w-0">
               <p
-                className={`font-display font-bold text-[15px] sm:text-lg tracking-tight truncate ${
-                  scrolled || open ? 'text-[#042F24]' : 'text-[#FAF8F3]'
-                }`}
+                className={`font-display font-bold tracking-tight ${
+                  lang === 'ur'
+                    ? 'text-[15px] sm:text-lg leading-[1.55] font-urdu-display whitespace-nowrap'
+                    : lang === 'gu'
+                    ? 'text-[14px] sm:text-lg leading-[1.3] font-gu-display truncate'
+                    : 'text-[15px] sm:text-lg leading-tight truncate'
+                } ${scrolled || open ? 'text-[#042F24]' : 'text-[#FAF8F3]'}`}
               >
                 {BRAND.name[lang]}
               </p>
               <p
-                className={`text-[10px] sm:text-[11px] uppercase tracking-[0.12em] truncate ${
-                  scrolled || open ? 'text-[#4C5D55]' : 'text-[#D4AF37]'
-                }`}
+                className={`text-[10px] sm:text-[11px] truncate ${
+                  lang === 'ur'
+                    ? 'leading-[1.4] font-urdu'
+                    : lang === 'gu'
+                    ? 'leading-[1.35] font-gu'
+                    : 'uppercase tracking-[0.12em] leading-tight'
+                } ${scrolled || open ? 'text-[#4C5D55]' : 'text-[#D4AF37]'}`}
               >
                 {BRAND.location[lang]}
               </p>

@@ -18,7 +18,7 @@
   --font-sans: "Plus Jakarta Sans", "Noto Sans Gujarati", system-ui, -apple-system, sans-serif;
   --font-gujarati: "Noto Sans Gujarati", "Plus Jakarta Sans", system-ui, sans-serif;
   --font-gujarati-display: "Noto Serif Gujarati", "Noto Sans Gujarati", serif;
-  --font-urdu-display: "Gulzar", "Noto Naskh Arabic", serif;
+  --font-urdu-display: "Noto Naskh Arabic", "Gulzar", serif;
   --font-urdu: "Noto Naskh Arabic", "Plus Jakarta Sans", sans-serif;
 }
 
@@ -62,14 +62,14 @@ body {
 
 .font-urdu {
   font-family: var(--font-urdu);
-  line-height: 1.9;
+  line-height: 1.95;
   letter-spacing: 0 !important;
 }
 
 .font-urdu-display {
   font-family: var(--font-urdu-display);
-  font-weight: 400;
-  line-height: 1.85;
+  font-weight: 700;
+  line-height: 1.75;
   letter-spacing: 0 !important;
 }
 
@@ -78,8 +78,8 @@ body {
 [dir="rtl"] h3,
 [dir="rtl"] .font-display {
   font-family: var(--font-urdu-display);
-  font-weight: 400;
-  line-height: 1.82;
+  font-weight: 700;
+  line-height: 1.7;
   letter-spacing: 0 !important;
 }
 
