@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://banu-hashim-talimi-mission.vercel.app/sitemap.xml

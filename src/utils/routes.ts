@@ -1,0 +1,183 @@
+import { Lang } from '../data/evergreenData';
+
+export type PageView = 'home' | 'media';
+export type MediaFilter = 'all' | 'video' | 'photo';
+
+export interface RouteState {
+  lang: Lang;
+  page: PageView;
+  section: string; // e.g. 'home', 'about', 'vision-mission', 'values', 'focus', 'serve', 'philosophy', 'team', 'involve', 'contact'
+  mediaFilter: MediaFilter;
+  mediaItemId: string | null;
+}
+
+export const SECTION_SLUGS: Record<string, string> = {
+  home: '',
+  about: 'about',
+  'vision-mission': 'vision-mission',
+  values: 'values',
+  focus: 'focus',
+  serve: 'serve',
+  philosophy: 'philosophy',
+  team: 'team',
+  involve: 'get-involved',
+  contact: 'contact',
+};
+
+const SLUG_TO_SECTION: Record<string, string> = {
+  '': 'home',
+  home: 'home',
+  about: 'about',
+  'vision-mission': 'vision-mission',
+  vision: 'vision-mission',
+  mission: 'vision-mission',
+  values: 'values',
+  focus: 'focus',
+  serve: 'serve',
+  philosophy: 'philosophy',
+  team: 'team',
+  leadership: 'team',
+  'get-involved': 'involve',
+  involve: 'involve',
+  join: 'involve',
+  contact: 'contact',
+};
+
+export const SECTION_DOM_ID: Record<string, string> = {
+  home: 'home',
+  about: 'about',
+  'vision-mission': 'vision-mission',
+  values: 'values',
+  focus: 'focus',
+  serve: 'serve',
+  philosophy: 'philosophy',
+  team: 'team',
+  involve: 'involve',
+  contact: 'contact',
+};
+
+export function parseRoute(pathname: string, hash: string, fallbackLang: Lang = 'en'): RouteState {
+  // Support legacy hash routes like #/media or #about
+  const cleanHash = (hash || '').replace(/^#\/?/, '').trim();
+  let workingPath = (pathname || '/').replace(/^\/+|\/+$/g, '');
+
+  if ((!workingPath || workingPath === 'index.html') && cleanHash) {
+    workingPath = cleanHash;
+  }
+
+  const parts = workingPath
+    .split('/')
+    .map((p) => decodeURIComponent(p).trim().toLowerCase())
+    .filter(Boolean);
+
+  let lang: Lang = fallbackLang;
+  if (parts[0] === 'en' || parts[0] === 'gu' || parts[0] === 'ur') {
+    lang = parts.shift() as Lang;
+  }
+
+  if (parts[0] === 'media') {
+    const sub = parts[1];
+    if (!sub || sub === 'all') {
+      return { lang, page: 'media', section: 'home', mediaFilter: 'all', mediaItemId: null };
+    }
+    if (sub === 'videos' || sub === 'video') {
+      return { lang, page: 'media', section: 'home', mediaFilter: 'video', mediaItemId: null };
+    }
+    if (sub === 'photos' || sub === 'photo' || sub === 'posters') {
+      return { lang, page: 'media', section: 'home', mediaFilter: 'photo', mediaItemId: null };
+    }
+    return { lang, page: 'media', section: 'home', mediaFilter: 'all', mediaItemId: sub };
+  }
+
+  const slug = parts[0] || '';
+  const section = SLUG_TO_SECTION[slug] || 'home';
+  return { lang, page: 'home', section, mediaFilter: 'all', mediaItemId: null };
+}
+
+export function buildPath(state: {
+  lang: Lang;
+  page: PageView;
+  section?: string;
+  mediaFilter?: MediaFilter;
+  mediaItemId?: string | null;
+}): string {
+  const prefix = state.lang === 'en' ? '' : `/${state.lang}`;
+
+  if (state.page === 'media') {
+    if (state.mediaItemId) {
+      return `${prefix}/media/${state.mediaItemId}`;
+    }
+    if (state.mediaFilter === 'video') {
+      return `${prefix}/media/videos`;
+    }
+    if (state.mediaFilter === 'photo') {
+      return `${prefix}/media/photos`;
+    }
+    return `${prefix}/media`;
+  }
+
+  const sectionKey = state.section || 'home';
+  const slug = SECTION_SLUGS[sectionKey] ?? '';
+  if (!slug) {
+    return prefix || '/';
+  }
+  return `${prefix}/${slug}`;
+}
+
+export const ROUTE_TITLES: Record<string, Record<Lang, string>> = {
+  home: {
+    en: 'Banu Hashim Talimi Mission | Knowledge, Values & Community Progress',
+    gu: 'બનુ હાશિમ તાલીમી મિશન | જ્ઞાન, મૂલ્યો અને સમાજની પ્રગતિ',
+    ur: 'بنو ہاشم تعلیمی مشن | علم، اقدار اور معاشرے کی ترقی',
+  },
+  about: {
+    en: 'About Us | Banu Hashim Talimi Mission',
+    gu: 'અમારો પરિચય | બનુ હાશિમ તાલીમી મિશન',
+    ur: 'ہمارا تعارف | بنو ہاشم تعلیمی مشن',
+  },
+  'vision-mission': {
+    en: 'Vision & Mission | Banu Hashim Talimi Mission',
+    gu: 'વિઝન અને મિશન | બનુ હાશિમ તાલીમી મિશન',
+    ur: 'وژن اور مشن | بنو ہاشم تعلیمی مشن',
+  },
+  values: {
+    en: 'What We Stand For | Banu Hashim Talimi Mission',
+    gu: 'અમારા મૂલ્યો | બનુ હાશિમ તાલીમી મિશન',
+    ur: 'ہماری اقدار | بنو ہاشم تعلیمی مشن',
+  },
+  focus: {
+    en: 'Our Areas of Focus | Banu Hashim Talimi Mission',
+    gu: 'અમારા મુખ્ય કાર્યક્ષેત્રો | બનુ હાશિમ તાલીમી મિશન',
+    ur: 'ہمارے نمایاں شعبہ جات | بنو ہاشم تعلیمی مشن',
+  },
+  serve: {
+    en: 'Who We Aim to Serve | Banu Hashim Talimi Mission',
+    gu: 'અમે કોના માટે કાર્યરત છીએ | બનુ હાશિમ તાલીમી મિશન',
+    ur: 'ہمارا دائرہ کار | بنو ہاشم تعلیمی مشن',
+  },
+  philosophy: {
+    en: 'Our Philosophy | Banu Hashim Talimi Mission',
+    gu: 'અમારી વિચારધારા | બનુ હાશિમ તાલીમી મિશન',
+    ur: 'ہمارا تعلیمی فلسفہ | بنو ہاشم تعلیمی مشن',
+  },
+  team: {
+    en: 'Core Leadership | Banu Hashim Talimi Mission',
+    gu: 'મુખ્ય નેતૃત્વ | બનુ હાશિમ તાલીમી મિશન',
+    ur: 'مرکزی قیادت | بنو ہاشم تعلیمی مشن',
+  },
+  involve: {
+    en: 'Join Our Purpose | Banu Hashim Talimi Mission',
+    gu: 'અમારા ઉદ્દેશ્ય સાથે જોડાઓ | બનુ હાશિમ તાલીમી મિશન',
+    ur: 'ہمارے مقصد میں شامل ہوں | بنو ہاشم تعلیمی مشن',
+  },
+  contact: {
+    en: 'Contact Us | Banu Hashim Talimi Mission',
+    gu: 'સંપર્ક | બનુ હાશિમ તાલીમી મિશન',
+    ur: 'رابطہ کریں | بنو ہاشم تعلیمی مشن',
+  },
+  media: {
+    en: 'Media Gallery | Banu Hashim Talimi Mission',
+    gu: 'મીડિયા ગેલેરી | બનુ હાશિમ તાલીમી મિશન',
+    ur: 'میڈیا گیلری | بنو ہاشم تعلیمی مشن',
+  },
+};

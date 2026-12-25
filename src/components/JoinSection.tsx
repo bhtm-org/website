@@ -7,13 +7,13 @@ interface JoinSectionProps {
 }
 
 const ROLES = [
-  { id: 'Student', en: 'Student', gu: 'વિદ્યાર્થી', ur: 'طالب علم' },
-  { id: 'Parent or Family', en: 'Parent', gu: 'વાલી', ur: 'والدین' },
-  { id: 'Educator or Teacher', en: 'Educator', gu: 'શિક્ષક', ur: 'استاد' },
-  { id: 'Religious Scholar', en: 'Scholar', gu: 'વિદ્વાન', ur: 'عالم دین' },
-  { id: 'Volunteer', en: 'Volunteer', gu: 'સ્વયંસેવક', ur: 'رضاکار' },
-  { id: 'Institution', en: 'Institution', gu: 'સંસ્થા', ur: 'ادارہ' },
-  { id: 'Well-Wisher', en: 'Well-Wisher', gu: 'શુભેચ્છક', ur: 'خیر خواہ' },
+  { id: 'Student', slug: 'student', en: 'Student', gu: 'વિદ્યાર્થી', ur: 'طالب علم' },
+  { id: 'Parent or Family', slug: 'parent', en: 'Parent', gu: 'વાલી', ur: 'والدین' },
+  { id: 'Educator or Teacher', slug: 'educator', en: 'Educator', gu: 'શિક્ષક', ur: 'استاد' },
+  { id: 'Religious Scholar', slug: 'scholar', en: 'Scholar', gu: 'વિદ્વાન', ur: 'عالم دین' },
+  { id: 'Volunteer', slug: 'volunteer', en: 'Volunteer', gu: 'સ્વયંસેવક', ur: 'رضاکار' },
+  { id: 'Institution', slug: 'institution', en: 'Institution', gu: 'સંસ્થા', ur: 'ادارہ' },
+  { id: 'Well-Wisher', slug: 'well-wisher', en: 'Well-Wisher', gu: 'શુભેચ્છક', ur: 'خیر خواہ' },
 ];
 
 const COPY = {
@@ -74,7 +74,14 @@ const COPY = {
 };
 
 export const JoinSection: React.FC<JoinSectionProps> = ({ lang }) => {
-  const [role, setRole] = useState(ROLES[0].id);
+  const [role, setRole] = useState(() => {
+    if (typeof window !== 'undefined') {
+      const param = new URLSearchParams(window.location.search).get('role')?.toLowerCase();
+      const found = ROLES.find((r) => r.slug === param);
+      if (found) return found.id;
+    }
+    return ROLES[0].id;
+  });
   const [name, setName] = useState('');
   const [city, setCity] = useState('Anand');
   const [note, setNote] = useState('');
@@ -229,7 +236,12 @@ export const JoinSection: React.FC<JoinSectionProps> = ({ lang }) => {
                       <button
                         key={item.id}
                         type="button"
-                        onClick={() => setRole(item.id)}
+                        onClick={() => {
+                          setRole(item.id);
+                          const url = new URL(window.location.href);
+                          url.searchParams.set('role', item.slug);
+                          window.history.replaceState(null, '', `${url.pathname}${url.search}`);
+                        }}
                         className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
                           active
                             ? 'bg-[#064E3B] text-[#FAF8F3] border-[#064E3B]'

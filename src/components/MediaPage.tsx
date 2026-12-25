@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
+  Check,
+  Copy,
   Film,
   Image as ImageIcon,
   MapPin,
@@ -10,10 +12,15 @@ import {
 } from 'lucide-react';
 import { BRAND, Lang } from '../data/evergreenData';
 import { MEDIA_ITEMS, MediaItem } from '../data/mediaData';
+import { MediaFilter, buildPath } from '../utils/routes';
 import { DividerStar } from './BrandMark';
 
 interface MediaPageProps {
   lang: Lang;
+  filter: MediaFilter;
+  activeItemId: string | null;
+  onFilterChange: (filter: MediaFilter) => void;
+  onSelectItem: (id: string | null) => void;
   onBackHome: () => void;
 }
 
@@ -70,9 +77,18 @@ const COPY: Record<
   },
 };
 
-export const MediaPage: React.FC<MediaPageProps> = ({ lang, onBackHome }) => {
-  const [filter, setFilter] = useState<'all' | 'video' | 'photo'>('all');
-  const [active, setActive] = useState<MediaItem | null>(null);
+export const MediaPage: React.FC<MediaPageProps> = ({
+  lang,
+  filter,
+  activeItemId,
+  onFilterChange,
+  onSelectItem,
+  onBackHome,
+}) => {
+  const [copiedLink, setCopiedLink] = useState(false);
+  const active: MediaItem | null = activeItemId
+    ? MEDIA_ITEMS.find((i) => i.id === activeItemId) || null
+    : null;
   const isRtl = lang === 'ur';
   const c = COPY[lang];
   const BackArrow = isRtl ? ArrowRight : ArrowLeft;
@@ -82,16 +98,29 @@ export const MediaPage: React.FC<MediaPageProps> = ({ lang, onBackHome }) => {
   const items = MEDIA_ITEMS.filter((i) => (filter === 'all' ? true : i.kind === filter));
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-  }, []);
+    if (!activeItemId) {
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    }
+  }, [activeItemId]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setActive(null);
+      if (e.key === 'Escape') onSelectItem(null);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, []);
+  }, [onSelectItem]);
+
+  const handleCopyItemLink = async (itemId: string) => {
+    const url = `${window.location.origin}${buildPath({ lang, page: 'media', mediaItemId: itemId })}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopiedLink(true);
+      setTimeout(() => setCopiedLink(false), 2000);
+    } catch {
+      setCopiedLink(false);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-[#FAF8F3]">
@@ -140,11 +169,19 @@ export const MediaPage: React.FC<MediaPageProps> = ({ lang, onBackHome }) => {
                 { key: 'photo', label: c.photos, count: photoCount },
               ].map((t) => {
                 const selected = filter === t.key;
+                const targetHref = buildPath({
+                  lang,
+                  page: 'media',
+                  mediaFilter: t.key as MediaFilter,
+                });
                 return (
-                  <button
+                  <a
                     key={t.key}
-                    type="button"
-                    onClick={() => setFilter(t.key as 'all' | 'video' | 'photo')}
+                    href={targetHref}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onFilterChange(t.key as MediaFilter);
+                    }}
                     className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-all cursor-pointer ${
                       selected
                         ? 'bg-[#064E3B] text-[#FAF8F3] border-[#064E3B] shadow-sm'
@@ -159,7 +196,7 @@ export const MediaPage: React.FC<MediaPageProps> = ({ lang, onBackHome }) => {
                     >
                       {t.count}
                     </span>
-                  </button>
+                  </a>
                 );
               })}
             </div>
@@ -169,7 +206,7 @@ export const MediaPage: React.FC<MediaPageProps> = ({ lang, onBackHome }) => {
             {items.map((item) => (
               <article
                 key={item.id}
-                onClick={() => setActive(item)}
+                onClick={() => onSelectItem(item.id)}
                 className={`group bg-white rounded-2xl overflow-hidden border border-[#E4DFD3] hover:border-[#064E3B]/45 hover:shadow-[0_14px_34px_rgba(4,47,36,0.08)] transition-all flex flex-col cursor-pointer ${
                   item.featured && filter === 'all' ? 'sm:col-span-2 lg:col-span-2 lg:grid lg:grid-cols-12' : ''
                 }`}
@@ -254,7 +291,7 @@ export const MediaPage: React.FC<MediaPageProps> = ({ lang, onBackHome }) => {
       {active && (
         <div
           className="fixed inset-0 z-[80] bg-[#031A14]/90 backdrop-blur-sm flex items-center justify-center p-4"
-          onClick={() => setActive(null)}
+          onClick={() => onSelectItem(null)}
           role="dialog"
           aria-modal="true"
         >
@@ -262,7 +299,7 @@ export const MediaPage: React.FC<MediaPageProps> = ({ lang, onBackHome }) => {
             className="relative w-full max-w-4xl bg-[#042F24] rounded-2xl overflow-hidden border border-[#D4AF37]/40 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-white/10">
+            <div className="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-white/10">
               <div className="min-w-0">
                 <p className="text-[11px] text-[#D4AF37] font-semibold truncate">
                   {active.location[lang]}
@@ -271,14 +308,37 @@ export const MediaPage: React.FC<MediaPageProps> = ({ lang, onBackHome }) => {
                   {active.title[lang]}
                 </h3>
               </div>
-              <button
-                type="button"
-                onClick={() => setActive(null)}
-                aria-label={c.close}
-                className="p-2 rounded-full bg-white/10 text-[#FAF8F3] hover:bg-white/20 transition-colors cursor-pointer shrink-0"
-              >
-                <X className="h-4 w-4" />
-              </button>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => handleCopyItemLink(active.id)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 text-[#F0D578] hover:bg-white/20 text-xs font-semibold transition-colors cursor-pointer"
+                  aria-label="Copy direct link"
+                >
+                  {copiedLink ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                  <span className="hidden sm:inline">
+                    {copiedLink
+                      ? lang === 'en'
+                        ? 'Copied'
+                        : lang === 'gu'
+                        ? 'કોપી થયું'
+                        : 'کاپی ہو گیا'
+                      : lang === 'en'
+                      ? 'Copy Link'
+                      : lang === 'gu'
+                      ? 'લિંક કોપી'
+                      : 'لنک کاپی'}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onSelectItem(null)}
+                  aria-label={c.close}
+                  className="p-2 rounded-full bg-white/10 text-[#FAF8F3] hover:bg-white/20 transition-colors cursor-pointer"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
             </div>
 
             <div className="bg-black flex items-center justify-center max-h-[72vh] overflow-hidden">

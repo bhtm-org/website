@@ -24,6 +24,13 @@ import { TeamSection } from './components/TeamSection';
 import { JoinSection } from './components/JoinSection';
 import { MediaPage } from './components/MediaPage';
 import {
+  MediaFilter,
+  ROUTE_TITLES,
+  SECTION_DOM_ID,
+  buildPath,
+  parseRoute,
+} from './utils/routes';
+import {
   ABOUT,
   AUDIENCE_GROUPS,
   BRAND,
@@ -126,26 +133,63 @@ const UI = {
 };
 
 export default function App() {
-  const [lang, setLang] = useState<Lang>('en');
-  const [page, setPage] = useState<PageView>(() =>
-    typeof window !== 'undefined' && window.location.hash === '#/media' ? 'media' : 'home'
-  );
+  const initialRoute =
+    typeof window !== 'undefined'
+      ? parseRoute(window.location.pathname, window.location.hash, 'en')
+      : { lang: 'en' as Lang, page: 'home' as PageView, section: 'home', mediaFilter: 'all' as MediaFilter, mediaItemId: null };
+
+  const [lang, setLangState] = useState<Lang>(initialRoute.lang);
+  const [page, setPage] = useState<PageView>(initialRoute.page);
+  const [activeSection, setActiveSection] = useState<string>(initialRoute.section);
+  const [mediaFilter, setMediaFilter] = useState<MediaFilter>(initialRoute.mediaFilter);
+  const [mediaItemId, setMediaItemId] = useState<string | null>(initialRoute.mediaItemId);
   const [showTop, setShowTop] = useState(false);
   const isRtl = lang === 'ur';
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 30, restDelta: 0.001 });
 
+  // Sync HTML lang/dir and per-route SEO title
   useEffect(() => {
     document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
     document.documentElement.lang = lang;
-  }, [lang, isRtl]);
+    const titleKey = page === 'media' ? 'media' : activeSection;
+    document.title = (ROUTE_TITLES[titleKey] || ROUTE_TITLES.home)[lang];
+  }, [lang, isRtl, page, activeSection]);
 
+  // Initial deep-link scroll on direct URL load (e.g. /team, /gu/focus, /ur/contact)
   useEffect(() => {
-    const onHash = () => {
-      setPage(window.location.hash === '#/media' ? 'media' : 'home');
+    if (initialRoute.page === 'home' && initialRoute.section !== 'home') {
+      const domId = SECTION_DOM_ID[initialRoute.section] || initialRoute.section;
+      setTimeout(() => {
+        document.getElementById(domId)?.scrollIntoView({ behavior: 'smooth' });
+      }, 120);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Browser Back / Forward navigation support
+  useEffect(() => {
+    const onPop = () => {
+      const next = parseRoute(window.location.pathname, window.location.hash, 'en');
+      setLangState(next.lang);
+      setPage(next.page);
+      setActiveSection(next.section);
+      setMediaFilter(next.mediaFilter);
+      setMediaItemId(next.mediaItemId);
+      if (next.page === 'home') {
+        if (next.section === 'home') {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          setTimeout(() => {
+            document
+              .getElementById(SECTION_DOM_ID[next.section] || next.section)
+              ?.scrollIntoView({ behavior: 'smooth' });
+          }, 80);
+        }
+      }
     };
-    window.addEventListener('hashchange', onHash);
-    return () => window.removeEventListener('hashchange', onHash);
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
   }, []);
 
   useEffect(() => {
@@ -154,28 +198,68 @@ export default function App() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const handleNavigate = (target: PageView, hash?: string) => {
+  const pushUrl = (next: {
+    lang: Lang;
+    page: PageView;
+    section?: string;
+    mediaFilter?: MediaFilter;
+    mediaItemId?: string | null;
+  }) => {
+    const url = buildPath(next);
+    if (window.location.pathname !== url || window.location.hash) {
+      window.history.pushState(null, '', url);
+    }
+  };
+
+  const setLang = (nextLang: Lang) => {
+    setLangState(nextLang);
+    pushUrl({
+      lang: nextLang,
+      page,
+      section: activeSection,
+      mediaFilter,
+      mediaItemId,
+    });
+  };
+
+  const handleNavigate = (target: PageView, section = 'home') => {
     if (target === 'media') {
-      window.location.hash = '#/media';
       setPage('media');
+      setMediaFilter('all');
+      setMediaItemId(null);
+      pushUrl({ lang, page: 'media', mediaFilter: 'all', mediaItemId: null });
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
+
     const wasMedia = page === 'media';
     setPage('home');
-    if (hash) {
-      window.history.replaceState(null, '', hash);
-      if (wasMedia) {
-        setTimeout(() => {
-          document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth' });
-        }, 60);
-      } else {
-        document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth' });
-      }
-    } else {
-      window.history.replaceState(null, '', '#home');
+    setActiveSection(section);
+    setMediaItemId(null);
+    pushUrl({ lang, page: 'home', section });
+
+    if (section === 'home') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      const domId = SECTION_DOM_ID[section] || section;
+      setTimeout(
+        () => {
+          document.getElementById(domId)?.scrollIntoView({ behavior: 'smooth' });
+        },
+        wasMedia ? 80 : 0
+      );
     }
+  };
+
+  const handleMediaFilter = (nextFilter: MediaFilter) => {
+    setMediaFilter(nextFilter);
+    setMediaItemId(null);
+    pushUrl({ lang, page: 'media', mediaFilter: nextFilter, mediaItemId: null });
+  };
+
+  const handleMediaItem = (id: string | null) => {
+    setMediaItemId(id);
+    pushUrl({ lang, page: 'media', mediaFilter, mediaItemId: id });
   };
 
   const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
@@ -194,10 +278,23 @@ export default function App() {
           isRtl ? 'origin-right' : 'origin-left'
         }`}
       />
-      <Navbar lang={lang} setLang={setLang} page={page} onNavigate={handleNavigate} />
+      <Navbar
+        lang={lang}
+        setLang={setLang}
+        page={page}
+        activeSection={activeSection}
+        onNavigate={handleNavigate}
+      />
 
       {page === 'media' ? (
-        <MediaPage lang={lang} onBackHome={() => handleNavigate('home', '#home')} />
+        <MediaPage
+          lang={lang}
+          filter={mediaFilter}
+          activeItemId={mediaItemId}
+          onFilterChange={handleMediaFilter}
+          onSelectItem={handleMediaItem}
+          onBackHome={() => handleNavigate('home', 'home')}
+        />
       ) : (
         <>
 
@@ -283,14 +380,22 @@ export default function App() {
 
             <div className="mt-9 flex flex-wrap items-center gap-3.5">
               <a
-                href="#about"
+                href={buildPath({ lang, page: 'home', section: 'about' })}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavigate('home', 'about');
+                }}
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#D4AF37] text-[#042F24] text-sm font-bold hover:bg-[#E4C252] transition-all shadow-lg"
               >
                 <span>{UI.heroBtnPrimary[lang]}</span>
                 <ArrowIcon className="h-4 w-4" />
               </a>
               <a
-                href="#vision-mission"
+                href={buildPath({ lang, page: 'home', section: 'vision-mission' })}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavigate('home', 'vision-mission');
+                }}
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/10 text-[#FAF8F3] border border-white/25 hover:bg-white/20 text-sm font-semibold transition-all backdrop-blur-sm"
               >
                 <span>{UI.heroBtnSecondary[lang]}</span>
@@ -579,7 +684,7 @@ export default function App() {
       </section>
 
       {/* 8. OUR PHILOSOPHY */}
-      <section className="py-20 sm:py-24 bg-[#FFFFFF] border-t border-[#E4DFD3]">
+      <section id="philosophy" className="py-20 sm:py-24 bg-[#FFFFFF] border-t border-[#E4DFD3]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-14">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B89122] mb-2">
@@ -656,10 +761,10 @@ export default function App() {
                 {UI.footerCol1[lang]}
               </h4>
               <ul className="space-y-2.5 text-sm">
-                <li><a href="#home" onClick={(e) => { e.preventDefault(); handleNavigate('home', '#home'); }} className="hover:text-white transition-colors">{UI.navHome[lang]}</a></li>
-                <li><a href="#about" onClick={(e) => { e.preventDefault(); handleNavigate('home', '#about'); }} className="hover:text-white transition-colors">{UI.navAbout[lang]}</a></li>
-                <li><a href="#vision-mission" onClick={(e) => { e.preventDefault(); handleNavigate('home', '#vision-mission'); }} className="hover:text-white transition-colors">{UI.navVM[lang]}</a></li>
-                <li><a href="#values" onClick={(e) => { e.preventDefault(); handleNavigate('home', '#values'); }} className="hover:text-white transition-colors">{UI.navValues[lang]}</a></li>
+                <li><a href={buildPath({ lang, page: 'home', section: 'home' })} onClick={(e) => { e.preventDefault(); handleNavigate('home', 'home'); }} className="hover:text-white transition-colors">{UI.navHome[lang]}</a></li>
+                <li><a href={buildPath({ lang, page: 'home', section: 'about' })} onClick={(e) => { e.preventDefault(); handleNavigate('home', 'about'); }} className="hover:text-white transition-colors">{UI.navAbout[lang]}</a></li>
+                <li><a href={buildPath({ lang, page: 'home', section: 'vision-mission' })} onClick={(e) => { e.preventDefault(); handleNavigate('home', 'vision-mission'); }} className="hover:text-white transition-colors">{UI.navVM[lang]}</a></li>
+                <li><a href={buildPath({ lang, page: 'home', section: 'values' })} onClick={(e) => { e.preventDefault(); handleNavigate('home', 'values'); }} className="hover:text-white transition-colors">{UI.navValues[lang]}</a></li>
               </ul>
             </div>
 
@@ -668,11 +773,11 @@ export default function App() {
                 {UI.footerCol2[lang]}
               </h4>
               <ul className="space-y-2.5 text-sm">
-                <li><a href="#focus" onClick={(e) => { e.preventDefault(); handleNavigate('home', '#focus'); }} className="hover:text-white transition-colors">{UI.navFocus[lang]}</a></li>
-                <li><a href="#serve" onClick={(e) => { e.preventDefault(); handleNavigate('home', '#serve'); }} className="hover:text-white transition-colors">{UI.navServe[lang]}</a></li>
-                <li><a href="#team" onClick={(e) => { e.preventDefault(); handleNavigate('home', '#team'); }} className="hover:text-white transition-colors">{UI.navTeam[lang]}</a></li>
-                <li><a href="#/media" onClick={(e) => { e.preventDefault(); handleNavigate('media'); }} className="hover:text-white transition-colors">{UI.navMedia[lang]}</a></li>
-                <li><a href="#involve" onClick={(e) => { e.preventDefault(); handleNavigate('home', '#involve'); }} className="hover:text-white transition-colors">{UI.navInvolve[lang]}</a></li>
+                <li><a href={buildPath({ lang, page: 'home', section: 'focus' })} onClick={(e) => { e.preventDefault(); handleNavigate('home', 'focus'); }} className="hover:text-white transition-colors">{UI.navFocus[lang]}</a></li>
+                <li><a href={buildPath({ lang, page: 'home', section: 'serve' })} onClick={(e) => { e.preventDefault(); handleNavigate('home', 'serve'); }} className="hover:text-white transition-colors">{UI.navServe[lang]}</a></li>
+                <li><a href={buildPath({ lang, page: 'home', section: 'team' })} onClick={(e) => { e.preventDefault(); handleNavigate('home', 'team'); }} className="hover:text-white transition-colors">{UI.navTeam[lang]}</a></li>
+                <li><a href={buildPath({ lang, page: 'media', mediaFilter: 'all' })} onClick={(e) => { e.preventDefault(); handleNavigate('media'); }} className="hover:text-white transition-colors">{UI.navMedia[lang]}</a></li>
+                <li><a href={buildPath({ lang, page: 'home', section: 'involve' })} onClick={(e) => { e.preventDefault(); handleNavigate('home', 'involve'); }} className="hover:text-white transition-colors">{UI.navInvolve[lang]}</a></li>
               </ul>
             </div>
 

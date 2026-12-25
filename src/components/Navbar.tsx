@@ -16,32 +16,34 @@ import {
 } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 import { BRAND, Lang } from '../data/evergreenData';
+import { PageView, buildPath } from '../utils/routes';
 
-export type PageView = 'home' | 'media';
+export type { PageView };
 
 interface NavbarProps {
   lang: Lang;
   setLang: (lang: Lang) => void;
   page: PageView;
-  onNavigate: (page: PageView, hash?: string) => void;
+  activeSection: string;
+  onNavigate: (page: PageView, section?: string) => void;
 }
 
 const NAV_ITEMS: {
-  hash: string;
+  section: string;
   en: string;
   gu: string;
   ur: string;
   icon: React.FC<{ className?: string }>;
   isMedia?: boolean;
 }[] = [
-  { hash: '#home', en: 'Home', gu: 'હોમ', ur: 'ہوم', icon: Home },
-  { hash: '#about', en: 'About', gu: 'પરિચય', ur: 'تعارف', icon: Info },
-  { hash: '#vision-mission', en: 'Vision & Mission', gu: 'વિઝન અને મિશન', ur: 'وژن و مشن', icon: Compass },
-  { hash: '#values', en: 'Values', gu: 'મૂલ્યો', ur: 'اقدار', icon: ShieldCheck },
-  { hash: '#focus', en: 'Our Focus', gu: 'અમારું ફોકસ', ur: 'ہمارے اہداف', icon: Sparkles },
-  { hash: '#team', en: 'Our Team', gu: 'અમારી ટીમ', ur: 'ہماری ٹیم', icon: Users },
-  { hash: '#/media', en: 'Media', gu: 'મીડિયા', ur: 'میڈیا', icon: Film, isMedia: true },
-  { hash: '#involve', en: 'Get Involved', gu: 'જોડાઓ', ur: 'شامل ہوں', icon: MessageCircle },
+  { section: 'home', en: 'Home', gu: 'હોમ', ur: 'ہوم', icon: Home },
+  { section: 'about', en: 'About', gu: 'પરિચય', ur: 'تعارف', icon: Info },
+  { section: 'vision-mission', en: 'Vision & Mission', gu: 'વિઝન અને મિશન', ur: 'وژن و مشن', icon: Compass },
+  { section: 'values', en: 'Values', gu: 'મૂલ્યો', ur: 'اقدار', icon: ShieldCheck },
+  { section: 'focus', en: 'Our Focus', gu: 'અમારું ફોકસ', ur: 'ہمارے اہداف', icon: Sparkles },
+  { section: 'team', en: 'Our Team', gu: 'અમારી ટીમ', ur: 'ہماری ٹیم', icon: Users },
+  { section: 'media', en: 'Media', gu: 'મીડિયા', ur: 'میڈیا', icon: Film, isMedia: true },
+  { section: 'involve', en: 'Get Involved', gu: 'જોડાઓ', ur: 'شامل ہوں', icon: MessageCircle },
 ];
 
 const LANG_OPTIONS: { key: Lang; short: string; full: string; cls: string }[] = [
@@ -62,7 +64,13 @@ const CALL_LABEL: Record<Lang, string> = {
   ur: 'کال کریں',
 };
 
-export const Navbar: React.FC<NavbarProps> = ({ lang, setLang, page, onNavigate }) => {
+export const Navbar: React.FC<NavbarProps> = ({
+  lang,
+  setLang,
+  page,
+  activeSection,
+  onNavigate,
+}) => {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [langMenuOpen, setLangMenuOpen] = useState(false);
@@ -74,35 +82,30 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang, page, onNavigate 
   }, []);
 
   useEffect(() => {
-    if (open) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    document.body.style.overflow = open ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
     };
   }, [open]);
 
-  const handleLink = (hash: string, isMedia?: boolean, e?: React.MouseEvent) => {
+  const hrefFor = (section: string, isMedia?: boolean) =>
+    buildPath({ lang, page: isMedia ? 'media' : 'home', section });
+
+  const handleLink = (section: string, isMedia?: boolean, e?: React.MouseEvent) => {
     e?.preventDefault();
     setOpen(false);
     setLangMenuOpen(false);
-    if (isMedia) {
-      onNavigate('media');
-    } else {
-      onNavigate('home', hash);
-    }
+    onNavigate(isMedia ? 'media' : 'home', section);
   };
 
   const currentLang = LANG_OPTIONS.find((l) => l.key === lang) || LANG_OPTIONS[0];
 
   const bottomTabs = [
-    { hash: '#home', label: { en: 'Home', gu: 'હોમ', ur: 'ہوم' }, icon: Home, active: page === 'home' },
-    { hash: '#focus', label: { en: 'Focus', gu: 'ફોકસ', ur: 'اہداف' }, icon: Sparkles, active: false },
-    { hash: '#/media', label: { en: 'Media', gu: 'મીડિયા', ur: 'میڈیا' }, icon: Film, isMedia: true, active: page === 'media' },
-    { hash: '#team', label: { en: 'Team', gu: 'ટીમ', ur: 'ٹیم' }, icon: Users, active: false },
-    { hash: '#contact', label: { en: 'Contact', gu: 'સંપર્ક', ur: 'رابطہ' }, icon: Phone, active: false },
+    { section: 'home', label: { en: 'Home', gu: 'હોમ', ur: 'ہوم' }, icon: Home },
+    { section: 'focus', label: { en: 'Focus', gu: 'ફોકસ', ur: 'اہداف' }, icon: Sparkles },
+    { section: 'media', label: { en: 'Media', gu: 'મીડિયા', ur: 'میڈیا' }, icon: Film, isMedia: true },
+    { section: 'team', label: { en: 'Team', gu: 'ટીમ', ur: 'ٹیم' }, icon: Users },
+    { section: 'contact', label: { en: 'Contact', gu: 'સંપર્ક', ur: 'رابطہ' }, icon: Phone },
   ];
 
   return (
@@ -115,10 +118,9 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang, page, onNavigate 
         }`}
       >
         <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 flex items-center justify-between gap-2.5">
-          {/* Brand Logo + Truncated Safe Title */}
           <a
-            href="#home"
-            onClick={(e) => handleLink('#home', false, e)}
+            href={hrefFor('home')}
+            onClick={(e) => handleLink('home', false, e)}
             className="flex items-center gap-2.5 group min-w-0 flex-1 xl:flex-none"
           >
             <BrandMark className="h-10 w-10 sm:h-11 sm:w-11 shrink-0 transition-transform duration-300 group-hover:scale-105 drop-shadow-[0_2px_8px_rgba(4,47,36,0.2)]" />
@@ -158,14 +160,14 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang, page, onNavigate 
             }`}
           >
             {NAV_ITEMS.map((item) => {
-              const isActiveMedia = item.isMedia && page === 'media';
-              const isActiveHome = item.hash === '#home' && page === 'home' && !scrolled;
-              const isActive = isActiveMedia || isActiveHome;
+              const isActive = item.isMedia
+                ? page === 'media'
+                : page === 'home' && activeSection === item.section;
               return (
                 <a
-                  key={item.hash}
-                  href={item.hash}
-                  onClick={(e) => handleLink(item.hash, item.isMedia, e)}
+                  key={item.section}
+                  href={hrefFor(item.section, item.isMedia)}
+                  onClick={(e) => handleLink(item.section, item.isMedia, e)}
                   className={`px-3 py-1.5 rounded-full whitespace-nowrap transition-all ${
                     lang === 'ur'
                       ? 'text-[14.5px] font-semibold leading-[1.5]'
@@ -219,8 +221,8 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang, page, onNavigate 
             </div>
 
             <a
-              href="#contact"
-              onClick={(e) => handleLink('#contact', false, e)}
+              href={hrefFor('contact')}
+              onClick={(e) => handleLink('contact', false, e)}
               className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold tracking-wide transition-all ${
                 scrolled
                   ? 'bg-[#064E3B] text-[#FAF8F3] hover:bg-[#0B634B]'
@@ -232,7 +234,7 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang, page, onNavigate 
             </a>
           </div>
 
-          {/* Mobile & Tablet App-Friendly Controls (compact, zero clipping!) */}
+          {/* Mobile & Tablet App-Friendly Controls */}
           <div className="flex xl:hidden items-center gap-1.5 shrink-0">
             <div className="relative">
               <button
@@ -317,7 +319,6 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang, page, onNavigate 
             aria-label="Mobile navigation"
             className="relative top-[68px] mx-3 max-h-[calc(100dvh-148px)] overflow-y-auto rounded-3xl bg-[#FAF8F3] border border-[#E4DFD3] shadow-2xl p-4"
           >
-            {/* Prominent 3-way Language Switcher inside Drawer */}
             <div
               dir="ltr"
               className="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-[#EFEBE0] border border-[#E2DCCE] mb-4"
@@ -341,12 +342,14 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang, page, onNavigate 
             <div className="grid grid-cols-1 gap-1">
               {NAV_ITEMS.map((item) => {
                 const Icon = item.icon;
-                const isActive = item.isMedia && page === 'media';
+                const isActive = item.isMedia
+                  ? page === 'media'
+                  : page === 'home' && activeSection === item.section;
                 return (
                   <a
-                    key={item.hash}
-                    href={item.hash}
-                    onClick={(e) => handleLink(item.hash, item.isMedia, e)}
+                    key={item.section}
+                    href={hrefFor(item.section, item.isMedia)}
+                    onClick={(e) => handleLink(item.section, item.isMedia, e)}
                     className={`flex items-center gap-3 px-4 min-h-[46px] rounded-2xl text-sm font-semibold transition-colors ${
                       isActive
                         ? 'bg-[#064E3B] text-[#FAF8F3]'
@@ -394,18 +397,21 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang, page, onNavigate 
         <div className="grid grid-cols-5 h-16 max-w-md mx-auto">
           {bottomTabs.map((tab) => {
             const Icon = tab.icon;
+            const isActive = tab.isMedia
+              ? page === 'media'
+              : page === 'home' && activeSection === tab.section;
             return (
               <a
-                key={tab.hash}
-                href={tab.hash}
-                onClick={(e) => handleLink(tab.hash, tab.isMedia, e)}
+                key={tab.section}
+                href={hrefFor(tab.section, tab.isMedia)}
+                onClick={(e) => handleLink(tab.section, tab.isMedia, e)}
                 className={`flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition-colors ${
-                  tab.active ? 'text-[#064E3B]' : 'text-[#5B6D64] active:text-[#064E3B]'
+                  isActive ? 'text-[#064E3B]' : 'text-[#5B6D64] active:text-[#064E3B]'
                 }`}
               >
                 <span
                   className={`p-1.5 rounded-full transition-colors ${
-                    tab.active ? 'bg-[#E8F2EE] text-[#064E3B]' : ''
+                    isActive ? 'bg-[#E8F2EE] text-[#064E3B]' : ''
                   }`}
                 >
                   <Icon className="h-4 w-4" />
