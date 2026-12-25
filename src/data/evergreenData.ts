@@ -484,11 +484,11 @@ export const TEAM_ENTRIES: TeamEntry[] = [
   },
   {
     id: 2,
-    name: { en: 'Hafiz Asim Choise', gu: 'હાફિઝ આસિમ ચોઈસ', ur: 'حافظ عاصم چوئس' },
-    role: { en: 'Assistant Convener', gu: 'સહ-સંચાલક', ur: 'نائب ناظم' },
+    name: { en: 'Hafiz Asim Choice', gu: 'હાફિઝ આસિમ ચોઈસ', ur: 'حافظ عاصم چوئس' },
+    role: { en: 'Co-Convener', gu: 'સહ-સંચાલક', ur: 'نائب ناظم' },
     roleType: 'convener',
     bio: {
-      en: 'Assistant convener supporting the mission’s ongoing direction, institutional coordination, and community outreach.',
+      en: 'Co-convener supporting the mission’s ongoing direction, institutional coordination, and community outreach.',
       gu: 'બનુ હાશિમ તાલીમી મિશનના સહ-સંચાલક, જેઓ મિશનની દિશા, સંસ્થાકીય સંકલન અને સમાજ સંપર્કમાં સહયોગ આપે છે.',
       ur: 'بنو ہاشم تعلیمی مشن کے نائب ناظم، جو مشن کی مسلسل سمت، ادارہ جاتی تعاون اور سماجی رابطے میں بھرپور معاونت کرتے ہیں۔',
     },
