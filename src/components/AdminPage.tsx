@@ -191,14 +191,22 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onBackHome, onMediaUpdated
   const [statusMsg, setStatusMsg] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
 
-  // Keep /admin out of search engine indexes
+  // Keep /admin out of search engine indexes and load Space Grotesk numerals only for /admin
   useEffect(() => {
     const meta = document.createElement('meta');
     meta.name = 'robots';
     meta.content = 'noindex, nofollow';
     document.head.appendChild(meta);
+
+    const fontLink = document.createElement('link');
+    fontLink.rel = 'stylesheet';
+    fontLink.href =
+      'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap';
+    document.head.appendChild(fontLink);
+
     return () => {
       document.head.removeChild(meta);
+      document.head.removeChild(fontLink);
     };
   }, []);
 
@@ -560,51 +568,63 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onBackHome, onMediaUpdated
             {/* Stat Cards */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
               <div className="bg-[#042F24] text-[#FAF8F3] rounded-2xl p-5 border border-[#D4AF37]/30 shadow-sm">
-                <div className="flex items-center justify-between text-[#D4AF37] mb-2">
+                <div className="flex items-center justify-between text-[#D4AF37] mb-3">
                   <span className="text-[11px] font-bold uppercase tracking-wider">Visitors</span>
                   <Users className="h-4 w-4" />
                 </div>
-                <p className="font-display text-3xl sm:text-4xl font-bold">
+                <p
+                  className="text-4xl sm:text-[2.75rem] font-bold leading-none tracking-tight tabular-nums"
+                  style={{ fontFamily: "'Space Grotesk', 'Plus Jakarta Sans', sans-serif" }}
+                >
                   {stats ? stats.totalVisits.toLocaleString() : '...'}
                 </p>
-                <p className="text-[11px] text-[#C8D8D1] mt-1">Unique (bot-filtered)</p>
+                <p className="text-[11px] text-[#C8D8D1] mt-2">Unique (bot-filtered)</p>
               </div>
 
               <div className="bg-white rounded-2xl p-5 border border-[#E4DFD3] shadow-sm">
-                <div className="flex items-center justify-between text-[#8A680E] mb-2">
+                <div className="flex items-center justify-between text-[#8A680E] mb-3">
                   <span className="text-[11px] font-bold uppercase tracking-wider">Page Views</span>
                   <BarChart3 className="h-4 w-4" />
                 </div>
-                <p className="font-display text-3xl sm:text-4xl font-bold text-[#042F24]">
+                <p
+                  className="text-4xl sm:text-[2.75rem] font-bold leading-none tracking-tight tabular-nums text-[#042F24]"
+                  style={{ fontFamily: "'Space Grotesk', 'Plus Jakarta Sans', sans-serif" }}
+                >
                   {stats
                     ? (stats.totalPageViews ?? stats.totalVisits).toLocaleString()
                     : '...'}
                 </p>
-                <p className="text-[11px] text-[#4C5D55] mt-1">
+                <p className="text-[11px] text-[#4C5D55] mt-2 tabular-nums">
                   Today: {stats ? (stats.todayPageViews ?? stats.todayVisits) : '...'}
                 </p>
               </div>
 
               <div className="bg-white rounded-2xl p-5 border border-[#E4DFD3] shadow-sm">
-                <div className="flex items-center justify-between text-[#8A680E] mb-2">
+                <div className="flex items-center justify-between text-[#8A680E] mb-3">
                   <span className="text-[11px] font-bold uppercase tracking-wider">Today (IST)</span>
                   <Users className="h-4 w-4" />
                 </div>
-                <p className="font-display text-3xl sm:text-4xl font-bold text-[#042F24]">
+                <p
+                  className="text-4xl sm:text-[2.75rem] font-bold leading-none tracking-tight tabular-nums text-[#042F24]"
+                  style={{ fontFamily: "'Space Grotesk', 'Plus Jakarta Sans', sans-serif" }}
+                >
                   {stats ? stats.todayVisits.toLocaleString() : '...'}
                 </p>
-                <p className="text-[11px] text-[#4C5D55] mt-1">{stats?.todayDate || ''}</p>
+                <p className="text-[11px] text-[#4C5D55] mt-2 tabular-nums">{stats?.todayDate || ''}</p>
               </div>
 
               <div className="bg-white rounded-2xl p-5 border border-[#E4DFD3] shadow-sm">
-                <div className="flex items-center justify-between text-[#8A680E] mb-2">
+                <div className="flex items-center justify-between text-[#8A680E] mb-3">
                   <span className="text-[11px] font-bold uppercase tracking-wider">Total Gallery</span>
                   <ImageIcon className="h-4 w-4" />
                 </div>
-                <p className="font-display text-3xl sm:text-4xl font-bold text-[#042F24]">
+                <p
+                  className="text-4xl sm:text-[2.75rem] font-bold leading-none tracking-tight tabular-nums text-[#042F24]"
+                  style={{ fontFamily: "'Space Grotesk', 'Plus Jakarta Sans', sans-serif" }}
+                >
                   {MEDIA_ITEMS.length + uploadedItems.length}
                 </p>
-                <p className="text-[11px] text-[#4C5D55] mt-1">
+                <p className="text-[11px] text-[#4C5D55] mt-2 tabular-nums">
                   {uploadedItems.length} uploaded via /admin
                 </p>
               </div>
