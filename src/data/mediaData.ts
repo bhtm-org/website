@@ -7,11 +7,13 @@ export interface MediaItem {
   kind: MediaKind;
   src: string;
   poster?: string;
+  youtubeId?: string;
   duration?: string;
   location: LocalizedText;
   title: LocalizedText;
   caption: LocalizedText;
   featured?: boolean;
+  isUploaded?: boolean;
 }
 
 export const MEDIA_ITEMS: MediaItem[] = [

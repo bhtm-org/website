@@ -19,6 +19,7 @@ interface MediaPageProps {
   lang: Lang;
   filter: MediaFilter;
   activeItemId: string | null;
+  extraItems?: MediaItem[];
   onFilterChange: (filter: MediaFilter) => void;
   onSelectItem: (id: string | null) => void;
   onBackHome: () => void;
@@ -81,21 +82,23 @@ export const MediaPage: React.FC<MediaPageProps> = ({
   lang,
   filter,
   activeItemId,
+  extraItems = [],
   onFilterChange,
   onSelectItem,
   onBackHome,
 }) => {
   const [copiedLink, setCopiedLink] = useState(false);
+  const allItems: MediaItem[] = [...extraItems, ...MEDIA_ITEMS];
   const active: MediaItem | null = activeItemId
-    ? MEDIA_ITEMS.find((i) => i.id === activeItemId) || null
+    ? allItems.find((i) => i.id === activeItemId) || null
     : null;
   const isRtl = lang === 'ur';
   const c = COPY[lang];
   const BackArrow = isRtl ? ArrowRight : ArrowLeft;
 
-  const videoCount = MEDIA_ITEMS.filter((i) => i.kind === 'video').length;
-  const photoCount = MEDIA_ITEMS.filter((i) => i.kind === 'photo').length;
-  const items = MEDIA_ITEMS.filter((i) => (filter === 'all' ? true : i.kind === filter));
+  const videoCount = allItems.filter((i) => i.kind === 'video').length;
+  const photoCount = allItems.filter((i) => i.kind === 'photo').length;
+  const items = allItems.filter((i) => (filter === 'all' ? true : i.kind === filter));
 
   useEffect(() => {
     if (!activeItemId) {
@@ -347,14 +350,26 @@ export const MediaPage: React.FC<MediaPageProps> = ({
 
             <div className="bg-black flex items-center justify-center max-h-[72vh] overflow-hidden">
               {active.kind === 'video' ? (
-                <video
-                  src={active.src}
-                  poster={active.poster}
-                  controls
-                  autoPlay
-                  playsInline
-                  className="max-h-[70vh] w-auto mx-auto"
-                />
+                active.youtubeId ? (
+                  <div className="w-full aspect-video max-h-[70vh]">
+                    <iframe
+                      src={`${active.src}${active.src.includes('?') ? '&' : '?'}autoplay=1`}
+                      title={active.title.en}
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      allowFullScreen
+                      className="w-full h-full border-0"
+                    />
+                  </div>
+                ) : (
+                  <video
+                    src={active.src}
+                    poster={active.poster}
+                    controls
+                    autoPlay
+                    playsInline
+                    className="max-h-[70vh] w-auto mx-auto"
+                  />
+                )
               ) : (
                 <img
                   src={active.src}

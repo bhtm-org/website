@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import {
   ArrowLeft,
@@ -23,6 +23,11 @@ import { BrandMark, DividerStar } from './components/BrandMark';
 import { TeamSection } from './components/TeamSection';
 import { JoinSection } from './components/JoinSection';
 import { MediaPage } from './components/MediaPage';
+import { MediaItem } from './data/mediaData';
+
+const AdminPage = lazy(() =>
+  import('./components/AdminPage').then((m) => ({ default: m.AdminPage }))
+);
 import {
   MediaFilter,
   ROUTE_TITLES,
@@ -143,16 +148,51 @@ export default function App() {
   const [activeSection, setActiveSection] = useState<string>(initialRoute.section);
   const [mediaFilter, setMediaFilter] = useState<MediaFilter>(initialRoute.mediaFilter);
   const [mediaItemId, setMediaItemId] = useState<string | null>(initialRoute.mediaItemId);
+  const [uploadedMedia, setUploadedMedia] = useState<MediaItem[]>([]);
   const [showTop, setShowTop] = useState(false);
   const isRtl = lang === 'ur';
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 30, restDelta: 0.001 });
 
+  const handleMediaUpdated = useCallback((items: MediaItem[]) => {
+    setUploadedMedia(items);
+  }, []);
+
+  // Load dynamic uploaded media from Vercel Blob (non-blocking)
+  useEffect(() => {
+    fetch('/api/media')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: { items?: MediaItem[] } | null) => {
+        if (data && Array.isArray(data.items)) {
+          setUploadedMedia(data.items);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  // Record one visit per browser session (skips /admin)
+  useEffect(() => {
+    if (initialRoute.page === 'admin') return;
+    try {
+      const key = 'bhtm_visit_recorded';
+      if (window.sessionStorage.getItem(key)) return;
+      window.sessionStorage.setItem(key, '1');
+      fetch('/api/stats', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ path: window.location.pathname || '/' }),
+      }).catch(() => {});
+    } catch {
+      // ignore storage errors
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // Sync HTML lang/dir and per-route SEO title
   useEffect(() => {
-    document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
-    document.documentElement.lang = lang;
-    const titleKey = page === 'media' ? 'media' : activeSection;
+    document.documentElement.dir = page === 'admin' ? 'ltr' : isRtl ? 'rtl' : 'ltr';
+    document.documentElement.lang = page === 'admin' ? 'en' : lang;
+    const titleKey = page === 'admin' ? 'admin' : page === 'media' ? 'media' : activeSection;
     document.title = (ROUTE_TITLES[titleKey] || ROUTE_TITLES.home)[lang];
   }, [lang, isRtl, page, activeSection]);
 
@@ -223,6 +263,13 @@ export default function App() {
   };
 
   const handleNavigate = (target: PageView, section = 'home') => {
+    if (target === 'admin') {
+      setPage('admin');
+      pushUrl({ lang, page: 'admin' });
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      return;
+    }
+
     if (target === 'media') {
       setPage('media');
       setMediaFilter('all');
@@ -264,6 +311,23 @@ export default function App() {
 
   const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
 
+  if (page === 'admin') {
+    return (
+      <Suspense
+        fallback={
+          <div className="min-h-screen bg-[#042F24] flex items-center justify-center text-[#F0D578] text-sm">
+            Loading Admin Hub...
+          </div>
+        }
+      >
+        <AdminPage
+          onBackHome={() => handleNavigate('home', 'home')}
+          onMediaUpdated={handleMediaUpdated}
+        />
+      </Suspense>
+    );
+  }
+
   return (
     <div
       id="home"
@@ -291,6 +355,7 @@ export default function App() {
           lang={lang}
           filter={mediaFilter}
           activeItemId={mediaItemId}
+          extraItems={uploadedMedia}
           onFilterChange={handleMediaFilter}
           onSelectItem={handleMediaItem}
           onBackHome={() => handleNavigate('home', 'home')}

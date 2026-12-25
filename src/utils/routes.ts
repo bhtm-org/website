@@ -1,6 +1,6 @@
 import { Lang } from '../data/evergreenData';
 
-export type PageView = 'home' | 'media';
+export type PageView = 'home' | 'media' | 'admin';
 export type MediaFilter = 'all' | 'video' | 'photo';
 
 export interface RouteState {
@@ -75,6 +75,10 @@ export function parseRoute(pathname: string, hash: string, fallbackLang: Lang = 
     lang = parts.shift() as Lang;
   }
 
+  if (parts[0] === 'admin') {
+    return { lang, page: 'admin', section: 'home', mediaFilter: 'all', mediaItemId: null };
+  }
+
   if (parts[0] === 'media') {
     const sub = parts[1];
     if (!sub || sub === 'all') {
@@ -102,6 +106,10 @@ export function buildPath(state: {
   mediaItemId?: string | null;
 }): string {
   const prefix = state.lang === 'en' ? '' : `/${state.lang}`;
+
+  if (state.page === 'admin') {
+    return '/admin';
+  }
 
   if (state.page === 'media') {
     if (state.mediaItemId) {
@@ -179,5 +187,10 @@ export const ROUTE_TITLES: Record<string, Record<Lang, string>> = {
     en: 'Media Gallery | Banu Hashim Talimi Mission',
     gu: 'મીડિયા ગેલેરી | બનુ હાશિમ તાલીમી મિશન',
     ur: 'میڈیا گیلری | بنو ہاشم تعلیمی مشن',
+  },
+  admin: {
+    en: 'Admin Portal | Banu Hashim Talimi Mission',
+    gu: 'એડમિન પોર્ટલ | બનુ હાશિમ તાલીમી મિશન',
+    ur: 'ایڈمن پورٹل | بنو ہاشم تعلیمی مشن',
   },
 };
