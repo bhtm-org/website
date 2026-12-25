@@ -485,8 +485,8 @@ export const TEAM_ENTRIES: TeamEntry[] = [
   {
     id: 2,
     name: { en: 'Hafiz Asim Choise', gu: 'હાફિઝ આસિમ ચોઈસ', ur: 'حافظ عاصم چوئس' },
-    role: { en: 'Mission Member', gu: 'સદસ્ય', ur: 'رکن مشن' },
-    roleType: 'member',
+    role: { en: 'Assistant Convener', gu: 'સહ-સંચાલક', ur: 'نائب ناظم' },
+    roleType: 'convener',
     bio: {
       en: 'Imam of Masjid-e-Quba, contributing scholarly guidance.',
       gu: 'મસ્જિદે કુબાના ઈમામ સાહેબ.',
