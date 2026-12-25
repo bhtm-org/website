@@ -231,7 +231,7 @@ export default function App() {
             <p
               className={`font-semibold text-[#E5C45A] ${
                 isRtl
-                  ? 'text-lg sm:text-xl font-urdu-display'
+                  ? 'font-urdu-display font-normal text-2xl sm:text-3xl lg:text-[2.1rem] leading-[1.65]'
                   : lang === 'gu'
                   ? 'font-gu-display font-bold text-xl sm:text-2xl lg:text-[1.85rem] leading-[1.35]'
                   : 'text-xs sm:text-[13px] uppercase tracking-[0.22em]'
@@ -242,7 +242,7 @@ export default function App() {
             <p
               className={`text-[#DDE8E2] ${
                 isRtl
-                  ? 'text-xs sm:text-sm mt-1.5'
+                  ? 'font-urdu text-sm sm:text-base font-medium mt-2 leading-[1.85] text-[#E6ECE9]'
                   : lang === 'gu'
                   ? 'font-gu text-sm sm:text-base font-medium mt-2 leading-[1.6] text-[#E6ECE9]'
                   : 'text-[11px] sm:text-xs uppercase tracking-[0.16em] mt-1.5 text-[#C9DAD1]'
