@@ -148,23 +148,38 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang, page, onNavigate 
             </div>
           </a>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden xl:flex items-center gap-5 shrink-0" aria-label="Main navigation">
+          {/* Desktop Navigation Capsule */}
+          <nav
+            aria-label="Main navigation"
+            className={`hidden xl:flex items-center gap-0.5 px-1.5 py-1 rounded-full border transition-all shrink-0 ${
+              scrolled
+                ? 'bg-[#F2EEE4]/95 border-[#DED8C8] shadow-inner'
+                : 'bg-[#042F24]/55 border-[#D4AF37]/25 backdrop-blur-md shadow-[0_4px_20px_rgba(0,0,0,0.18)]'
+            }`}
+          >
             {NAV_ITEMS.map((item) => {
               const isActiveMedia = item.isMedia && page === 'media';
+              const isActiveHome = item.hash === '#home' && page === 'home' && !scrolled;
+              const isActive = isActiveMedia || isActiveHome;
               return (
                 <a
                   key={item.hash}
                   href={item.hash}
                   onClick={(e) => handleLink(item.hash, item.isMedia, e)}
-                  className={`text-[13px] font-medium transition-colors whitespace-nowrap ${
-                    isActiveMedia
+                  className={`px-3 py-1.5 rounded-full whitespace-nowrap transition-all ${
+                    lang === 'ur'
+                      ? 'text-[14.5px] font-semibold leading-[1.5]'
+                      : lang === 'gu'
+                      ? 'text-[13.5px] font-semibold leading-[1.35]'
+                      : 'text-[13px] font-semibold tracking-[0.01em]'
+                  } ${
+                    isActive
                       ? scrolled
-                        ? 'text-[#064E3B] font-bold underline underline-offset-4 decoration-[#B89122]'
-                        : 'text-[#D4AF37] font-bold underline underline-offset-4'
+                        ? 'bg-[#064E3B] text-[#FAF8F3] shadow-sm'
+                        : 'bg-[#D4AF37]/20 text-[#F3D878] ring-1 ring-[#D4AF37]/45'
                       : scrolled
-                      ? 'text-[#31423A] hover:text-[#064E3B]'
-                      : 'text-[#FAF8F3]/90 hover:text-[#D4AF37]'
+                      ? 'text-[#31423A] hover:bg-white hover:text-[#064E3B] hover:shadow-xs'
+                      : 'text-[#EEF4F0]/90 hover:bg-white/10 hover:text-[#F3D878]'
                   }`}
                 >
                   {item[lang]}
