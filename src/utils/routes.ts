@@ -2,6 +2,16 @@ import { Lang } from '../data/evergreenData';
 
 export type PageView = 'home' | 'media' | 'admin';
 export type MediaFilter = 'all' | 'video' | 'photo';
+export type AdminSection =
+  | 'overview'
+  | 'visitors'
+  | 'analytics'
+  | 'tools'
+  | 'share'
+  | 'media'
+  | 'media-upload'
+  | 'media-youtube'
+  | 'media-library';
 
 export interface RouteState {
   lang: Lang;
@@ -9,6 +19,7 @@ export interface RouteState {
   section: string; // e.g. 'home', 'about', 'vision-mission', 'values', 'focus', 'serve', 'philosophy', 'team', 'involve', 'contact'
   mediaFilter: MediaFilter;
   mediaItemId: string | null;
+  adminSection?: AdminSection;
 }
 
 export const SECTION_SLUGS: Record<string, string> = {
@@ -76,7 +87,27 @@ export function parseRoute(pathname: string, hash: string, fallbackLang: Lang = 
   }
 
   if (parts[0] === 'admin') {
-    return { lang, page: 'admin', section: 'home', mediaFilter: 'all', mediaItemId: null };
+    const sub = parts[1] || '';
+    const sub2 = parts[2] || '';
+    let adminSection: AdminSection = 'overview';
+    if (sub === 'visitors' || sub === 'stats' || sub === 'pages') adminSection = 'visitors';
+    else if (sub === 'analytics' || sub === 'countries' || sub === 'devices') adminSection = 'analytics';
+    else if (sub === 'tools' || sub === 'links') adminSection = 'tools';
+    else if (sub === 'share') adminSection = 'share';
+    else if (sub === 'media') {
+      if (sub2 === 'upload' || sub2 === 'photo' || sub2 === 'poster') adminSection = 'media-upload';
+      else if (sub2 === 'youtube' || sub2 === 'video') adminSection = 'media-youtube';
+      else if (sub2 === 'library' || sub2 === 'list') adminSection = 'media-library';
+      else adminSection = 'media';
+    }
+    return {
+      lang,
+      page: 'admin',
+      section: 'home',
+      mediaFilter: 'all',
+      mediaItemId: null,
+      adminSection,
+    };
   }
 
   if (parts[0] === 'media') {
@@ -104,11 +135,31 @@ export function buildPath(state: {
   section?: string;
   mediaFilter?: MediaFilter;
   mediaItemId?: string | null;
+  adminSection?: AdminSection;
 }): string {
   const prefix = state.lang === 'en' ? '' : `/${state.lang}`;
 
   if (state.page === 'admin') {
-    return '/admin';
+    switch (state.adminSection) {
+      case 'visitors':
+        return '/admin/visitors';
+      case 'analytics':
+        return '/admin/analytics';
+      case 'tools':
+        return '/admin/tools';
+      case 'share':
+        return '/admin/share';
+      case 'media':
+        return '/admin/media';
+      case 'media-upload':
+        return '/admin/media/upload';
+      case 'media-youtube':
+        return '/admin/media/youtube';
+      case 'media-library':
+        return '/admin/media/library';
+      default:
+        return '/admin';
+    }
   }
 
   if (state.page === 'media') {

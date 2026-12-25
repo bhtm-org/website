@@ -29,6 +29,7 @@ const AdminPage = lazy(() =>
   import('./components/AdminPage').then((m) => ({ default: m.AdminPage }))
 );
 import {
+  AdminSection,
   MediaFilter,
   ROUTE_TITLES,
   SECTION_DOM_ID,
@@ -148,6 +149,9 @@ export default function App() {
   const [activeSection, setActiveSection] = useState<string>(initialRoute.section);
   const [mediaFilter, setMediaFilter] = useState<MediaFilter>(initialRoute.mediaFilter);
   const [mediaItemId, setMediaItemId] = useState<string | null>(initialRoute.mediaItemId);
+  const [adminSection, setAdminSection] = useState<AdminSection>(
+    initialRoute.adminSection || 'overview'
+  );
   const [uploadedMedia, setUploadedMedia] = useState<MediaItem[]>([]);
   const [showTop, setShowTop] = useState(false);
   const isRtl = lang === 'ur';
@@ -223,6 +227,7 @@ export default function App() {
       setActiveSection(next.section);
       setMediaFilter(next.mediaFilter);
       setMediaItemId(next.mediaItemId);
+      setAdminSection(next.adminSection || 'overview');
       if (next.page === 'home') {
         if (next.section === 'home') {
           window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -251,6 +256,7 @@ export default function App() {
     section?: string;
     mediaFilter?: MediaFilter;
     mediaItemId?: string | null;
+    adminSection?: AdminSection;
   }) => {
     const url = buildPath(next);
     if (window.location.pathname !== url || window.location.hash) {
@@ -318,6 +324,12 @@ export default function App() {
 
   const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
 
+  const handleAdminSection = (nextSection: AdminSection) => {
+    setPage('admin');
+    setAdminSection(nextSection);
+    pushUrl({ lang, page: 'admin', adminSection: nextSection });
+  };
+
   if (page === 'admin') {
     return (
       <Suspense
@@ -328,6 +340,8 @@ export default function App() {
         }
       >
         <AdminPage
+          section={adminSection}
+          onNavigateSection={handleAdminSection}
           onBackHome={() => handleNavigate('home', 'home')}
           onMediaUpdated={handleMediaUpdated}
         />

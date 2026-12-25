@@ -22,9 +22,12 @@ import {
   Users,
 } from 'lucide-react';
 import { MEDIA_ITEMS, MediaItem } from '../data/mediaData';
+import { AdminSection, buildPath } from '../utils/routes';
 import { BrandMark } from './BrandMark';
 
 interface AdminPageProps {
+  section: AdminSection;
+  onNavigateSection: (section: AdminSection) => void;
   onBackHome: () => void;
   onMediaUpdated: (items: MediaItem[]) => void;
 }
@@ -163,7 +166,12 @@ const QUICK_TOOLS = [
   },
 ];
 
-export const AdminPage: React.FC<AdminPageProps> = ({ onBackHome, onMediaUpdated }) => {
+export const AdminPage: React.FC<AdminPageProps> = ({
+  section,
+  onNavigateSection,
+  onBackHome,
+  onMediaUpdated,
+}) => {
   const [authChecked, setAuthChecked] = useState(false);
   const [authenticated, setAuthenticated] = useState(false);
   const [password, setPassword] = useState('');
@@ -171,14 +179,47 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onBackHome, onMediaUpdated
   const [loginError, setLoginError] = useState('');
   const [loggingIn, setLoggingIn] = useState(false);
 
-  const [tab, setTab] = useState<AdminTab>('overview');
+  const isMediaSection =
+    section === 'media' ||
+    section === 'media-upload' ||
+    section === 'media-youtube' ||
+    section === 'media-library';
+  const tab: AdminTab = isMediaSection ? 'media' : 'overview';
   const [stats, setStats] = useState<VisitStats | null>(null);
   const [uploadedItems, setUploadedItems] = useState<MediaItem[]>([]);
   const [loadingData, setLoadingData] = useState(false);
   const [copiedPath, setCopiedPath] = useState<string | null>(null);
 
   // Media upload form state
-  const [uploadKind, setUploadKind] = useState<'photo' | 'video'>('photo');
+  const [uploadKind, setUploadKind] = useState<'photo' | 'video'>(
+    section === 'media-youtube' ? 'video' : 'photo'
+  );
+
+  // Sync upload mode and scroll smoothly to direct section anchor when URL changes
+  useEffect(() => {
+    if (section === 'media-youtube') setUploadKind('video');
+    else if (section === 'media-upload') setUploadKind('photo');
+
+    if (!authenticated) return;
+    const anchorMap: Partial<Record<AdminSection, string>> = {
+      visitors: 'admin-visitors',
+      analytics: 'admin-analytics',
+      tools: 'admin-tools',
+      share: 'admin-share',
+      'media-upload': 'admin-media-form',
+      'media-youtube': 'admin-media-form',
+      'media-library': 'admin-media-library',
+    };
+    const targetId = anchorMap[section];
+    const timer = setTimeout(() => {
+      if (targetId) {
+        document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }, 80);
+    return () => clearTimeout(timer);
+  }, [section, authenticated]);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [youtubeUrl, setYoutubeUrl] = useState('');
@@ -537,30 +578,69 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onBackHome, onMediaUpdated
       </header>
 
       <main className="max-w-6xl mx-auto px-4 sm:px-6 py-8 pb-20">
-        {/* Tabs */}
-        <div className="flex gap-2 mb-8 bg-[#EFECE3] p-1.5 rounded-2xl w-fit border border-[#E4DFD3]">
-          <button
-            type="button"
-            onClick={() => setTab('overview')}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
-              tab === 'overview'
-                ? 'bg-[#042F24] text-[#F0D578] shadow-sm'
-                : 'text-[#4C5D55] hover:text-[#042F24]'
-            }`}
-          >
-            <BarChart3 className="h-4 w-4" /> Visitors & Hub
-          </button>
-          <button
-            type="button"
-            onClick={() => setTab('media')}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
-              tab === 'media'
-                ? 'bg-[#042F24] text-[#F0D578] shadow-sm'
-                : 'text-[#4C5D55] hover:text-[#042F24]'
-            }`}
-          >
-            <Upload className="h-4 w-4" /> Media Manager ({uploadedItems.length})
-          </button>
+        {/* Tabs + Direct Clickable Section URLs */}
+        <div className="mb-8 space-y-3">
+          <div className="flex flex-wrap gap-2 bg-[#EFECE3] p-1.5 rounded-2xl w-fit border border-[#E4DFD3]">
+            <a
+              href={buildPath({ lang: 'en', page: 'admin', adminSection: 'overview' })}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigateSection('overview');
+              }}
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                tab === 'overview'
+                  ? 'bg-[#042F24] text-[#F0D578] shadow-sm'
+                  : 'text-[#4C5D55] hover:text-[#042F24]'
+              }`}
+            >
+              <BarChart3 className="h-4 w-4" /> Visitors & Hub
+            </a>
+            <a
+              href={buildPath({ lang: 'en', page: 'admin', adminSection: 'media' })}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigateSection('media');
+              }}
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                tab === 'media'
+                  ? 'bg-[#042F24] text-[#F0D578] shadow-sm'
+                  : 'text-[#4C5D55] hover:text-[#042F24]'
+              }`}
+            >
+              <Upload className="h-4 w-4" /> Media Manager ({uploadedItems.length})
+            </a>
+          </div>
+
+          <div className="flex items-center gap-2 overflow-x-auto pb-1">
+            {(
+              [
+                { id: 'overview', label: 'Overview', url: '/admin' },
+                { id: 'analytics', label: 'Countries & Devices', url: '/admin/analytics' },
+                { id: 'visitors', label: '7-Day & Pages', url: '/admin/visitors' },
+                { id: 'tools', label: 'External Tools', url: '/admin/tools' },
+                { id: 'share', label: 'Share Links', url: '/admin/share' },
+                { id: 'media-upload', label: 'Upload Photo', url: '/admin/media/upload' },
+                { id: 'media-youtube', label: 'Add YouTube', url: '/admin/media/youtube' },
+                { id: 'media-library', label: 'Media Library', url: '/admin/media/library' },
+              ] as { id: AdminSection; label: string; url: string }[]
+            ).map((link) => (
+              <a
+                key={link.id}
+                href={link.url}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigateSection(link.id);
+                }}
+                className={`whitespace-nowrap px-3 py-1.5 rounded-full text-[11px] font-semibold border transition-colors ${
+                  section === link.id
+                    ? 'bg-[#064E3B] text-[#F0D578] border-[#064E3B]'
+                    : 'bg-white text-[#042F24] border-[#E4DFD3] hover:border-[#064E3B]'
+                }`}
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
         </div>
 
         {tab === 'overview' ? (
@@ -631,7 +711,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onBackHome, onMediaUpdated
             </div>
 
             {/* Vercel-Style Breakdown Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div id="admin-analytics" className="scroll-mt-24 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               <BreakdownCard
                 title="Countries"
                 icon={<Globe className="h-4 w-4" />}
@@ -665,7 +745,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onBackHome, onMediaUpdated
             </div>
 
             {/* 7-day chart + Top Pages */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div id="admin-visitors" className="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-6">
               <div className="lg:col-span-7 bg-white rounded-2xl p-6 border border-[#E4DFD3]">
                 <h2 className="font-display text-xl font-bold text-[#042F24] mb-4">
                   Last 7 Days Visits
@@ -712,7 +792,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onBackHome, onMediaUpdated
             </div>
 
             {/* External Analytics & Control Links */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div id="admin-tools" className="scroll-mt-24 grid grid-cols-1 md:grid-cols-2 gap-4">
               {QUICK_TOOLS.map((tool) => (
                 <a
                   key={tool.name}
@@ -731,7 +811,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onBackHome, onMediaUpdated
             </div>
 
             {/* Ready WhatsApp Share Links */}
-            <div className="bg-white rounded-2xl p-6 border border-[#E4DFD3]">
+            <div id="admin-share" className="scroll-mt-24 bg-white rounded-2xl p-6 border border-[#E4DFD3]">
               <h2 className="font-display text-xl font-bold text-[#042F24] mb-4">
                 Quick Share Links
               </h2>
@@ -760,7 +840,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onBackHome, onMediaUpdated
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             {/* Upload Form */}
-            <div className="lg:col-span-5 bg-white rounded-2xl p-6 border border-[#E4DFD3] h-fit">
+            <div id="admin-media-form" className="scroll-mt-24 lg:col-span-5 bg-white rounded-2xl p-6 border border-[#E4DFD3] h-fit">
               <h2 className="font-display text-2xl font-bold text-[#042F24] mb-1 flex items-center gap-2">
                 <Plus className="h-5 w-5 text-[#8A680E]" /> Add New Media
               </h2>
@@ -771,7 +851,10 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onBackHome, onMediaUpdated
               <div className="grid grid-cols-2 gap-2 mb-5 bg-[#EFECE3] p-1 rounded-xl">
                 <button
                   type="button"
-                  onClick={() => setUploadKind('photo')}
+                  onClick={() => {
+                    setUploadKind('photo');
+                    onNavigateSection('media-upload');
+                  }}
                   className={`inline-flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-bold cursor-pointer ${
                     uploadKind === 'photo'
                       ? 'bg-[#042F24] text-[#F0D578]'
@@ -782,7 +865,10 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onBackHome, onMediaUpdated
                 </button>
                 <button
                   type="button"
-                  onClick={() => setUploadKind('video')}
+                  onClick={() => {
+                    setUploadKind('video');
+                    onNavigateSection('media-youtube');
+                  }}
                   className={`inline-flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-bold cursor-pointer ${
                     uploadKind === 'video'
                       ? 'bg-[#042F24] text-[#F0D578]'
@@ -919,7 +1005,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onBackHome, onMediaUpdated
             </div>
 
             {/* Uploaded List */}
-            <div className="lg:col-span-7 space-y-4">
+            <div id="admin-media-library" className="scroll-mt-24 lg:col-span-7 space-y-4">
               <div className="flex items-center justify-between">
                 <h2 className="font-display text-2xl font-bold text-[#042F24]">
                   Uploaded Media ({uploadedItems.length})
