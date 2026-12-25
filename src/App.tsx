@@ -214,8 +214,8 @@ export default function App() {
           className="absolute inset-0"
           style={{
             background: isRtl
-              ? 'linear-gradient(260deg, rgba(4,47,36,0.96) 0%, rgba(4,47,36,0.86) 45%, rgba(4,47,36,0.42) 78%, rgba(4,47,36,0.22) 100%)'
-              : 'linear-gradient(100deg, rgba(4,47,36,0.95) 0%, rgba(4,47,36,0.85) 45%, rgba(4,47,36,0.42) 78%, rgba(4,47,36,0.22) 100%)',
+              ? 'linear-gradient(260deg, rgba(4,47,36,0.96) 0%, rgba(4,47,36,0.88) 52%, rgba(4,47,36,0.52) 82%, rgba(4,47,36,0.28) 100%)'
+              : 'linear-gradient(100deg, rgba(4,47,36,0.96) 0%, rgba(4,47,36,0.88) 52%, rgba(4,47,36,0.52) 82%, rgba(4,47,36,0.28) 100%)',
           }}
         />
         <div className="absolute inset-0 sanctuary-surface-hero pointer-events-none" />
@@ -229,15 +229,23 @@ export default function App() {
             className="max-w-3xl"
           >
             <p
-              className={`font-semibold text-[#D4AF37] ${
-                isRtl ? 'text-base sm:text-lg' : 'text-xs sm:text-[13px] uppercase tracking-[0.22em]'
+              className={`font-semibold text-[#E5C45A] ${
+                isRtl
+                  ? 'text-lg sm:text-xl font-urdu-display'
+                  : lang === 'gu'
+                  ? 'font-gu-display font-bold text-xl sm:text-2xl lg:text-[1.85rem] leading-[1.35] border-l-[3px] border-[#D4AF37] pl-3.5'
+                  : 'text-xs sm:text-[13px] uppercase tracking-[0.22em]'
               }`}
             >
               {BRAND.name[lang]}
             </p>
             <p
-              className={`text-[#C9DAD1] mt-1.5 ${
-                isRtl ? 'text-xs sm:text-sm' : 'text-[11px] sm:text-xs uppercase tracking-[0.16em]'
+              className={`text-[#DDE8E2] ${
+                isRtl
+                  ? 'text-xs sm:text-sm mt-1.5'
+                  : lang === 'gu'
+                  ? 'font-gu text-sm sm:text-base font-medium mt-2.5 leading-[1.6] pl-4 text-[#E6ECE9]'
+                  : 'text-[11px] sm:text-xs uppercase tracking-[0.16em] mt-1.5 text-[#C9DAD1]'
               }`}
             >
               {BRAND.managedLine[lang]}
@@ -247,6 +255,8 @@ export default function App() {
               className={`font-display font-bold text-[#FAF8F3] mt-6 ${
                 isRtl
                   ? 'text-4xl sm:text-5xl lg:text-[4rem] leading-[1.6]'
+                  : lang === 'gu'
+                  ? 'font-gu-display text-[2.25rem] sm:text-5xl lg:text-[3.85rem] leading-[1.3]'
                   : 'text-4xl sm:text-6xl lg:text-[4.5rem] leading-[1.06] tracking-tight'
               }`}
             >

@@ -17,6 +17,7 @@
   --font-serif: "Cormorant Garamond", "Noto Sans Gujarati", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", "Noto Sans Gujarati", system-ui, -apple-system, sans-serif;
   --font-gujarati: "Noto Sans Gujarati", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-gujarati-display: "Noto Serif Gujarati", "Noto Sans Gujarati", serif;
   --font-urdu-display: "Gulzar", "Noto Naskh Arabic", serif;
   --font-urdu: "Noto Naskh Arabic", "Plus Jakarta Sans", sans-serif;
 }
@@ -38,6 +39,25 @@ body {
 
 .font-gu {
   font-family: var(--font-gujarati);
+  letter-spacing: 0 !important;
+}
+
+.font-gu-display {
+  font-family: var(--font-gujarati-display);
+  letter-spacing: 0 !important;
+}
+
+.font-gu h1,
+.font-gu h2,
+.font-gu h3,
+.font-gu .font-display {
+  font-family: var(--font-gujarati-display);
+  letter-spacing: 0 !important;
+}
+
+.font-gu .uppercase {
+  text-transform: none;
+  letter-spacing: 0 !important;
 }
 
 .font-urdu {
