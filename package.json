@@ -9,11 +9,18 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit"
   },
-  "keywords": ["banu-hashim", "anand", "gujarat", "education", "talimi-mission"],
+  "keywords": [
+    "banu-hashim",
+    "anand",
+    "gujarat",
+    "education",
+    "talimi-mission"
+  ],
   "author": "Banu Hashim Welfare Foundation",
   "license": "MIT",
   "type": "module",
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "framer-motion": "^15.0.3",
     "lucide-react": "^1.94.0",
     "react": "^19.3.1",
