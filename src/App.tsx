@@ -233,7 +233,7 @@ export default function App() {
                 isRtl
                   ? 'text-lg sm:text-xl font-urdu-display'
                   : lang === 'gu'
-                  ? 'font-gu-display font-bold text-xl sm:text-2xl lg:text-[1.85rem] leading-[1.35] border-l-[3px] border-[#D4AF37] pl-3.5'
+                  ? 'font-gu-display font-bold text-xl sm:text-2xl lg:text-[1.85rem] leading-[1.35]'
                   : 'text-xs sm:text-[13px] uppercase tracking-[0.22em]'
               }`}
             >
@@ -244,7 +244,7 @@ export default function App() {
                 isRtl
                   ? 'text-xs sm:text-sm mt-1.5'
                   : lang === 'gu'
-                  ? 'font-gu text-sm sm:text-base font-medium mt-2.5 leading-[1.6] pl-4 text-[#E6ECE9]'
+                  ? 'font-gu text-sm sm:text-base font-medium mt-2 leading-[1.6] text-[#E6ECE9]'
                   : 'text-[11px] sm:text-xs uppercase tracking-[0.16em] mt-1.5 text-[#C9DAD1]'
               }`}
             >
