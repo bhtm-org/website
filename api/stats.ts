@@ -68,12 +68,14 @@ function parseOS(ua: string): string {
 }
 
 function parseBrowser(ua: string): string {
-  if (/edg\//i.test(ua)) return 'Edge';
-  if (/opr\/|opera/i.test(ua)) return 'Opera';
-  if (/samsungbrowser/i.test(ua)) return 'Samsung';
-  if (/chrome|crios/i.test(ua)) return 'Chrome';
-  if (/firefox|fxios/i.test(ua)) return 'Firefox';
-  if (/safari/i.test(ua)) return 'Safari';
+  const isMobile = /mobile|iphone|ipod|android/i.test(ua);
+  if (/vivobrowser/i.test(ua)) return 'vivo Browser';
+  if (/samsungbrowser/i.test(ua)) return 'Samsung Browser';
+  if (/edg\//i.test(ua)) return isMobile ? 'Edge Mobile' : 'Microsoft Edge';
+  if (/opr\/|opera/i.test(ua)) return isMobile ? 'Opera Mobile' : 'Opera';
+  if (/chrome|crios/i.test(ua)) return isMobile ? 'Chrome Mobile' : 'Chrome';
+  if (/firefox|fxios/i.test(ua)) return isMobile ? 'Firefox Mobile' : 'Firefox';
+  if (/safari/i.test(ua)) return isMobile ? 'Mobile Safari' : 'Safari';
   return 'Other';
 }
 
