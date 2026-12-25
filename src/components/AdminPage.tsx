@@ -33,6 +33,8 @@ interface AdminPageProps {
 }
 
 interface VisitStats {
+  source?: 'ga4' | 'blob';
+  activeUsers?: number;
   totalVisits: number;
   totalPageViews?: number;
   todayVisits: number;
@@ -254,7 +256,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({
   const loadDashboardData = useCallback(async () => {
     setLoadingData(true);
     try {
-      const [statsResp, mediaResp] = await Promise.all([
+      const [ga4Resp, statsResp, mediaResp] = await Promise.all([
+        fetch('/api/ga4', { credentials: 'same-origin' }).catch(() => null),
         fetch('/api/stats', { credentials: 'same-origin' }),
         fetch('/api/media', { credentials: 'same-origin' }),
       ]);
@@ -262,8 +265,19 @@ export const AdminPage: React.FC<AdminPageProps> = ({
         setAuthenticated(false);
         return;
       }
-      if (statsResp.ok) {
-        setStats((await statsResp.json()) as VisitStats);
+      let usedGa4 = false;
+      if (ga4Resp && ga4Resp.ok) {
+        const ga4Data = (await ga4Resp.json()) as VisitStats & {
+          configured?: boolean;
+          error?: string;
+        };
+        if (ga4Data.configured && !ga4Data.error) {
+          setStats({ ...ga4Data, source: 'ga4' });
+          usedGa4 = true;
+        }
+      }
+      if (!usedGa4 && statsResp.ok) {
+        setStats({ ...((await statsResp.json()) as VisitStats), source: 'blob' });
       }
       if (mediaResp.ok) {
         const data = (await mediaResp.json()) as { items?: MediaItem[] };
@@ -658,7 +672,11 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                 >
                   {stats ? stats.totalVisits.toLocaleString() : '...'}
                 </p>
-                <p className="text-[11px] text-[#C8D8D1] mt-2">Unique (bot-filtered)</p>
+                <p className="text-[11px] text-[#C8D8D1] mt-2">
+                  {stats?.source === 'ga4'
+                    ? `LIVE GA4 · ${stats.activeUsers ?? 0} online now`
+                    : 'Unique (bot-filtered)'}
+                </p>
               </div>
 
               <div className="bg-white rounded-2xl p-5 border border-[#E4DFD3] shadow-sm">
