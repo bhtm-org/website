@@ -170,23 +170,30 @@ export default function App() {
       .catch(() => {});
   }, []);
 
-  // Record one visit per browser session (skips /admin)
+  // Track unique visitor (once per browser/day IST) and page views (matching Vercel Analytics)
   useEffect(() => {
-    if (initialRoute.page === 'admin') return;
+    if (page === 'admin') return;
     try {
-      const key = 'bhtm_visit_recorded';
-      if (window.sessionStorage.getItem(key)) return;
-      window.sessionStorage.setItem(key, '1');
+      const todayIst = new Date(Date.now() + 5.5 * 60 * 60 * 1000).toISOString().slice(0, 10);
+      const dayKey = 'bhtm_vid_day';
+      const isUnique = window.localStorage.getItem(dayKey) !== todayIst;
+      if (isUnique) {
+        window.localStorage.setItem(dayKey, todayIst);
+      }
+      const routePath = buildPath({ lang, page, section: activeSection, mediaFilter, mediaItemId });
       fetch('/api/stats', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ path: window.location.pathname || '/' }),
+        body: JSON.stringify({
+          path: routePath,
+          isUnique,
+          referrer: document.referrer || '',
+        }),
       }).catch(() => {});
     } catch {
       // ignore storage errors
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [lang, page, activeSection, mediaFilter, mediaItemId]);
 
   // Sync HTML lang/dir and per-route SEO title
   useEffect(() => {

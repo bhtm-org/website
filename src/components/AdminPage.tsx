@@ -8,12 +8,15 @@ import {
   Eye,
   EyeOff,
   Film,
+  Globe,
   Image as ImageIcon,
   Lock,
   LogOut,
+  MapPin,
   Plus,
   RefreshCw,
   ShieldCheck,
+  Smartphone,
   Trash2,
   Upload,
   Users,
@@ -28,12 +31,67 @@ interface AdminPageProps {
 
 interface VisitStats {
   totalVisits: number;
+  totalPageViews?: number;
   todayVisits: number;
+  todayPageViews?: number;
   todayDate: string;
   lastUpdated: string;
   daily: Record<string, number>;
+  dailyPageViews?: Record<string, number>;
   pages: Record<string, number>;
+  countries?: Record<string, number>;
+  cities?: Record<string, number>;
+  devices?: Record<string, number>;
+  os?: Record<string, number>;
+  browsers?: Record<string, number>;
+  referrers?: Record<string, number>;
 }
+
+const BreakdownCard: React.FC<{
+  title: string;
+  icon: React.ReactNode;
+  data?: Record<string, number>;
+  emptyText?: string;
+}> = ({ title, icon, data, emptyText = 'Waiting for new visits...' }) => {
+  const entries = Object.entries(data || {})
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 7);
+  const total = entries.reduce((sum, [, c]) => sum + c, 0);
+
+  return (
+    <div className="bg-white rounded-2xl p-5 border border-[#E4DFD3]">
+      <h3 className="font-display text-lg font-bold text-[#042F24] mb-3.5 flex items-center gap-2">
+        <span className="text-[#8A680E]">{icon}</span>
+        {title}
+      </h3>
+      {entries.length === 0 ? (
+        <p className="text-xs text-[#4C5D55]">{emptyText}</p>
+      ) : (
+        <ul className="space-y-2.5">
+          {entries.map(([label, count]) => {
+            const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+            return (
+              <li key={label} className="space-y-1">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-semibold text-[#042F24] truncate pr-2">{label}</span>
+                  <span className="text-[#4C5D55] font-mono shrink-0">
+                    {count} <span className="text-[#8A680E] font-bold">({pct}%)</span>
+                  </span>
+                </div>
+                <div className="h-1.5 rounded-full bg-[#EFECE3] overflow-hidden">
+                  <div
+                    className="h-full rounded-full bg-[#064E3B] transition-all"
+                    style={{ width: `${Math.max(4, pct)}%` }}
+                  />
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
+  );
+};
 
 type AdminTab = 'overview' | 'media';
 
@@ -503,35 +561,39 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onBackHome, onMediaUpdated
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
               <div className="bg-[#042F24] text-[#FAF8F3] rounded-2xl p-5 border border-[#D4AF37]/30 shadow-sm">
                 <div className="flex items-center justify-between text-[#D4AF37] mb-2">
-                  <span className="text-[11px] font-bold uppercase tracking-wider">Total Visits</span>
+                  <span className="text-[11px] font-bold uppercase tracking-wider">Visitors</span>
                   <Users className="h-4 w-4" />
                 </div>
                 <p className="font-display text-3xl sm:text-4xl font-bold">
                   {stats ? stats.totalVisits.toLocaleString() : '...'}
                 </p>
-                <p className="text-[11px] text-[#C8D8D1] mt-1">Tracked since launch</p>
+                <p className="text-[11px] text-[#C8D8D1] mt-1">Unique (bot-filtered)</p>
+              </div>
+
+              <div className="bg-white rounded-2xl p-5 border border-[#E4DFD3] shadow-sm">
+                <div className="flex items-center justify-between text-[#8A680E] mb-2">
+                  <span className="text-[11px] font-bold uppercase tracking-wider">Page Views</span>
+                  <BarChart3 className="h-4 w-4" />
+                </div>
+                <p className="font-display text-3xl sm:text-4xl font-bold text-[#042F24]">
+                  {stats
+                    ? (stats.totalPageViews ?? stats.totalVisits).toLocaleString()
+                    : '...'}
+                </p>
+                <p className="text-[11px] text-[#4C5D55] mt-1">
+                  Today: {stats ? (stats.todayPageViews ?? stats.todayVisits) : '...'}
+                </p>
               </div>
 
               <div className="bg-white rounded-2xl p-5 border border-[#E4DFD3] shadow-sm">
                 <div className="flex items-center justify-between text-[#8A680E] mb-2">
                   <span className="text-[11px] font-bold uppercase tracking-wider">Today (IST)</span>
-                  <BarChart3 className="h-4 w-4" />
+                  <Users className="h-4 w-4" />
                 </div>
                 <p className="font-display text-3xl sm:text-4xl font-bold text-[#042F24]">
                   {stats ? stats.todayVisits.toLocaleString() : '...'}
                 </p>
                 <p className="text-[11px] text-[#4C5D55] mt-1">{stats?.todayDate || ''}</p>
-              </div>
-
-              <div className="bg-white rounded-2xl p-5 border border-[#E4DFD3] shadow-sm">
-                <div className="flex items-center justify-between text-[#8A680E] mb-2">
-                  <span className="text-[11px] font-bold uppercase tracking-wider">Uploaded Media</span>
-                  <Upload className="h-4 w-4" />
-                </div>
-                <p className="font-display text-3xl sm:text-4xl font-bold text-[#042F24]">
-                  {uploadedItems.length}
-                </p>
-                <p className="text-[11px] text-[#4C5D55] mt-1">Added via /admin</p>
               </div>
 
               <div className="bg-white rounded-2xl p-5 border border-[#E4DFD3] shadow-sm">
@@ -542,8 +604,44 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onBackHome, onMediaUpdated
                 <p className="font-display text-3xl sm:text-4xl font-bold text-[#042F24]">
                   {MEDIA_ITEMS.length + uploadedItems.length}
                 </p>
-                <p className="text-[11px] text-[#4C5D55] mt-1">Live on /media</p>
+                <p className="text-[11px] text-[#4C5D55] mt-1">
+                  {uploadedItems.length} uploaded via /admin
+                </p>
               </div>
+            </div>
+
+            {/* Vercel-Style Breakdown Cards */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              <BreakdownCard
+                title="Countries"
+                icon={<Globe className="h-4 w-4" />}
+                data={stats?.countries}
+              />
+              <BreakdownCard
+                title="Cities"
+                icon={<MapPin className="h-4 w-4" />}
+                data={stats?.cities}
+              />
+              <BreakdownCard
+                title="Devices"
+                icon={<Smartphone className="h-4 w-4" />}
+                data={stats?.devices}
+              />
+              <BreakdownCard
+                title="Operating Systems"
+                icon={<ShieldCheck className="h-4 w-4" />}
+                data={stats?.os}
+              />
+              <BreakdownCard
+                title="Browsers"
+                icon={<Globe className="h-4 w-4" />}
+                data={stats?.browsers}
+              />
+              <BreakdownCard
+                title="Referrers"
+                icon={<ExternalLink className="h-4 w-4" />}
+                data={stats?.referrers}
+              />
             </div>
 
             {/* 7-day chart + Top Pages */}
