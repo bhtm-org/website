@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bhtm-org.vercel.app/sitemap.xml
+Sitemap: https://banuhashimtalimimission.org/sitemap.xml
