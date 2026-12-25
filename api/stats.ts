@@ -1,5 +1,5 @@
 import { list, put } from '@vercel/blob';
-import { VercelRequest, VercelResponse, isAuthorized, readJsonBody, sendJson } from './_auth';
+import { VercelRequest, VercelResponse, isAuthorized, readJsonBody, sendJson } from './_auth.js';
 
 const STATS_PATH = 'stats/visits.json';
 

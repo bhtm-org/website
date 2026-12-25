@@ -8,7 +8,7 @@ import {
   sendJson,
   setSessionCookie,
   verifyPassword,
-} from './_auth';
+} from './_auth.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse): Promise<void> {
   if (req.method === 'GET') {

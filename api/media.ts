@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 import { del, list, put } from '@vercel/blob';
-import { VercelRequest, VercelResponse, isAuthorized, readJsonBody, sendJson } from './_auth';
+import { VercelRequest, VercelResponse, isAuthorized, readJsonBody, sendJson } from './_auth.js';
 
 const INDEX_PATH = 'data/media-index.json';
 
