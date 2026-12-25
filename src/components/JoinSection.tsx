@@ -34,6 +34,8 @@ const COPY = {
     msgLabel: 'Message',
     msgPlaceholder: 'Share how you would like to collaborate, contribute, or learn more about the mission...',
     submit: 'Send Message via WhatsApp',
+    submitEmail: 'Send via Email',
+    officialEmail: 'Official Email',
   },
   gu: {
     eyebrow: 'અમારા ઉદ્દેશ્ય સાથે જોડાઓ',
@@ -52,6 +54,8 @@ const COPY = {
     msgLabel: 'સંદેશ',
     msgPlaceholder: 'તમે કેવી રીતે સહયોગ આપવા અથવા વધુ જાણવા માંગો છો તે લખો...',
     submit: 'WhatsApp દ્વારા સંદેશ મોકલો',
+    submitEmail: 'Email દ્વારા મોકલો',
+    officialEmail: 'સત્તાવાર ઈમેલ',
   },
   ur: {
     eyebrow: 'ہمارے مقصد میں شامل ہوں',
@@ -70,6 +74,8 @@ const COPY = {
     msgLabel: 'پیغام',
     msgPlaceholder: 'آپ مشن کے ساتھ کس طرح تعاون کرنا یا مزید جاننا چاہتے ہیں، یہاں لکھیں۔۔۔',
     submit: 'واٹس ایپ کے ذریعے پیغام بھیجیں',
+    submitEmail: 'ای میل کے ذریعے بھیجیں',
+    officialEmail: 'باضابطہ ای میل',
   },
 };
 
@@ -85,22 +91,21 @@ export const JoinSection: React.FC<JoinSectionProps> = ({ lang }) => {
   const [name, setName] = useState('');
   const [city, setCity] = useState('Anand');
   const [note, setNote] = useState('');
-  const [copiedPhone, setCopiedPhone] = useState<string | null>(null);
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const c = COPY[lang];
 
-  const handleCopy = async (raw: string) => {
+  const handleCopy = async (value: string, key: string) => {
     try {
-      await navigator.clipboard.writeText(`+91${raw}`);
-      setCopiedPhone(raw);
-      setTimeout(() => setCopiedPhone(null), 2000);
+      await navigator.clipboard.writeText(value);
+      setCopiedKey(key);
+      setTimeout(() => setCopiedKey(null), 2000);
     } catch {
-      setCopiedPhone(null);
+      setCopiedKey(null);
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const body = [
+  const buildMessageBody = () =>
+    [
       'Assalamu Alaikum, I would like to connect with Banu Hashim Talimi Mission (Anand).',
       `Connecting as: ${role}`,
       name.trim() ? `Name: ${name.trim()}` : '',
@@ -110,11 +115,18 @@ export const JoinSection: React.FC<JoinSectionProps> = ({ lang }) => {
       .filter(Boolean)
       .join('\n');
 
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
     window.open(
-      `https://wa.me/91${BRAND.phones[0].raw}?text=${encodeURIComponent(body)}`,
+      `https://wa.me/91${BRAND.phones[0].raw}?text=${encodeURIComponent(buildMessageBody())}`,
       '_blank',
       'noopener,noreferrer'
     );
+  };
+
+  const handleEmailSend = () => {
+    const subject = `Inquiry (${role}): Banu Hashim Talimi Mission`;
+    window.location.href = `mailto:${BRAND.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(buildMessageBody())}`;
   };
 
   return (
@@ -175,11 +187,11 @@ export const JoinSection: React.FC<JoinSectionProps> = ({ lang }) => {
                       </a>
                       <button
                         type="button"
-                        onClick={() => handleCopy(p.raw)}
+                        onClick={() => handleCopy(`+91${p.raw}`, p.raw)}
                         className="p-2 rounded-full bg-white/10 text-[#FAF8F3] hover:bg-white/20 transition-colors cursor-pointer"
                         aria-label={`Copy ${p.display}`}
                       >
-                        {copiedPhone === p.raw ? (
+                        {copiedKey === p.raw ? (
                           <Check className="h-3.5 w-3.5 text-[#D4AF37]" />
                         ) : (
                           <Copy className="h-3.5 w-3.5" />
@@ -190,15 +202,44 @@ export const JoinSection: React.FC<JoinSectionProps> = ({ lang }) => {
                 ))}
               </div>
 
+              {/* Matching Official Email Card */}
+              <div className="mt-4 rounded-2xl p-4 bg-white/6 border border-[#D4AF37]/30 flex items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="text-[10px] uppercase tracking-wider text-[#D4AF37] font-semibold">
+                    {c.officialEmail}
+                  </p>
+                  <a
+                    href={`mailto:${BRAND.email}`}
+                    className="block font-sans text-sm sm:text-base font-bold text-[#FAF8F3] hover:text-[#D4AF37] transition-colors break-all mt-0.5"
+                    dir="ltr"
+                  >
+                    {BRAND.email}
+                  </a>
+                </div>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <a
+                    href={`mailto:${BRAND.email}`}
+                    className="p-2 rounded-full bg-[#D4AF37] text-[#042F24] hover:bg-[#E4C252] transition-colors"
+                    aria-label={`Email ${BRAND.email}`}
+                  >
+                    <Mail className="h-3.5 w-3.5" />
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => handleCopy(BRAND.email, 'email')}
+                    className="p-2 rounded-full bg-white/10 text-[#FAF8F3] hover:bg-white/20 transition-colors cursor-pointer"
+                    aria-label={`Copy ${BRAND.email}`}
+                  >
+                    {copiedKey === 'email' ? (
+                      <Check className="h-3.5 w-3.5 text-[#D4AF37]" />
+                    ) : (
+                      <Copy className="h-3.5 w-3.5" />
+                    )}
+                  </button>
+                </div>
+              </div>
+
               <div className="mt-4 flex flex-col gap-2 text-xs text-[#C4D5CC]">
-                <a
-                  href={`mailto:${BRAND.email}`}
-                  className="inline-flex items-center gap-1.5 hover:text-[#D4AF37] transition-colors"
-                  dir="ltr"
-                >
-                  <Mail className="h-3.5 w-3.5 text-[#D4AF37] shrink-0" />
-                  <span>{BRAND.email}</span>
-                </a>
                 <p className="inline-flex items-center gap-1.5">
                   <MapPin className="h-3.5 w-3.5 text-[#D4AF37] shrink-0" />
                   {BRAND.managedLine[lang]}
@@ -309,13 +350,23 @@ export const JoinSection: React.FC<JoinSectionProps> = ({ lang }) => {
                   />
                 </div>
 
-                <button
-                  type="submit"
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-[#064E3B] text-[#FAF8F3] text-sm font-bold hover:bg-[#0B634B] transition-all cursor-pointer"
-                >
-                  <Send className="h-4 w-4 text-[#D4AF37]" />
-                  <span>{c.submit}</span>
-                </button>
+                <div className="grid sm:grid-cols-2 gap-3">
+                  <button
+                    type="submit"
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-[#064E3B] text-[#FAF8F3] text-sm font-bold hover:bg-[#0B634B] transition-all cursor-pointer"
+                  >
+                    <Send className="h-4 w-4 text-[#D4AF37]" />
+                    <span>{c.submit}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleEmailSend}
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-white text-[#064E3B] border border-[#064E3B]/35 text-sm font-bold hover:bg-[#E8F2EE] transition-all cursor-pointer"
+                  >
+                    <Mail className="h-4 w-4 text-[#B89122]" />
+                    <span>{c.submitEmail}</span>
+                  </button>
+                </div>
               </div>
             </form>
           </div>
