@@ -40,7 +40,7 @@ export interface TeamEntry {
   name: LocalizedText;
   role: LocalizedText;
   roleType: 'patron' | 'convener' | 'member';
-  bio: LocalizedText;
+  bio?: LocalizedText;
   institution?: LocalizedText;
 }
 
@@ -476,22 +476,12 @@ export const TEAM_ENTRIES: TeamEntry[] = [
     name: { en: 'Maulana Mohammad Sarsawala', gu: 'મૌલાના મોહમ્મદ સારસાવાળા', ur: 'مولانا محمد سارسہ والا' },
     role: { en: 'Convener (Sanchalak)', gu: 'સંચાલક', ur: 'معتمد و ناظم' },
     roleType: 'convener',
-    bio: {
-      en: 'Convener and coordinator overseeing the mission’s ongoing direction, institutional coordination, and community outreach.',
-      gu: 'બનુ હાશિમ તાલીમી મિશનના સંચાલક અને સંયોજક.',
-      ur: 'بنو ہاشم تعلیمی مشن کے ناظم، رابطہ کار اور تعلیمی سرگرمیوں کے نگراں۔',
-    },
   },
   {
     id: 2,
     name: { en: 'Hafiz Asim Choise', gu: 'હાફિઝ આસિમ ચોઈસ', ur: 'حافظ عاصم چوئس' },
     role: { en: 'Assistant Convener', gu: 'સહ-સંચાલક', ur: 'نائب ناظم' },
     roleType: 'convener',
-    bio: {
-      en: 'Imam of Masjid-e-Quba, contributing scholarly guidance.',
-      gu: 'મસ્જિદે કુબાના ઈમામ સાહેબ.',
-      ur: 'مسجد قباء کے امام اور دینی رہنما۔',
-    },
     institution: { en: 'Masjid-e-Quba, Gamdi, Anand', gu: 'મસ્જિદે કુબા, ગામડી, આણંદ', ur: 'مسجد قباء، گامڈی، آنند' },
   },
 ];

@@ -83,14 +83,18 @@ export const TeamSection: React.FC<TeamSectionProps> = ({ lang }) => {
                     {member.name[lang]}
                   </h3>
 
-                  <p className="text-sm mt-3 leading-relaxed flex-1 text-[#D7E2DC]">
-                    {member.bio[lang]}
-                  </p>
+                  {member.bio && (
+                    <p className="text-sm mt-3 leading-relaxed flex-1 text-[#D7E2DC]">
+                      {member.bio[lang]}
+                    </p>
+                  )}
 
                   {member.institution && (
-                    <div className="mt-5 pt-4 border-t border-white/15 flex items-center gap-1.5 text-xs text-[#E9DFC4]">
-                      <MapPin className="h-3.5 w-3.5 text-[#D4AF37] shrink-0" />
-                      <span>{member.institution[lang]}</span>
+                    <div className="mt-auto pt-5">
+                      <div className="pt-4 border-t border-white/15 flex items-center gap-1.5 text-xs text-[#E9DFC4]">
+                        <MapPin className="h-3.5 w-3.5 text-[#D4AF37] shrink-0" />
+                        <span>{member.institution[lang]}</span>
+                      </div>
                     </div>
                   )}
                 </div>
