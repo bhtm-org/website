@@ -476,12 +476,22 @@ export const TEAM_ENTRIES: TeamEntry[] = [
     name: { en: 'Maulana Mohammad Sarsawala', gu: 'મૌલાના મોહમ્મદ સારસાવાળા', ur: 'مولانا محمد سارسہ والا' },
     role: { en: 'Convener (Sanchalak)', gu: 'સંચાલક', ur: 'معتمد و ناظم' },
     roleType: 'convener',
+    bio: {
+      en: 'Convener and coordinator overseeing the mission’s ongoing direction, institutional coordination, and community outreach.',
+      gu: 'બનુ હાશિમ તાલીમી મિશનના સંચાલક અને સંયોજક, જેઓ મિશનની દિશા, સંસ્થાકીય સંકલન અને સમાજ સંપર્કનું નેતૃત્વ કરે છે.',
+      ur: 'بنو ہاشم تعلیمی مشن کے ناظم اور رابطہ کار، جو مشن کی مسلسل سمت، ادارہ جاتی تعاون اور سماجی رابطے کی نگرانی کرتے ہیں۔',
+    },
   },
   {
     id: 2,
     name: { en: 'Hafiz Asim Choise', gu: 'હાફિઝ આસિમ ચોઈસ', ur: 'حافظ عاصم چوئس' },
     role: { en: 'Assistant Convener', gu: 'સહ-સંચાલક', ur: 'نائب ناظم' },
     roleType: 'convener',
+    bio: {
+      en: 'Assistant convener supporting the mission’s ongoing direction, institutional coordination, and community outreach.',
+      gu: 'બનુ હાશિમ તાલીમી મિશનના સહ-સંચાલક, જેઓ મિશનની દિશા, સંસ્થાકીય સંકલન અને સમાજ સંપર્કમાં સહયોગ આપે છે.',
+      ur: 'بنو ہاشم تعلیمی مشن کے نائب ناظم، جو مشن کی مسلسل سمت، ادارہ جاتی تعاون اور سماجی رابطے میں بھرپور معاونت کرتے ہیں۔',
+    },
     institution: { en: 'Masjid-e-Quba, Gamdi, Anand', gu: 'મસ્જિદે કુબા, ગામડી, આણંદ', ur: 'مسجد قباء، گامڈی، آنند' },
   },
 ];
