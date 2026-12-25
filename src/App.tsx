@@ -621,7 +621,7 @@ export default function App() {
       )}
 
       {/* INSTITUTIONAL FOOTER */}
-      <footer className="bg-[#032119] text-[#B8CBC2] border-t border-white/10 pt-14 pb-10">
+      <footer className="bg-[#032119] text-[#B8CBC2] border-t border-white/10 pt-14 pb-24 lg:pb-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-white/10">
             <div>
@@ -726,8 +726,8 @@ export default function App() {
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           aria-label="Back to top"
-          className={`fixed bottom-6 z-40 h-11 w-11 rounded-full bg-[#064E3B] text-[#D4AF37] border border-[#D4AF37]/50 shadow-xl flex items-center justify-center hover:bg-[#0B634B] transition-all cursor-pointer ${
-            isRtl ? 'left-6' : 'right-6'
+          className={`fixed bottom-20 lg:bottom-6 z-40 h-11 w-11 rounded-full bg-[#064E3B] text-[#D4AF37] border border-[#D4AF37]/50 shadow-xl flex items-center justify-center hover:bg-[#0B634B] transition-all cursor-pointer ${
+            isRtl ? 'left-4 lg:left-6' : 'right-4 lg:right-6'
           }`}
         >
           <ArrowUp className="h-4 w-4" />
