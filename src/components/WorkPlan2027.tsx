@@ -212,18 +212,28 @@ export const WorkPlan2027: React.FC<WorkPlan2027Props> = ({ lang, onOpenPoster }
   return (
     <section
       id="roadmap-2027"
-      className="scroll-mt-20 py-20 sm:py-24 bg-[#FAF8F3] border-t border-[#E4DFD3]"
+      className="scroll-mt-20 relative overflow-hidden py-20 sm:py-24 bg-[#042F24] text-[#FAF8F3] border-t border-[#D4AF37]/25 sanctuary-surface"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <img
+        src="/logo-official.webp"
+        width={400}
+        height={400}
+        loading="lazy"
+        decoding="async"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute -top-20 -right-20 h-80 w-80 sm:h-96 sm:w-96 object-contain opacity-[0.05]"
+      />
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#75570A] mb-2">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E5C45A] mb-2">
               {c.eyebrow}
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#042F24] leading-tight">
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-bold text-[#FAF8F3] leading-tight">
               {c.heading}
             </h2>
-            <p className="text-sm sm:text-base text-[#4C5D55] mt-3 leading-relaxed">
+            <p className="text-sm sm:text-base text-[#D0DFD8] mt-3 leading-relaxed">
               {c.sub}
             </p>
           </div>
@@ -231,7 +241,7 @@ export const WorkPlan2027: React.FC<WorkPlan2027Props> = ({ lang, onOpenPoster }
           <button
             type="button"
             onClick={() => onOpenPoster(posterId)}
-            className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#042F24] text-[#F0D578] font-semibold text-sm hover:bg-[#064E3B] transition-colors shrink-0 cursor-pointer shadow-sm"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#D4AF37] text-[#042F24] font-bold text-sm hover:bg-[#E5C45A] transition-colors shrink-0 cursor-pointer shadow-lg"
           >
             {c.cta}
             <ArrowIcon className="h-4 w-4" />
@@ -242,35 +252,25 @@ export const WorkPlan2027: React.FC<WorkPlan2027Props> = ({ lang, onOpenPoster }
           {PILLARS.map((pillar, idx) => (
             <div
               key={pillar.num}
-              className={`bg-white rounded-2xl p-6 sm:p-7 border border-[#E4DFD3] hover:border-[#064E3B]/40 hover:shadow-[0_12px_28px_rgba(4,47,36,0.06)] transition-all flex flex-col ${
-                idx === 0 ? 'lg:col-span-2 bg-[#042F24] text-[#FAF8F3] border-[#D4AF37]/35' : ''
+              className={`rounded-2xl p-6 sm:p-7 border transition-all flex flex-col backdrop-blur-sm ${
+                idx === 0
+                  ? 'lg:col-span-2 bg-gradient-to-br from-[#084B3A] to-[#03261D] border-[#D4AF37]/50 shadow-[0_18px_42px_rgba(0,0,0,0.35)]'
+                  : 'bg-[#03251C]/80 border-[#D4AF37]/30 hover:border-[#D4AF37]/60 shadow-lg'
               }`}
             >
-              <div className="flex items-center justify-between gap-3 mb-4">
-                <div
-                  className={`h-10 w-10 rounded-xl flex items-center justify-center ${
-                    idx === 0
-                      ? 'bg-[#D4AF37]/20 text-[#F0D578]'
-                      : 'bg-[#064E3B]/10 text-[#064E3B]'
-                  }`}
-                >
+              <div className="flex items-center justify-between gap-3 mb-4 pb-3 border-b border-white/10">
+                <div className="h-10 w-10 rounded-xl flex items-center justify-center bg-[#D4AF37]/15 border border-[#D4AF37]/30 text-[#E5C45A]">
                   {renderIcon(pillar.icon)}
                 </div>
                 <span
                   dir="ltr"
-                  className={`font-mono text-xs font-bold tracking-widest ${
-                    idx === 0 ? 'text-[#D4AF37]' : 'text-[#75570A]'
-                  }`}
+                  className="font-mono text-xs font-bold tracking-widest text-[#E5C45A]"
                 >
                   {pillar.num}
                 </span>
               </div>
 
-              <h3
-                className={`font-display text-xl sm:text-2xl font-bold leading-snug mb-4 ${
-                  idx === 0 ? 'text-[#FAF8F3]' : 'text-[#042F24]'
-                }`}
-              >
+              <h3 className="font-display text-xl sm:text-2xl font-bold leading-snug mb-4 text-[#FAF8F3]">
                 {pillar.title[lang]}
               </h3>
 
@@ -278,15 +278,9 @@ export const WorkPlan2027: React.FC<WorkPlan2027Props> = ({ lang, onOpenPoster }
                 {pillar.items[lang].map((line, i) => (
                   <li
                     key={i}
-                    className={`flex items-start gap-2.5 text-sm leading-relaxed ${
-                      idx === 0 ? 'text-[#D8E5DF]' : 'text-[#4C5D55]'
-                    }`}
+                    className="flex items-start gap-2.5 text-sm leading-relaxed text-[#D8E5DF]"
                   >
-                    <CheckCircle2
-                      className={`h-4 w-4 shrink-0 mt-0.5 ${
-                        idx === 0 ? 'text-[#D4AF37]' : 'text-[#064E3B]'
-                      }`}
-                    />
+                    <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-[#D4AF37]" />
                     <span>{line}</span>
                   </li>
                 ))}
@@ -295,7 +289,7 @@ export const WorkPlan2027: React.FC<WorkPlan2027Props> = ({ lang, onOpenPoster }
           ))}
         </div>
 
-        <p className="text-xs text-[#4C5D55] mt-6 italic">{c.note}</p>
+        <p className="text-xs text-[#B8CCC3] mt-8 italic">{c.note}</p>
       </div>
     </section>
   );
