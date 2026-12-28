@@ -71,9 +71,9 @@ const valueIcon = (icon: string) => {
 
 const UI = {
   heroBtnPrimary: {
-    en: 'About Our Mission',
-    gu: 'અમારા મિશન વિશે',
-    ur: 'ہمارے مشن کے بارے میں',
+    en: 'Competitions',
+    gu: 'સ્પર્ધાઓ',
+    ur: 'مقابلے',
   },
   heroBtnSecondary: {
     en: 'Our Vision & Mission',
@@ -287,6 +287,13 @@ export default function App() {
   };
 
   const handleNavigate = (target: PageView, section = 'home') => {
+    if (target === 'event') {
+      setPage('event');
+      pushUrl({ lang, page: 'event' });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
     if (target === 'admin') {
       setPage('admin');
       pushUrl({ lang, page: 'admin' });
@@ -303,7 +310,7 @@ export default function App() {
       return;
     }
 
-    const wasMedia = page === 'media';
+    const wasSubpage = page === 'media' || page === 'event';
     setPage('home');
     setActiveSection(section);
     setMediaItemId(null);
@@ -317,7 +324,7 @@ export default function App() {
         () => {
           document.getElementById(domId)?.scrollIntoView({ behavior: 'smooth' });
         },
-        wasMedia ? 80 : 0
+        wasSubpage ? 80 : 0
       );
     }
   };
@@ -491,10 +498,10 @@ export default function App() {
 
             <div className="mt-9 flex flex-wrap items-center gap-3.5">
               <a
-                href={buildPath({ lang, page: 'home', section: 'about' })}
+                href={buildPath({ lang, page: 'event' })}
                 onClick={(e) => {
                   e.preventDefault();
-                  handleNavigate('home', 'about');
+                  handleNavigate('event');
                 }}
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#D4AF37] text-[#042F24] text-sm font-bold hover:bg-[#E4C252] transition-all shadow-lg"
               >

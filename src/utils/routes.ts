@@ -114,6 +114,8 @@ export function parseRoute(pathname: string, hash: string, fallbackLang: Lang = 
   }
 
   if (
+    parts[0] === 'competitions' ||
+    parts[0] === 'competition' ||
     parts[0] === 'seerat-abubakr' ||
     parts[0] === 'seerat' ||
     parts[0] === 'event' ||
@@ -175,7 +177,7 @@ export function buildPath(state: {
   }
 
   if (state.page === 'event') {
-    return `${prefix}/seerat-abubakr`;
+    return `/${state.lang}/competitions`;
   }
 
   if (state.page === 'media') {
@@ -266,8 +268,8 @@ export const ROUTE_TITLES: Record<string, Record<Lang, string>> = {
     ur: 'ایڈمن پورٹل | بنو ہاشم تعلیمی مشن',
   },
   event: {
-    en: 'Seerat-e-Nabi ﷺ Q&A Competition | Masjid-e-Abubakr | Banu Hashim Talimi Mission',
-    gu: 'સીરતે નબી ﷺ સવાલ જવાબ સ્પર્ધા | મસ્જિદે અબુબકર | બનુ હાશિમ તાલીમી મિશન',
-    ur: 'سیرتِ نبی ﷺ سوال و جواب مقابلہ | مسجد ابوبکر | بنو ہاشم تعلیمی مشن',
+    en: 'Competitions & Programs | Banu Hashim Talimi Mission',
+    gu: 'સ્પર્ધાઓ અને કાર્યક્રમો | બનુ હાશિમ તાલીમી મિશન',
+    ur: 'مقابلے اور پروگرام | بنو ہاشم تعلیمی مشن',
   },
 };
