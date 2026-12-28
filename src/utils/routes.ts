@@ -1,6 +1,6 @@
 import { Lang } from '../data/evergreenData';
 
-export type PageView = 'home' | 'media' | 'admin';
+export type PageView = 'home' | 'media' | 'admin' | 'event';
 export type MediaFilter = 'all' | 'video' | 'photo';
 export type AdminSection =
   | 'overview'
@@ -113,6 +113,15 @@ export function parseRoute(pathname: string, hash: string, fallbackLang: Lang = 
     };
   }
 
+  if (
+    parts[0] === 'seerat-abubakr' ||
+    parts[0] === 'seerat' ||
+    parts[0] === 'event' ||
+    parts[0] === 'events'
+  ) {
+    return { lang, page: 'event', section: 'home', mediaFilter: 'all', mediaItemId: null };
+  }
+
   if (parts[0] === 'media') {
     const sub = parts[1];
     if (!sub || sub === 'all') {
@@ -163,6 +172,10 @@ export function buildPath(state: {
       default:
         return '/admin';
     }
+  }
+
+  if (state.page === 'event') {
+    return `${prefix}/seerat-abubakr`;
   }
 
   if (state.page === 'media') {
@@ -251,5 +264,10 @@ export const ROUTE_TITLES: Record<string, Record<Lang, string>> = {
     en: 'Admin Portal | Banu Hashim Talimi Mission',
     gu: 'એડમિન પોર્ટલ | બનુ હાશિમ તાલીમી મિશન',
     ur: 'ایڈمن پورٹل | بنو ہاشم تعلیمی مشن',
+  },
+  event: {
+    en: 'Seerat-e-Nabi ﷺ Q&A Competition | Masjid-e-Abubakr | Banu Hashim Talimi Mission',
+    gu: 'સીરતે નબી ﷺ સવાલ જવાબ સ્પર્ધા | મસ્જિદે અબુબકર | બનુ હાશિમ તાલીમી મિશન',
+    ur: 'سیرتِ نبی ﷺ سوال و جواب مقابلہ | مسجد ابوبکر | بنو ہاشم تعلیمی مشن',
   },
 };

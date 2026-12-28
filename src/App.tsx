@@ -29,6 +29,9 @@ import { MediaItem } from './data/mediaData';
 const AdminPage = lazy(() =>
   import('./components/AdminPage').then((m) => ({ default: m.AdminPage }))
 );
+const EventPage = lazy(() =>
+  import('./components/EventPage').then((m) => ({ default: m.EventPage }))
+);
 import {
   AdminSection,
   MediaFilter,
@@ -204,7 +207,14 @@ export default function App() {
   useEffect(() => {
     document.documentElement.dir = page === 'admin' ? 'ltr' : isRtl ? 'rtl' : 'ltr';
     document.documentElement.lang = page === 'admin' ? 'en' : lang;
-    const titleKey = page === 'admin' ? 'admin' : page === 'media' ? 'media' : activeSection;
+    const titleKey =
+      page === 'admin'
+        ? 'admin'
+        : page === 'event'
+        ? 'event'
+        : page === 'media'
+        ? 'media'
+        : activeSection;
     document.title = (ROUTE_TITLES[titleKey] || ROUTE_TITLES.home)[lang];
   }, [lang, isRtl, page, activeSection]);
 
@@ -372,7 +382,17 @@ export default function App() {
         onNavigate={handleNavigate}
       />
 
-      {page === 'media' ? (
+      {page === 'event' ? (
+        <Suspense
+          fallback={
+            <div className="min-h-screen bg-[#042F24] flex items-center justify-center text-[#F0D578] text-sm">
+              Loading program details...
+            </div>
+          }
+        >
+          <EventPage lang={lang} onBackHome={() => handleNavigate('home', 'home')} />
+        </Suspense>
+      ) : page === 'media' ? (
         <MediaPage
           lang={lang}
           filter={mediaFilter}
