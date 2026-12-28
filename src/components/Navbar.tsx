@@ -43,7 +43,6 @@ const NAV_ITEMS: {
   { section: 'focus', en: 'Our Focus', gu: 'અમારું ફોકસ', ur: 'ہمارے اہداف', icon: Sparkles },
   { section: 'team', en: 'Our Team', gu: 'અમારી ટીમ', ur: 'ہماری ٹیم', icon: Users },
   { section: 'media', en: 'Media', gu: 'મીડિયા', ur: 'میڈیا', icon: Film, isMedia: true },
-  { section: 'involve', en: 'Get Involved', gu: 'જોડાઓ', ur: 'شامل ہوں', icon: MessageCircle },
 ];
 
 const LANG_OPTIONS: { key: Lang; short: string; full: string; cls: string }[] = [
@@ -53,9 +52,9 @@ const LANG_OPTIONS: { key: Lang; short: string; full: string; cls: string }[] = 
 ];
 
 const CONTACT_LABEL: Record<Lang, string> = {
-  en: 'Contact',
-  gu: 'સંપર્ક',
-  ur: 'رابطہ',
+  en: 'Join & Contact',
+  gu: 'જોડાઓ / સંપર્ક',
+  ur: 'شامل ہوں و رابطہ',
 };
 
 const CALL_LABEL: Record<Lang, string> = {

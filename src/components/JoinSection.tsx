@@ -18,7 +18,7 @@ const ROLES = [
 
 const COPY = {
   en: {
-    eyebrow: 'Join Our Purpose',
+    eyebrow: 'Join & Contact',
     heading: 'Be a Part of a More Educated and Aware Society.',
     lead: 'Positive change begins when people come together with a shared purpose.',
     body: 'Whether you are a student, parent, educator, religious scholar, volunteer, institution or well-wisher, your knowledge, experience and contribution can support the larger vision of educational and community progress.',
@@ -38,7 +38,7 @@ const COPY = {
     officialEmail: 'Official Email',
   },
   gu: {
-    eyebrow: 'અમારા ઉદ્દેશ્ય સાથે જોડાઓ',
+    eyebrow: 'જોડાઓ અને સંપર્ક',
     heading: 'વધુ શિક્ષિત અને જાગૃત સમાજના નિર્માણમાં જોડાઓ.',
     lead: 'સકારાત્મક પરિવર્તનની શરૂઆત ત્યારે થાય છે જ્યારે લોકો એક સામાન્ય ઉદ્દેશ્ય સાથે જોડાય છે.',
     body: 'તમે વિદ્યાર્થી, માતાપિતા, શિક્ષક, ધાર્મિક વિદ્વાન, સ્વયંસેવક, સંસ્થા કે શુભેચ્છક હોવ, તમારું જ્ઞાન, અનુભવ અને યોગદાન શૈક્ષણિક અને સામાજિક પ્રગતિના વિઝનને મજબૂત બનાવી શકે છે.',
@@ -58,7 +58,7 @@ const COPY = {
     officialEmail: 'સત્તાવાર ઈમેલ',
   },
   ur: {
-    eyebrow: 'ہمارے مقصد میں شامل ہوں',
+    eyebrow: 'شامل ہوں اور رابطہ کریں',
     heading: 'زیادہ تعلیم یافتہ اور باشعور معاشرے کا حصہ بنیں۔',
     lead: 'مثبت تبدیلی اس وقت شروع ہوتی ہے جب لوگ ایک مشترکہ مقصد کے ساتھ جمع ہوتے ہیں۔',
     body: 'چاہے آپ طالب علم ہوں، والدین ہوں، استاد ہوں، عالم دین ہوں، رضاکار ہوں، کسی تعلیمی ادارے سے وابستہ ہوں یا خیر خواہ ہوں، آپ کا علم، تجربہ اور تعاون تعلیم اور معاشرے کی ترقی کے اس بڑے وژن کو مضبوط بنا سکتا ہے۔',

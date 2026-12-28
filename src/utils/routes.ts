@@ -32,7 +32,7 @@ export const SECTION_SLUGS: Record<string, string> = {
   philosophy: 'philosophy',
   'roadmap-2027': 'roadmap-2027',
   team: 'team',
-  involve: 'get-involved',
+  involve: 'contact',
   contact: 'contact',
 };
 
@@ -50,9 +50,9 @@ const SLUG_TO_SECTION: Record<string, string> = {
   'roadmap-2027': 'roadmap-2027',
   team: 'team',
   leadership: 'team',
-  'get-involved': 'involve',
-  involve: 'involve',
-  join: 'involve',
+  'get-involved': 'contact',
+  involve: 'contact',
+  join: 'contact',
   contact: 'contact',
 };
 
@@ -251,9 +251,9 @@ export const ROUTE_TITLES: Record<string, Record<Lang, string>> = {
     ur: 'ہمارے مقصد میں شامل ہوں | بنو ہاشم تعلیمی مشن',
   },
   contact: {
-    en: 'Contact Us | Banu Hashim Talimi Mission',
-    gu: 'સંપર્ક | બનુ હાશિમ તાલીમી મિશન',
-    ur: 'رابطہ کریں | بنو ہاشم تعلیمی مشن',
+    en: 'Join & Contact | Banu Hashim Talimi Mission',
+    gu: 'જોડાઓ અને સંપર્ક | બનુ હાશિમ તાલીમી મિશન',
+    ur: 'شامل ہوں اور رابطہ | بنو ہاشم تعلیمی مشن',
   },
   media: {
     en: 'Media Gallery | Banu Hashim Talimi Mission',
