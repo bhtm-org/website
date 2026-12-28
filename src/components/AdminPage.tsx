@@ -12,7 +12,10 @@ import {
   Image as ImageIcon,
   Lock,
   LogOut,
+  Mail,
   MapPin,
+  MessageCircle,
+  Phone,
   Plus,
   RefreshCw,
   ShieldCheck,
@@ -98,7 +101,23 @@ const BreakdownCard: React.FC<{
   );
 };
 
-type AdminTab = 'overview' | 'media';
+interface InquiryRecord {
+  id: string;
+  source: 'contact' | 'competition';
+  channel: 'whatsapp' | 'email';
+  name: string;
+  parentName?: string;
+  studentClass?: string;
+  phone?: string;
+  city?: string;
+  role?: string;
+  message?: string;
+  eventTitle?: string;
+  lang?: string;
+  createdAt: string;
+}
+
+type AdminTab = 'overview' | 'media' | 'inquiries';
 
 async function compressImageToWebP(file: File, maxWidth = 1400, quality = 0.82): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -186,9 +205,12 @@ export const AdminPage: React.FC<AdminPageProps> = ({
     section === 'media-upload' ||
     section === 'media-youtube' ||
     section === 'media-library';
-  const tab: AdminTab = isMediaSection ? 'media' : 'overview';
+  const tab: AdminTab =
+    section === 'inquiries' ? 'inquiries' : isMediaSection ? 'media' : 'overview';
   const [stats, setStats] = useState<VisitStats | null>(null);
   const [uploadedItems, setUploadedItems] = useState<MediaItem[]>([]);
+  const [inquiries, setInquiries] = useState<InquiryRecord[]>([]);
+  const [deletingInqId, setDeletingInqId] = useState<string | null>(null);
   const [loadingData, setLoadingData] = useState(false);
   const [copiedPath, setCopiedPath] = useState<string | null>(null);
 
@@ -256,11 +278,12 @@ export const AdminPage: React.FC<AdminPageProps> = ({
   const loadDashboardData = useCallback(async () => {
     setLoadingData(true);
     try {
-      const [vercelResp, ga4Resp, statsResp, mediaResp] = await Promise.all([
+      const [vercelResp, ga4Resp, statsResp, mediaResp, inqResp] = await Promise.all([
         fetch('/api/vercel-stats', { credentials: 'same-origin' }).catch(() => null),
         fetch('/api/ga4', { credentials: 'same-origin' }).catch(() => null),
         fetch('/api/stats', { credentials: 'same-origin' }),
         fetch('/api/media', { credentials: 'same-origin' }),
+        fetch('/api/inquiries', { credentials: 'same-origin' }).catch(() => null),
       ]);
       if (statsResp.status === 401) {
         setAuthenticated(false);
@@ -307,6 +330,10 @@ export const AdminPage: React.FC<AdminPageProps> = ({
         const items = Array.isArray(data.items) ? data.items : [];
         setUploadedItems(items);
         onMediaUpdated(items);
+      }
+      if (inqResp && inqResp.ok) {
+        const inqData = (await inqResp.json()) as { items?: InquiryRecord[] };
+        setInquiries(Array.isArray(inqData.items) ? inqData.items : []);
       }
     } catch {
       // ignore transient error
@@ -460,6 +487,23 @@ export const AdminPage: React.FC<AdminPageProps> = ({
       }
     } finally {
       setDeletingId(null);
+    }
+  };
+
+  const handleDeleteInquiry = async (id: string) => {
+    if (!window.confirm('Delete this inquiry record?')) return;
+    setDeletingInqId(id);
+    try {
+      const resp = await fetch(`/api/inquiries?id=${encodeURIComponent(id)}`, {
+        method: 'DELETE',
+        credentials: 'same-origin',
+      });
+      const data = (await resp.json().catch(() => ({}))) as { items?: InquiryRecord[] };
+      if (resp.ok && Array.isArray(data.items)) {
+        setInquiries(data.items);
+      }
+    } finally {
+      setDeletingInqId(null);
     }
   };
 
@@ -646,6 +690,20 @@ export const AdminPage: React.FC<AdminPageProps> = ({
             >
               <Upload className="h-4 w-4" /> Media Manager ({uploadedItems.length})
             </a>
+            <a
+              href={buildPath({ lang: 'en', page: 'admin', adminSection: 'inquiries' })}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigateSection('inquiries');
+              }}
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                tab === 'inquiries'
+                  ? 'bg-[#042F24] text-[#F0D578] shadow-sm'
+                  : 'text-[#4C5D55] hover:text-[#042F24]'
+              }`}
+            >
+              <MessageCircle className="h-4 w-4" /> Inquiries ({inquiries.length})
+            </a>
           </div>
 
           <div className="flex items-center gap-2 overflow-x-auto pb-1">
@@ -654,6 +712,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                 { id: 'overview', label: 'Overview', url: '/admin' },
                 { id: 'analytics', label: 'Countries & Devices', url: '/admin/analytics' },
                 { id: 'visitors', label: '7-Day & Pages', url: '/admin/visitors' },
+                { id: 'inquiries', label: `Inquiries (${inquiries.length})`, url: '/admin/inquiries' },
                 { id: 'tools', label: 'External Tools', url: '/admin/tools' },
                 { id: 'share', label: 'Share Links', url: '/admin/share' },
                 { id: 'media-upload', label: 'Upload Photo', url: '/admin/media/upload' },
@@ -680,7 +739,135 @@ export const AdminPage: React.FC<AdminPageProps> = ({
           </div>
         </div>
 
-        {tab === 'overview' ? (
+        {tab === 'inquiries' ? (
+          <div id="admin-inquiries" className="space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#042F24]">
+                  Inquiries & Registrations ({inquiries.length})
+                </h2>
+                <p className="text-xs text-[#4C5D55] mt-0.5">
+                  Every WhatsApp & Email submission from Contact and Competitions is saved here automatically.
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#064E3B] bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
+                <ShieldCheck className="h-3.5 w-3.5" /> Stored in Vercel Blob
+              </span>
+            </div>
+
+            {inquiries.length === 0 ? (
+              <div className="bg-white rounded-2xl p-10 border border-dashed border-[#D6CFC0] text-center">
+                <MessageCircle className="h-10 w-10 text-[#8A680E] mx-auto mb-3 opacity-70" />
+                <p className="font-semibold text-[#042F24]">No inquiries recorded yet</p>
+                <p className="text-xs text-[#4C5D55] mt-1">
+                  New submissions from `/contact` and `/en/competitions` will appear here live.
+                </p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {inquiries.map((inq) => (
+                  <div
+                    key={inq.id}
+                    className="bg-white rounded-2xl p-5 border border-[#E4DFD3] shadow-sm flex flex-col justify-between gap-3"
+                  >
+                    <div className="space-y-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex items-center gap-1.5">
+                          <span
+                            className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase ${
+                              inq.source === 'competition'
+                                ? 'bg-[#042F24] text-[#F0D578]'
+                                : 'bg-[#EFECE3] text-[#042F24]'
+                            }`}
+                          >
+                            {inq.source === 'competition' ? 'Competition' : inq.role || 'Contact'}
+                          </span>
+                          <span
+                            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
+                              inq.channel === 'email'
+                                ? 'bg-amber-50 text-amber-800 border border-amber-200'
+                                : 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                            }`}
+                          >
+                            {inq.channel === 'email' ? (
+                              <Mail className="h-3 w-3" />
+                            ) : (
+                              <MessageCircle className="h-3 w-3" />
+                            )}
+                            {inq.channel}
+                          </span>
+                        </div>
+                        <span className="text-[10px] font-mono text-[#4C5D55]">
+                          {new Date(inq.createdAt).toLocaleString('en-IN', {
+                            timeZone: 'Asia/Kolkata',
+                            day: '2-digit',
+                            month: 'short',
+                            hour: '2-digit',
+                            minute: '2-digit',
+                          })}
+                        </span>
+                      </div>
+
+                      <h3 className="font-display text-xl font-bold text-[#042F24]">{inq.name}</h3>
+                      {inq.eventTitle && (
+                        <p className="text-[11px] font-semibold text-[#75570A]">{inq.eventTitle}</p>
+                      )}
+
+                      <div className="text-xs text-[#4C5D55] space-y-0.5">
+                        {inq.parentName && <p>Parent / Guardian: <strong>{inq.parentName}</strong></p>}
+                        {inq.studentClass && <p>Class / Age: <strong>{inq.studentClass}</strong></p>}
+                        {inq.city && <p>City: <strong>{inq.city}</strong></p>}
+                        {inq.phone && (
+                          <p dir="ltr">
+                            Phone: <strong>{inq.phone}</strong>
+                          </p>
+                        )}
+                      </div>
+
+                      {inq.message && (
+                        <p className="text-xs text-[#16231D] bg-[#FAF8F3] border border-[#EFECE3] rounded-xl p-3 leading-relaxed">
+                          {inq.message}
+                        </p>
+                      )}
+                    </div>
+
+                    <div className="flex items-center justify-between pt-2.5 border-t border-[#EFECE3]">
+                      <div className="flex items-center gap-2">
+                        {inq.phone && (
+                          <>
+                            <a
+                              href={`tel:${inq.phone}`}
+                              className="inline-flex items-center gap-1 text-xs font-semibold text-[#064E3B] hover:underline"
+                            >
+                              <Phone className="h-3.5 w-3.5" /> Call
+                            </a>
+                            <a
+                              href={`https://wa.me/${inq.phone.replace(/\D/g, '').length === 10 ? '91' : ''}${inq.phone.replace(/\D/g, '')}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 hover:underline"
+                            >
+                              <MessageCircle className="h-3.5 w-3.5" /> Reply
+                            </a>
+                          </>
+                        )}
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteInquiry(inq.id)}
+                        disabled={deletingInqId === inq.id}
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-red-700 hover:underline disabled:opacity-50 cursor-pointer"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                        {deletingInqId === inq.id ? 'Deleting...' : 'Delete'}
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        ) : tab === 'overview' ? (
           <div className="space-y-8">
             {/* Stat Cards */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">

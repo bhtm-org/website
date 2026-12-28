@@ -7,6 +7,7 @@ import {
   Check,
   Copy,
   Gift,
+  Mail,
   MapPin,
   MessageCircle,
   Phone,
@@ -60,6 +61,8 @@ const COPY: Record<
     phoneLabel: string;
     phonePh: string;
     ctaSubmit: string;
+    ctaEmail: string;
+    savedMsg: string;
     callTitle: string;
     shareLabel: string;
     copiedLabel: string;
@@ -98,7 +101,9 @@ const COPY: Record<
     classPh: 'e.g. Std 5 / 11 years',
     phoneLabel: 'Contact Number',
     phonePh: '10-digit mobile number',
-    ctaSubmit: 'Register & Participate via WhatsApp',
+    ctaSubmit: 'Register via WhatsApp',
+    ctaEmail: 'Register via Email',
+    savedMsg: 'Registration saved! Opening your selected app...',
     callTitle: 'Official Contact Desk',
     shareLabel: 'Share Link',
     copiedLabel: 'Link Copied',
@@ -136,7 +141,9 @@ const COPY: Record<
     classPh: 'દા.ત. ધોરણ ૫ / ૧૧ વર્ષ',
     phoneLabel: 'મોબાઈલ નંબર',
     phonePh: '૧૦ અંકનો નંબર',
-    ctaSubmit: 'WhatsApp પર ભાગ લો',
+    ctaSubmit: 'WhatsApp દ્વારા ભાગ લો',
+    ctaEmail: 'Email દ્વારા ભાગ લો',
+    savedMsg: 'નોંધણી સાચવી લેવાઈ છે! તમારી એપ ખુલી રહી છે...',
     callTitle: 'સત્તાવાર સંપર્ક',
     shareLabel: 'લિંક શેર કરો',
     copiedLabel: 'કોપી થયું',
@@ -174,7 +181,9 @@ const COPY: Record<
     classPh: 'مثلاً جماعت 5 / 11 سال',
     phoneLabel: 'رابطہ نمبر',
     phonePh: 'موبائل نمبر',
-    ctaSubmit: 'واٹس ایپ کے ذریعے حصہ لیں',
+    ctaSubmit: 'واٹس ایپ سے حصہ لیں',
+    ctaEmail: 'ای میل سے حصہ لیں',
+    savedMsg: 'رجسٹریشن محفوظ ہو گئی ہے! آپ کی ایپ کھل رہی ہے...',
     callTitle: 'باضابطہ رابطہ',
     shareLabel: 'لنک شیئر کریں',
     copiedLabel: 'کاپی ہو گیا',
@@ -187,6 +196,7 @@ export const EventPage: React.FC<EventPageProps> = ({ lang, onBackHome }) => {
   const [studentClass, setStudentClass] = useState('');
   const [phone, setPhone] = useState('');
   const [copied, setCopied] = useState(false);
+  const [submittedNotice, setSubmittedNotice] = useState(false);
 
   const c = COPY[lang];
   const isRtl = lang === 'ur';
@@ -196,9 +206,8 @@ export const EventPage: React.FC<EventPageProps> = ({ lang, onBackHome }) => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, []);
 
-  const handleParticipate = (e: React.FormEvent) => {
-    e.preventDefault();
-    const lines = [
+  const buildRegistrationText = () =>
+    [
       'Assalamu Alaikum! I want to participate in the Seerat-e-Nabi (PBUH) Q&A Written Competition at Masjid-e-Abubakr.',
       `Exam Date: 31/12/2026`,
       `Student Name: ${studentName.trim()}`,
@@ -209,11 +218,47 @@ export const EventPage: React.FC<EventPageProps> = ({ lang, onBackHome }) => {
       .filter(Boolean)
       .join('\n');
 
+  const saveInquiryRecord = (channel: 'whatsapp' | 'email') => {
+    fetch('/api/inquiries', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        source: 'competition',
+        channel,
+        name: studentName.trim(),
+        parentName: parentName.trim(),
+        studentClass: studentClass.trim(),
+        phone: phone.trim(),
+        eventTitle: 'Seerat-e-Nabi (PBUH) Q&A Competition - Masjid-e-Abubakr',
+        message: 'Competition participation registration (Exam: 31/12/2026)',
+        lang,
+      }),
+    }).catch(() => {});
+  };
+
+  const handleParticipate = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!studentName.trim()) return;
+    saveInquiryRecord('whatsapp');
+    setSubmittedNotice(true);
+    setTimeout(() => setSubmittedNotice(false), 5000);
     window.open(
-      `https://wa.me/91${BRAND.phones[0].raw}?text=${encodeURIComponent(lines)}`,
+      `https://wa.me/91${BRAND.phones[0].raw}?text=${encodeURIComponent(buildRegistrationText())}`,
       '_blank',
       'noopener,noreferrer'
     );
+  };
+
+  const handleParticipateEmail = () => {
+    if (!studentName.trim()) {
+      alert(lang === 'gu' ? 'કૃપા કરીને વિદ્યાર્થીનું નામ લખો.' : lang === 'ur' ? 'براہ کرم طالب علم کا نام لکھیں۔' : 'Please enter the student name first.');
+      return;
+    }
+    saveInquiryRecord('email');
+    setSubmittedNotice(true);
+    setTimeout(() => setSubmittedNotice(false), 5000);
+    const subject = 'Competition Registration: Seerat-e-Nabi (PBUH) - Masjid-e-Abubakr';
+    window.location.href = `mailto:${BRAND.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(buildRegistrationText())}`;
   };
 
   const handleShare = async () => {
@@ -433,13 +478,30 @@ export const EventPage: React.FC<EventPageProps> = ({ lang, onBackHome }) => {
                 </div>
               </div>
 
-              <button
-                type="submit"
-                className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-[#D4AF37] text-[#042F24] text-sm sm:text-base font-bold hover:bg-[#E5C45A] transition-colors shadow-lg cursor-pointer"
-              >
-                <MessageCircle className="h-5 w-5" />
-                <span>{c.ctaSubmit}</span>
-              </button>
+              {submittedNotice && (
+                <p className="mb-4 text-xs font-semibold text-[#F0D578] bg-[#D4AF37]/15 border border-[#D4AF37]/40 rounded-xl px-4 py-2.5 flex items-center gap-2">
+                  <Check className="h-4 w-4 shrink-0" />
+                  <span>{c.savedMsg}</span>
+                </p>
+              )}
+
+              <div className="grid sm:grid-cols-2 gap-3">
+                <button
+                  type="submit"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-[#D4AF37] text-[#042F24] text-sm font-bold hover:bg-[#E5C45A] transition-colors shadow-lg cursor-pointer"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  <span>{c.ctaSubmit}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleParticipateEmail}
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-white/5 text-[#FAF8F3] border border-[#D4AF37]/45 text-sm font-bold hover:bg-white/15 transition-all cursor-pointer"
+                >
+                  <Mail className="h-4 w-4 text-[#E5C45A]" />
+                  <span>{c.ctaEmail}</span>
+                </button>
+              </div>
             </form>
           </div>
         </div>

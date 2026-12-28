@@ -92,6 +92,7 @@ export const JoinSection: React.FC<JoinSectionProps> = ({ lang }) => {
   const [city, setCity] = useState('Anand');
   const [note, setNote] = useState('');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [savedNotice, setSavedNotice] = useState(false);
   const c = COPY[lang];
 
   const handleCopy = async (value: string, key: string) => {
@@ -115,8 +116,27 @@ export const JoinSection: React.FC<JoinSectionProps> = ({ lang }) => {
       .filter(Boolean)
       .join('\n');
 
+  const saveInquiryRecord = (channel: 'whatsapp' | 'email') => {
+    fetch('/api/inquiries', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        source: 'contact',
+        channel,
+        name: name.trim() || 'Website Visitor',
+        city: city.trim(),
+        role,
+        message: note.trim(),
+        lang,
+      }),
+    }).catch(() => {});
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    saveInquiryRecord('whatsapp');
+    setSavedNotice(true);
+    setTimeout(() => setSavedNotice(false), 5000);
     window.open(
       `https://wa.me/91${BRAND.phones[0].raw}?text=${encodeURIComponent(buildMessageBody())}`,
       '_blank',
@@ -125,6 +145,9 @@ export const JoinSection: React.FC<JoinSectionProps> = ({ lang }) => {
   };
 
   const handleEmailSend = () => {
+    saveInquiryRecord('email');
+    setSavedNotice(true);
+    setTimeout(() => setSavedNotice(false), 5000);
     const subject = `Inquiry (${role}): Banu Hashim Talimi Mission`;
     window.location.href = `mailto:${BRAND.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(buildMessageBody())}`;
   };
@@ -355,6 +378,19 @@ export const JoinSection: React.FC<JoinSectionProps> = ({ lang }) => {
                     className="w-full px-3.5 py-2.5 rounded-xl bg-[#042F24]/85 border border-[#D4AF37]/30 text-[#FAF8F3] placeholder-[#8CA39A] text-sm focus:outline-none focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 resize-none"
                   />
                 </div>
+
+                {savedNotice && (
+                  <p className="text-xs font-semibold text-[#F0D578] bg-[#D4AF37]/15 border border-[#D4AF37]/40 rounded-xl px-4 py-2.5 flex items-center gap-2">
+                    <Check className="h-4 w-4 shrink-0" />
+                    <span>
+                      {lang === 'gu'
+                        ? 'તમારો સંદેશ સાચવી લેવાયો છે! તમારી એપ ખુલી રહી છે...'
+                        : lang === 'ur'
+                        ? 'آپ کا پیغام محفوظ ہو گیا ہے! ایپ کھل رہی ہے...'
+                        : 'Saved in Mission records! Opening your selected app...'}
+                    </span>
+                  </p>
+                )}
 
                 <div className="grid sm:grid-cols-2 gap-3 pt-1">
                   <button

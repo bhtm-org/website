@@ -8,6 +8,7 @@ export type AdminSection =
   | 'analytics'
   | 'tools'
   | 'share'
+  | 'inquiries'
   | 'media'
   | 'media-upload'
   | 'media-youtube'
@@ -97,6 +98,7 @@ export function parseRoute(pathname: string, hash: string, fallbackLang: Lang = 
     else if (sub === 'analytics' || sub === 'countries' || sub === 'devices') adminSection = 'analytics';
     else if (sub === 'tools' || sub === 'links') adminSection = 'tools';
     else if (sub === 'share') adminSection = 'share';
+    else if (sub === 'inquiries' || sub === 'inquiry' || sub === 'messages') adminSection = 'inquiries';
     else if (sub === 'media') {
       if (sub2 === 'upload' || sub2 === 'photo' || sub2 === 'poster') adminSection = 'media-upload';
       else if (sub2 === 'youtube' || sub2 === 'video') adminSection = 'media-youtube';
@@ -163,6 +165,8 @@ export function buildPath(state: {
         return '/admin/tools';
       case 'share':
         return '/admin/share';
+      case 'inquiries':
+        return '/admin/inquiries';
       case 'media':
         return '/admin/media';
       case 'media-upload':
