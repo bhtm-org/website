@@ -23,6 +23,7 @@ import { BrandMark, DividerStar } from './components/BrandMark';
 import { TeamSection } from './components/TeamSection';
 import { JoinSection } from './components/JoinSection';
 import { MediaPage } from './components/MediaPage';
+import { WorkPlan2027 } from './components/WorkPlan2027';
 import { MediaItem } from './data/mediaData';
 
 const AdminPage = lazy(() =>
@@ -823,6 +824,18 @@ export default function App() {
           </p>
         </div>
       </section>
+
+      {/* 2027 WORK PLAN & PLANNED ROADMAP */}
+      <WorkPlan2027
+        lang={lang}
+        onOpenPoster={(posterId) => {
+          setPage('media');
+          setMediaFilter('photo');
+          setMediaItemId(posterId);
+          pushUrl({ lang, page: 'media', mediaFilter: 'photo', mediaItemId: posterId });
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+      />
 
       {/* OUR TEAM */}
       <TeamSection lang={lang} />
